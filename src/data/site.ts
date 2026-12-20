@@ -1,0 +1,328 @@
+export const shop = {
+  name: "Kachemak Auto Specialties",
+  shortName: "Kachemak Auto",
+  tagline: "12-volt specialists, Homer, Alaska",
+  phone: "(907) 630-1486",
+  phoneHref: "tel:+19076301486",
+  email: "kautospec@gmail.com",
+  street: "41551 Wandering St Unit 4",
+  city: "Homer, AK 99603",
+  coords: "59.67195° N / 151.44399° W",
+  founded: "2026",
+  hours: [
+    { day: "Monday – Friday", time: "9:00 AM – 6:00 PM" },
+    { day: "Saturday", time: "Closed" },
+    { day: "Sunday", time: "Closed" },
+  ],
+  mapUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=41551+Wandering+St+Unit+4+Homer+AK+99603",
+} as const;
+
+export const navLinks = [
+  { label: "Services", to: "/services" },
+  { label: "Gallery", to: "/gallery" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+] as const;
+
+export const photos = {
+  hero: "/images/f150-snow-led.jpg",
+  beamComparison: "/images/f150-beam-comparison.jpg",
+  snowLed: "/images/f150-snow-led.jpg",
+  bulbHousing: "/images/lucas-bulb-housing.jpg",
+  bulbWorkbench: "/images/lucas-bulb-workbench.jpg",
+} as const;
+
+export type ServiceSlug =
+  | "remote-starts"
+  | "aftermarket-lighting"
+  | "led-headlight-conversions"
+  | "car-audio"
+  | "truck-accessories";
+
+export type Service = {
+  slug: ServiceSlug;
+  number: string;
+  title: string;
+  tagline: string;
+  blurb: string;
+  detail: string;
+  includes: string[];
+  image?: string;
+  imageAlt?: string;
+  icon: "radio" | "lightbulb" | "sun" | "audio" | "truck";
+};
+
+export const services: Service[] = [
+  {
+    slug: "remote-starts",
+    number: "01",
+    icon: "radio",
+    title: "Arctic Start Systems",
+    tagline: "The only remote start brand we install",
+    blurb:
+      "Arctic Start systems installed with the right bypass modules, so the vehicle starts clean at twenty below and never throws a dash light.",
+    detail:
+      "We install Arctic Start one-way and two-way remotes, long-range kits and Drone Mobile phone modules for gas and diesel rigs. Every job gets a tach and voltage check, a hood safety switch, and a shutdown that respects your factory alarm.",
+    includes: [
+      "Arctic Start remotes and Drone Mobile",
+      "Diesel and gas, automatic",
+      "1 way and 2 way remotes with real range",
+      "Factory fob and alarm integration",
+    ],
+  },
+  {
+    slug: "aftermarket-lighting",
+    number: "02",
+    icon: "lightbulb",
+    title: "Aftermarket Lighting",
+    tagline: "See the moose before the moose sees you",
+    blurb:
+      "Light bars, pods and ditch lights wired to a proper switch panel with relays, fuses and weather-sealed connections that survive the coast.",
+    detail:
+      "Rigid, Baja Designs and Diode Dynamics hardware mounted on custom brackets, properly aimed down the road. We keep your beam patterns legal for the highway and bright for the trail.",
+    includes: [
+      "Light bars, pods and ditch lights",
+      "Custom switch panels and OEM-style buttons",
+      "Relays, fusing and marine-grade connectors",
+      "Auxiliary battery and dual-battery wiring",
+      "Aiming and beam pattern setup",
+    ],
+  },
+  {
+    slug: "led-headlight-conversions",
+    number: "03",
+    icon: "sun",
+    title: "LED Headlight Conversions",
+    tagline: "Sharp cutoff, no glare, no dash errors",
+    image: photos.bulbHousing,
+    imageAlt:
+      "Lucas Lighting LED bulb seated in a factory Ford headlight housing",
+    blurb:
+      "Lucas Lighting LED bulb upgrades plus projector and housing work, aimed on the wall so the cutoff stays clean and oncoming drivers stay happy.",
+    detail:
+      "A cheap bulb in a halogen housing scatters light. We install Lucas Lighting LED bulb upgrades with proper wall alignment, and we also do Morimoto projector retrofits and full housing swaps when the truck needs them. CAN-bus modules go in when the truck wants them, and cutoff height is checked on a marked wall before you drive away.",
+    includes: [
+      "Lucas Lighting LED bulb upgrades",
+      "Wall alignment with a clean cutoff and no glare",
+      "Morimoto projector retrofits",
+      "Full LED housing replacements",
+      "CAN-bus and anti-flicker modules",
+      "Fog, tail and reverse LED upgrades",
+    ],
+  },
+  {
+    slug: "car-audio",
+    number: "04",
+    icon: "audio",
+    title: "Car Audio",
+    tagline: "Clean sound at highway speed",
+    blurb:
+      "Head units, amps, subs and sound deadening, tuned by ear in the truck instead of guessed at on a spec sheet.",
+    detail:
+      "Kenwood and JL Audio gear with Apple CarPlay and Android Auto, installed with proper power runs, fused at the battery, and doors sealed so the road noise stops fighting your music.",
+    includes: [
+      "Head units with CarPlay and Android Auto",
+      "Amplifiers, subs and custom enclosures",
+      "Speaker upgrades and door sound deadening",
+      "Backup and trail cameras",
+      "System tuning and gain setting",
+    ],
+  },
+  {
+    slug: "truck-accessories",
+    number: "05",
+    icon: "truck",
+    title: "Truck Accessories",
+    tagline: "Built out for the peninsula",
+    blurb:
+      "Bed racks, running boards, winches, hitches and dash cams, mounted and wired so nothing rattles loose on Anchor Point Road.",
+    detail:
+      "We fit accessories to how you use the truck: gear hauling, boat launches, winter commuting. Hardware gets torqued to spec and every electrical add-on gets its own protected circuit.",
+    includes: [
+      "Bed racks, tonneau covers and canopies",
+      "Running boards and rock sliders",
+      "Winches, bumpers and recovery gear",
+      "Hitches, trailer plugs and brake controllers",
+      "Dash cams and backup cameras",
+    ],
+  },
+];
+
+export const processSteps = [
+  {
+    step: "01",
+    title: "Tell us the rig",
+    body: "Send the year, make, model and what you want it to do. We reply with a straight answer on fitment and time in the bay.",
+  },
+  {
+    step: "02",
+    title: "Lock the build",
+    body: "We quote the parts, the labor and the wiring plan before anything is ordered, so there are no surprises at pickup.",
+  },
+  {
+    step: "03",
+    title: "Install and hand off",
+    body: "Everything is tested cold, aimed, tuned and cleaned up. You get a walkthrough of every switch and setting.",
+  },
+] as const;
+
+export const pillars = [
+  {
+    title: "Winter-proven",
+    body: "Every install gets a cold-start check. If it will not fire at zero degrees in our lot, it does not leave.",
+  },
+  {
+    title: "Clean wiring",
+    body: "Soldered, heat-shrunk and loomed. No scotch locks, no taped splices, no mystery draws on your battery.",
+  },
+  {
+    title: "Factory-fit finish",
+    body: "Trim panels go back the way they came out. Switch panels look like they were built into the dash.",
+  },
+] as const;
+
+export const audiences = [
+  {
+    icon: "car" as const,
+    title: "Everyday drivers",
+    body: "A warm cab on a cold morning, headlights you can actually see with, and a stereo that sounds right on the drive to town.",
+  },
+  {
+    icon: "mountain" as const,
+    title: "Truck & off-road owners",
+    body: "Light bars, pods, bed racks, winches and trail lighting wired to survive salt, snow and washboard roads.",
+  },
+  {
+    icon: "speaker" as const,
+    title: "Car audio enthusiasts",
+    body: "Head units, amps, subs and sound deadening, tuned by ear in the cab instead of guessed at from a spec sheet.",
+  },
+  {
+    icon: "briefcase" as const,
+    title: "Local businesses",
+    body: "Work trucks and small fleets: lighting, radios, cameras and trailer wiring, scheduled so the truck is not down when you need it.",
+  },
+];
+
+export const brands = [
+  "Arctic Start",
+  "Drone Mobile",
+  "Lucas Lighting",
+  "Vision X",
+  "Rigid Industries",
+  "Baja Designs",
+  "Morimoto",
+  "Kenwood",
+  "JL Audio",
+  "Pioneer",
+  "Alpine",
+  "Kicker",
+  "Sony",
+  "Focal",
+  "Rockford Fosgate",
+  "Hertz",
+  "Morel",
+  "ARB",
+] as const;
+
+export type GalleryCategory =
+  | "led-headlights"
+  | "arctic-start"
+  | "aftermarket-lighting"
+  | "car-audio"
+  | "truck-accessories"
+  | "shop";
+
+export type GalleryItem = {
+  id: string;
+  category: GalleryCategory;
+  caption: string;
+  alt: string;
+  src?: string;
+  span?: boolean;
+};
+
+export const galleryFilters: { id: "all" | GalleryCategory; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "led-headlights", label: "LED Headlights" },
+  { id: "arctic-start", label: "Arctic Start" },
+  { id: "aftermarket-lighting", label: "Lighting" },
+  { id: "car-audio", label: "Audio" },
+  { id: "truck-accessories", label: "Accessories" },
+  { id: "shop", label: "Shop" },
+];
+
+export const galleryItems: GalleryItem[] = [
+  {
+    id: "beam-comparison",
+    category: "led-headlights",
+    src: photos.beamComparison,
+    alt: "Side-by-side garage door beam comparison on a 2018 Ford F-150: Lucas Lighting LED on the left, factory halogen on the right",
+    caption: "F-150 · Lucas LED vs factory halogen",
+    span: true,
+  },
+  {
+    id: "snow-night",
+    category: "led-headlights",
+    src: photos.snowLed,
+    alt: "2018 Ford F-150 in falling snow at night with crisp white LED headlights",
+    caption: "F-150 · snowfall LED check",
+  },
+  {
+    id: "bulb-housing",
+    category: "led-headlights",
+    src: photos.bulbHousing,
+    alt: "Lucas Lighting LED bulb cleanly seated inside the factory Ford headlight housing",
+    caption: "Lucas LED · factory housing",
+  },
+  {
+    id: "bulb-bench",
+    category: "led-headlights",
+    src: photos.bulbWorkbench,
+    alt: "Lucas Lighting gold-anodized LED bulb and braided driver on a dark workbench",
+    caption: "Lucas Lighting · bulb and driver",
+  },
+  {
+    id: "slot-arctic",
+    category: "arctic-start",
+    caption: "Arctic Start · photo slot ready",
+    alt: "Photo slot ready for an Arctic Start install",
+  },
+  {
+    id: "slot-lighting",
+    category: "aftermarket-lighting",
+    caption: "Aftermarket lighting · photo slot ready",
+    alt: "Photo slot ready for an aftermarket lighting install",
+  },
+  {
+    id: "slot-audio",
+    category: "car-audio",
+    caption: "Car audio · photo slot ready",
+    alt: "Photo slot ready for a car audio install",
+  },
+  {
+    id: "slot-accessories",
+    category: "truck-accessories",
+    caption: "Truck accessories · photo slot ready",
+    alt: "Photo slot ready for a truck accessory install",
+  },
+  {
+    id: "slot-shop",
+    category: "shop",
+    caption: "In the bay · photo slot ready",
+    alt: "Photo slot ready for a shop bay photo",
+    span: true,
+  },
+];
+
+export const homeGallery = [
+  galleryItems[0],
+  galleryItems[1],
+  galleryItems[2],
+];
+
+export function serviceBySlug(slug: string | null): Service | undefined {
+  if (!slug) return undefined;
+  return services.find((service) => service.slug === slug);
+}

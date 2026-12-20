@@ -1,0 +1,244 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
+import { BrandStrip } from "../components/BrandStrip";
+import { OutlineLink, PrimaryLink, TextLink } from "../components/Buttons";
+import { CtaPanel } from "../components/CtaPanel";
+import { AudienceIcon, ServiceIcon } from "../components/Icons";
+import { PhotoSlot } from "../components/PhotoSlot";
+import { SectionHeading } from "../components/SectionHeading";
+import {
+  audiences,
+  homeGallery,
+  photos,
+  pillars,
+  processSteps,
+  services,
+  shop,
+} from "../data/site";
+
+const stats = [
+  { label: "Est.", value: shop.founded },
+  { label: "Shop", value: "Homer, AK" },
+  { label: "Focus", value: "12-volt" },
+  { label: "Bay", value: "By appointment" },
+];
+
+export function HomePage() {
+  return (
+    <>
+      <section className="relative isolate overflow-hidden border-b border-border">
+        <img
+          src={photos.hero}
+          alt="2018 Ford F-150 in falling snow at night with crisp white LED headlights"
+          className="absolute inset-0 h-full w-full object-cover object-[58%_46%] brightness-[1.35] contrast-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-background/5" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/88 via-background/35 to-transparent" />
+        <div className="relative mx-auto max-w-7xl px-5 pb-14 pt-20 sm:pb-20 sm:pt-28 lg:px-8 lg:pb-24 lg:pt-36">
+          <p className="label-mono flex items-center gap-3">
+            <span className="h-px w-10 bg-primary" />
+            {shop.coords}
+          </p>
+          <h1 className="mt-6 max-w-4xl font-heading text-6xl uppercase leading-[0.92] tracking-tight sm:text-7xl lg:text-8xl">
+            Light.
+            <span className="text-primary text-glow"> Sound.</span>
+            <br />
+            Customize.
+          </h1>
+          <p className="mt-7 max-w-xl text-lg text-foreground/80">
+            Remote starts, LED headlight conversions, aftermarket lighting, car audio and truck
+            accessories, installed right here in Homer, Alaska.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <PrimaryLink to="/book">
+              Request a quote
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </PrimaryLink>
+            <OutlineLink href={shop.phoneHref}>
+              <Phone className="mr-2 h-4 w-4" />
+              {shop.phone}
+            </OutlineLink>
+          </div>
+          <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-y-6 border-t border-border/70 pt-6 sm:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+                  {stat.label}
+                </dt>
+                <dd className="mt-1 font-heading text-xl uppercase tracking-wide">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            kicker="The Modification Lab"
+            title="What we build"
+            body="Five specialties, one bay. Every job is wired, tested and finished the same way we would do it on our own trucks."
+          />
+          <TextLink to="/services">
+            All service details
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </TextLink>
+        </div>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service) => (
+            <Link
+              key={service.slug}
+              to={`/services#${service.slug}`}
+              className="group relative flex flex-col bg-card p-6 transition-colors hover:bg-secondary/60"
+            >
+              <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-sm">
+                {service.image ? (
+                  <>
+                    <img
+                      src={service.image}
+                      alt={service.imageAlt ?? service.title}
+                      className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
+                    <span className="absolute left-3 top-3 font-mono text-[10px] tracking-[0.24em] text-primary">
+                      {service.number}
+                    </span>
+                  </>
+                ) : (
+                  <PhotoSlot label={service.title} number={service.number} compact />
+                )}
+              </div>
+              <div className="flex items-center gap-3">
+                <ServiceIcon name={service.icon} />
+                <h3 className="font-heading text-2xl uppercase leading-none tracking-wide">
+                  {service.title}
+                </h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.blurb}</p>
+              <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-primary">
+                {service.tagline}
+              </span>
+            </Link>
+          ))}
+          <div className="flex flex-col justify-between bg-card p-6">
+            <div>
+              <p className="label-mono">Not on the list?</p>
+              <h3 className="mt-4 font-heading text-3xl uppercase leading-none tracking-wide">
+                Ask anyway
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Dash cams, backup cameras, block heaters, trailer wiring, dual batteries. If it is
+                12-volt and it goes on a truck, we have probably done it.
+              </p>
+            </div>
+            <Link
+              to="/book"
+              className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-primary"
+            >
+              Send the details
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-card/30">
+        <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+          <SectionHeading
+            kicker="How it runs"
+            title="Three steps, no surprises"
+            body="We keep the process short because most of our customers are fitting a build around fishing, hunting and work schedules."
+          />
+          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-3">
+            {processSteps.map((step) => (
+              <div key={step.step} className="bg-background p-7">
+                <span className="font-mono text-[11px] tracking-[0.28em] text-primary">{step.step}</span>
+                <h3 className="mt-4 font-heading text-2xl uppercase tracking-wide">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-14 grid gap-8 sm:grid-cols-3">
+            {pillars.map((pillar) => (
+              <div key={pillar.title} className="border-l border-primary/40 pl-5">
+                <h3 className="font-heading text-xl uppercase tracking-wide text-primary">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pillar.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+        <SectionHeading
+          kicker="Who we work with"
+          title="From the daily driver to the work fleet"
+          body="Homer runs on trucks. We set up rigs for the commute, the boat launch, the trail and the job site."
+        />
+        <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {audiences.map((audience) => (
+            <div key={audience.title} className="bg-background p-6">
+              <AudienceIcon name={audience.icon} />
+              <h3 className="mt-5 font-heading text-xl uppercase leading-tight tracking-wide">
+                {audience.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{audience.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            kicker="Field work"
+            title="Built in Homer"
+            body="A look at recent installs, from trail lighting to full audio builds."
+          />
+          <TextLink to="/gallery">
+            See the gallery
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </TextLink>
+        </div>
+        <div className="mt-12 grid gap-4 md:grid-cols-3 md:grid-rows-2">
+          {homeGallery.map((item, index) => (
+            <Link
+              key={item.id}
+              to="/gallery"
+              className={`group relative overflow-hidden rounded-sm border border-border ${
+                index === 0 ? "md:col-span-2 md:row-span-2" : ""
+              }`}
+            >
+              <div
+                className={`relative overflow-hidden ${
+                  index === 0 ? "aspect-[16/10] md:h-full md:min-h-[420px] md:aspect-auto" : "aspect-[16/10]"
+                }`}
+              >
+                {item.src ? (
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <PhotoSlot label={item.caption} />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/80">
+                  {item.caption}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <BrandStrip />
+      <div className="pt-16">
+        <CtaPanel />
+      </div>
+    </>
+  );
+}
