@@ -41,7 +41,11 @@ const selectChevron =
 
 export function BookPage() {
   const [params, setParams] = useSearchParams();
-  const category = categoryFromSearch(params.get("category"), params.get("service"));
+  const [paramsReady, setParamsReady] = useState(false);
+  const category = categoryFromSearch(
+    paramsReady ? params.get("category") : null,
+    paramsReady ? params.get("service") : null,
+  );
   const [draft, setDraft] = useState<QuoteDraft>(emptyQuoteDraft);
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
@@ -56,9 +60,14 @@ export function BookPage() {
   const activeCategory = quoteCategoryById(category);
 
   useEffect(() => {
+    setParamsReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!paramsReady) return;
     if (params.get("category") === category) return;
     setParams({ category }, { replace: true });
-  }, [category, params, setParams]);
+  }, [category, params, paramsReady, setParams]);
 
   function update<K extends keyof QuoteDraft>(key: K, value: QuoteDraft[K]) {
     setDraft((current) => ({ ...current, [key]: value }));

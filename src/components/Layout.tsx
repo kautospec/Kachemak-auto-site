@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { ScrollToTop } from "./ScrollToTop";
+import { SeoManager } from "./SeoManager";
 
 export function Layout() {
   return (
@@ -12,6 +13,7 @@ export function Layout() {
       >
         Skip to content
       </a>
+      <SeoManager />
       <ScrollToTop />
       <Header />
       <main id="main" className="flex-1">

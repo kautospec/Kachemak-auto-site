@@ -16,7 +16,7 @@ npm run build
 npm run preview
 ```
 
-The build output is in `dist/` and is served by the Cloudflare Worker in `worker/index.ts`.
+The build output is in `dist/` and is served by the Cloudflare Worker in `worker/index.ts`. `npm run build` also prerenders `/`, `/services`, `/gallery`, `/about`, `/contact`, and `/book` to static HTML for crawlers and link previews.
 
 ### Cloudflare Workers
 
