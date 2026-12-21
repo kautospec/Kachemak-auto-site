@@ -31,6 +31,7 @@ export const photos = {
   snowLed: "/images/f150-snow-led.jpg",
   bulbHousing: "/images/lucas-bulb-housing.jpg",
   bulbWorkbench: "/images/lucas-bulb-workbench.jpg",
+  arcticStartLineup: "/images/arctic-start-lineup.png",
 } as const;
 
 export type ServiceSlug =
@@ -58,10 +59,13 @@ export const services: Service[] = [
     slug: "remote-starts",
     number: "01",
     icon: "radio",
-    title: "Arctic Start Systems",
+    title: "Arctic Start Remote Starts",
     tagline: "The only remote start brand we install",
     blurb:
       "Arctic Start systems installed with the right bypass modules, so the vehicle starts clean at twenty below and never throws a dash light.",
+    image: photos.arcticStartLineup,
+    imageAlt:
+      "Arctic Start remote lineup: Flex 1, Flex 2, Bolt 2, Edge 3X, and Drone X2 with DroneMobile smartphone control",
     detail:
       "We install Arctic Start one-way and two-way remotes, long-range kits and Drone Mobile phone modules for gas and diesel rigs. Every job gets a tach and voltage check, a hood safety switch, and a shutdown that respects your factory alarm.",
     includes: [

@@ -97,12 +97,20 @@ export function HomePage() {
                     <img
                       src={service.image}
                       alt={service.imageAlt ?? service.title}
-                      className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+                      className={
+                        service.slug === "remote-starts"
+                          ? "h-full w-full object-contain"
+                          : "h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+                      }
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
-                    <span className="absolute left-3 top-3 font-mono text-[10px] tracking-[0.24em] text-primary">
-                      {service.number}
-                    </span>
+                    {service.slug === "remote-starts" ? null : (
+                      <>
+                        <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
+                        <span className="absolute left-3 top-3 font-mono text-[10px] tracking-[0.24em] text-primary">
+                          {service.number}
+                        </span>
+                      </>
+                    )}
                   </>
                 ) : (
                   <PhotoSlot label={service.title} number={service.number} compact />
