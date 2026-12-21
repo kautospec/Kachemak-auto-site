@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
+import { ResponsiveImage } from "../components/ResponsiveImage";
 import { PageHero } from "../components/SectionHeading";
 import { ServiceIcon } from "../components/Icons";
 import { quoteCategoryForService } from "../data/quoteCategories";
@@ -66,9 +67,11 @@ export function ServicesPage() {
                       key={photo.caption}
                       className="overflow-hidden rounded-sm border border-border"
                     >
-                      <img
+                      <ResponsiveImage
                         src={photo.src}
                         alt={photo.alt}
+                        sizes="(min-width: 1024px) 25vw, 50vw"
+                        pictureClassName="block w-full"
                         className="aspect-[4/3] w-full object-cover"
                       />
                       <figcaption className="border-t border-border bg-card px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">

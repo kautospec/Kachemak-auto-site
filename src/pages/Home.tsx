@@ -5,6 +5,7 @@ import { OutlineLink, PrimaryLink, TextLink } from "../components/Buttons";
 import { CtaPanel } from "../components/CtaPanel";
 import { AudienceIcon, ServiceIcon } from "../components/Icons";
 import { PhotoSlot } from "../components/PhotoSlot";
+import { ResponsiveImage } from "../components/ResponsiveImage";
 import { SectionHeading } from "../components/SectionHeading";
 import {
   audiences,
@@ -27,10 +28,13 @@ export function HomePage() {
   return (
     <>
       <section className="relative isolate overflow-hidden border-b border-border">
-        <img
+        <ResponsiveImage
           src={photos.hero}
           alt="2018 Ford F-150 in falling snow at night with crisp white LED headlights"
-          className="absolute inset-0 h-full w-full object-cover object-[58%_46%] brightness-[1.35] contrast-110"
+          sizes="100vw"
+          priority
+          pictureClassName="absolute inset-0 block h-full w-full"
+          className="h-full w-full object-cover object-[58%_46%] brightness-[1.35] contrast-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-background/5" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/88 via-background/35 to-transparent" />
@@ -94,9 +98,11 @@ export function HomePage() {
               <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-sm">
                 {service.image ? (
                   <>
-                    <img
+                    <ResponsiveImage
                       src={service.image}
                       alt={service.imageAlt ?? service.title}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      pictureClassName="block h-full w-full"
                       className={
                         service.slug === "remote-starts"
                           ? "h-full w-full object-contain"
@@ -225,10 +231,12 @@ export function HomePage() {
                 }`}
               >
                 {item.src ? (
-                  <img
+                  <ResponsiveImage
                     src={item.src}
                     alt={item.alt}
-                    className="absolute inset-0 h-full w-full object-cover"
+                    sizes={index === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
+                    pictureClassName="absolute inset-0 block h-full w-full"
+                    className="h-full w-full object-cover"
                   />
                 ) : (
                   <PhotoSlot label={item.caption} />

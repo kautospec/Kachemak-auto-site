@@ -1,5 +1,6 @@
 import { BrandStrip } from "../components/BrandStrip";
 import { CtaPanel } from "../components/CtaPanel";
+import { ResponsiveImage } from "../components/ResponsiveImage";
 import { PageHero } from "../components/SectionHeading";
 import { photos, pillars, shop } from "../data/site";
 
@@ -34,9 +35,11 @@ export function AboutPage() {
             </p>
           </div>
           <div className="min-h-[320px] overflow-hidden rounded-sm border border-border lg:min-h-full">
-            <img
+            <ResponsiveImage
               src={photos.beamComparison}
               alt="2018 Ford F-150 aimed at a garage door for a Lucas Lighting LED vs factory halogen comparison"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              pictureClassName="block h-full min-h-[320px] w-full"
               className="h-full min-h-[320px] w-full object-cover object-[50%_42%]"
             />
           </div>

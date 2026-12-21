@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { GalleryItem } from "../data/site";
+import { ResponsiveImage } from "./ResponsiveImage";
 
 export function Lightbox({
   items,
@@ -55,9 +56,11 @@ export function Lightbox({
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 py-4" onClick={onClose}>
-        <img
+        <ResponsiveImage
           src={item.src}
           alt={item.alt}
+          sizes="100vw"
+          pictureClassName="block"
           className="max-h-full max-w-full rounded-sm border border-border object-contain"
           onClick={(event) => event.stopPropagation()}
         />

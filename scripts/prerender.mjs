@@ -1,7 +1,13 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { prerenderRoutes, render, renderSeoHead, seoForPath } from "../dist-ssr/entry-server.js";
+import {
+  heroWebpSrcSet,
+  prerenderRoutes,
+  render,
+  renderSeoHead,
+  seoForPath,
+} from "../dist-ssr/entry-server.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -30,15 +36,15 @@ for (const routePath of prerenderRoutes) {
 }
 
 function injectHtml(templateHtml, seo, appHtml) {
-  const preloads = [];
-  const markup = appHtml.replace(/<link rel="preload" as="image" href="[^"]+"\/?>/g, (tag) => {
-    preloads.push(tag);
-    return "";
-  });
+  const markup = appHtml.replace(/<link rel="preload" as="image"[^>]*>/g, "");
+  const heroPreload =
+    seo.path === "/"
+      ? `\n    <link rel="preload" as="image" type="image/webp" imagesrcset="${heroWebpSrcSet}" imagesizes="100vw" fetchpriority="high" />`
+      : "";
 
   let html = templateHtml.replace(/<title>[\s\S]*?<\/title>\s*/i, "");
   html = html.replace(/<meta\s+name="description"[\s\S]*?\/>\s*/i, "");
-  html = html.replace("<!--seo-head-->", `${renderSeoHead(seo)}${preloads.length ? `\n    ${preloads.join("\n    ")}` : ""}`);
+  html = html.replace("<!--seo-head-->", `${renderSeoHead(seo)}${heroPreload}`);
   html = html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
   return html;
 }

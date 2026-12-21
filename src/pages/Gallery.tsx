@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Lightbox } from "../components/Lightbox";
+import { ResponsiveImage } from "../components/ResponsiveImage";
 import { PhotoSlot } from "../components/PhotoSlot";
 import { PageHero } from "../components/SectionHeading";
 import { galleryFilters, galleryItems, type GalleryCategory } from "../data/site";
@@ -53,10 +54,12 @@ export function GalleryPage() {
           const content = (
             <>
               {item.src ? (
-                <img
+                <ResponsiveImage
                   src={item.src}
                   alt={item.alt}
-                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  pictureClassName="absolute inset-0 block h-full w-full"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               ) : (
                 <div className="absolute inset-0">

@@ -1,0 +1,60 @@
+export type ImageAsset = {
+  src: string;
+  stem: string;
+  width: number;
+  height: number;
+  widths: number[];
+};
+
+export const imageAssets: Record<string, ImageAsset> = {
+  "/images/f150-snow-led.jpg": {
+    src: "/images/f150-snow-led.jpg",
+    stem: "/images/f150-snow-led",
+    width: 1500,
+    height: 2000,
+    widths: [480, 800, 1200, 1500],
+  },
+  "/images/f150-beam-comparison.jpg": {
+    src: "/images/f150-beam-comparison.jpg",
+    stem: "/images/f150-beam-comparison",
+    width: 1500,
+    height: 2000,
+    widths: [480, 800, 1200],
+  },
+  "/images/lucas-bulb-housing.jpg": {
+    src: "/images/lucas-bulb-housing.jpg",
+    stem: "/images/lucas-bulb-housing",
+    width: 1500,
+    height: 2000,
+    widths: [480, 800, 1200],
+  },
+  "/images/lucas-bulb-workbench.jpg": {
+    src: "/images/lucas-bulb-workbench.jpg",
+    stem: "/images/lucas-bulb-workbench",
+    width: 1500,
+    height: 2000,
+    widths: [480, 800, 1200],
+  },
+  "/images/arctic-start-lineup.png": {
+    src: "/images/arctic-start-lineup.png",
+    stem: "/images/arctic-start-lineup",
+    width: 1200,
+    height: 900,
+    widths: [480, 800, 1200],
+  },
+};
+
+export function imageAssetFor(src: string): ImageAsset {
+  const asset = imageAssets[src];
+  if (!asset) {
+    throw new Error(`No responsive image asset registered for ${src}`);
+  }
+  return asset;
+}
+
+export function webpSrcSet(asset: ImageAsset): string {
+  return asset.widths.map((width) => `${asset.stem}-${width}.webp ${width}w`).join(", ");
+}
+
+export const heroImage = imageAssets["/images/f150-snow-led.jpg"];
+export const heroWebpSrcSet = webpSrcSet(heroImage);

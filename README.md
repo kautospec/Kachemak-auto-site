@@ -34,7 +34,8 @@ The `/book` form validates the request and posts it to `/api/quote`. The Worker 
 Real shop photos live in `public/images/`. Remaining gallery cards are labeled **Photo slot ready** so they can be replaced later:
 
 1. Drop a new image into `public/images/`
-2. Point the matching item in `src/data/site.ts` at that file (`src: "/images/your-photo.jpg"`)
+2. Run `npm run optimize-images` to generate responsive WebP variants
+3. Register the image in `src/data/images.ts` and point the matching item in `src/data/site.ts` at the original file (`src: "/images/your-photo.jpg"`)
 
 ## Shop
 

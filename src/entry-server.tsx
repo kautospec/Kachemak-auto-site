@@ -5,6 +5,7 @@ import App from "./App";
 import { seoRoutes } from "./seo";
 
 export { autoRepairJsonLd, canonicalUrl, renderSeoHead, seoForPath, seoRoutes } from "./seo";
+export { heroWebpSrcSet } from "./data/images";
 
 export const prerenderRoutes = seoRoutes.map((route) => route.path);
 
