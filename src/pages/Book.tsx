@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ArrowRight, Check, Clock, Copy, Mail, Phone } from "lucide-react";
+import { ArrowRight, Check, Clock, Copy, Phone } from "lucide-react";
 import { OutlineButton, PrimaryButton } from "../components/Buttons";
 import { PageHero } from "../components/SectionHeading";
 import {
@@ -27,7 +27,6 @@ import {
   formatQuoteSummary,
   isValidEmail,
   phoneDigits,
-  quoteMailtoHref,
   vehicleLabel,
   type QuoteDraft,
 } from "../lib/quote";
@@ -44,16 +43,14 @@ export function BookPage() {
   const [params, setParams] = useSearchParams();
   const category = categoryFromSearch(params.get("category"), params.get("service"));
   const [draft, setDraft] = useState<QuoteDraft>(emptyQuoteDraft);
+  const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
+  const [sendFailed, setSendFailed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<{ category: QuoteCategoryId; draft: QuoteDraft } | null>(
     null,
   );
   const [copied, setCopied] = useState(false);
-
-  const mailto = useMemo(
-    () => (submitted ? quoteMailtoHref(submitted.category, submitted.draft) : ""),
-    [submitted],
-  );
 
   const models = modelsForMake(draft.make);
   const activeCategory = quoteCategoryById(category);
@@ -66,12 +63,15 @@ export function BookPage() {
   function update<K extends keyof QuoteDraft>(key: K, value: QuoteDraft[K]) {
     setDraft((current) => ({ ...current, [key]: value }));
     if (error) setError("");
+    if (sendFailed) setSendFailed(false);
   }
 
   function selectCategory(next: QuoteCategoryId) {
+    if (submitting) return;
     setParams({ category: next }, { replace: true });
     if (submitted) setSubmitted(null);
     if (error) setError("");
+    if (sendFailed) setSendFailed(false);
   }
 
   function onMakeChange(make: string) {
@@ -83,6 +83,7 @@ export function BookPage() {
       makeOther: make === "Other" ? current.makeOther : "",
     }));
     if (error) setError("");
+    if (sendFailed) setSendFailed(false);
   }
 
   function onModelChange(model: string) {
@@ -92,10 +93,12 @@ export function BookPage() {
       modelOther: model === "Other" ? current.modelOther : "",
     }));
     if (error) setError("");
+    if (sendFailed) setSendFailed(false);
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
     const next: QuoteDraft = {
       ...draft,
       firstName: draft.firstName.trim(),
@@ -162,11 +165,36 @@ export function BookPage() {
     }
 
     setError("");
+    setSendFailed(false);
     setDraft(next);
-    setSubmitted({ category, draft: next });
-    window.requestAnimationFrame(() => {
-      document.getElementById("quote-summary")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    setSubmitting(true);
+
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ category, ...next, honeypot }),
+      });
+      const result = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
+
+      if (!response.ok || !result?.ok) {
+        setSendFailed(true);
+        setError(result?.error || "We could not send your request.");
+        return;
+      }
+
+      setSubmitted({ category, draft: next });
+      window.requestAnimationFrame(() => {
+        document.getElementById("quote-summary")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    } catch {
+      setSendFailed(true);
+      setError("We could not send your request.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   async function copySummary() {
@@ -176,7 +204,7 @@ export function BookPage() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setError("Could not copy the request. Use the email button instead.");
+      setError("Could not copy the request.");
     }
   }
 
@@ -231,11 +259,10 @@ export function BookPage() {
             <span className="flex h-11 w-11 items-center justify-center rounded-sm bg-primary text-primary-foreground glow-cyan">
               <Check className="h-5 w-5" strokeWidth={3} />
             </span>
-            <h2 className="mt-6 font-heading text-3xl uppercase tracking-tight">Request ready</h2>
+            <h2 className="mt-6 font-heading text-3xl uppercase tracking-tight">Request sent</h2>
             <p className="mt-3 text-muted-foreground">
-              Thanks {submitted.draft.firstName}. This form does not send on its own. Open the email
-              with your details filled in, or copy the request and send it to {shop.email}. If it is
-              urgent, call the shop.
+              Thanks {submitted.draft.firstName}. We received your quote request and will come back
+              with the parts, the labor and a date in the bay. If it is urgent, call the shop.
             </p>
             <dl className="mt-6 space-y-3 rounded-sm border border-border bg-background p-5 text-sm">
               <SummaryRow label="Category" value={quoteCategoryById(submitted.category).label} />
@@ -273,13 +300,6 @@ export function BookPage() {
               </div>
             </dl>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={mailto}
-                className="inline-flex h-10 items-center justify-center rounded-sm bg-primary px-6 font-mono text-xs uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90"
-              >
-                <Mail className="mr-2 h-4 w-4" />
-                Open email
-              </a>
               <OutlineButton type="button" onClick={copySummary} className="h-10 px-6">
                 <Copy className="mr-2 h-4 w-4" />
                 {copied ? "Copied" : "Copy request"}
@@ -559,11 +579,42 @@ export function BookPage() {
               />
             </div>
 
-            {error ? <p className="mt-4 text-sm text-destructive">{error}</p> : null}
+            <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+              <label htmlFor="company-website">Company website</label>
+              <input
+                id="company-website"
+                name="honeypot"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(event) => setHoneypot(event.target.value)}
+              />
+            </div>
 
-            <PrimaryButton type="submit" className="mt-6 w-full">
-              Send Request
-              <ArrowRight className="ml-2 h-4 w-4" />
+            {error ? (
+              <p className="mt-4 text-sm text-destructive">
+                {error}
+                {sendFailed ? (
+                  <>
+                    {" "}
+                    Call{" "}
+                    <a href={shop.phoneHref} className="underline underline-offset-2">
+                      {shop.phone}
+                    </a>{" "}
+                    or email{" "}
+                    <a href={`mailto:${shop.email}`} className="underline underline-offset-2">
+                      {shop.email}
+                    </a>
+                    .
+                  </>
+                ) : null}
+              </p>
+            ) : null}
+
+            <PrimaryButton type="submit" className="mt-6 w-full" disabled={submitting}>
+              {submitting ? "Sending..." : "Send Request"}
+              {submitting ? null : <ArrowRight className="ml-2 h-4 w-4" />}
             </PrimaryButton>
             <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               No spam. We only use this to quote your job.

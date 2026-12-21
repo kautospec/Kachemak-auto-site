@@ -16,17 +16,18 @@ npm run build
 npm run preview
 ```
 
-The build output is in `dist/` and can be hosted on Cloudflare Pages, Netlify, Grok Build, or any static host.
+The build output is in `dist/` and is served by the Cloudflare Worker in `worker/index.ts`.
 
-### Cloudflare Pages / Netlify
+### Cloudflare Workers
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- SPA fallback is included (`public/_redirects` and `netlify.toml`)
+- Worker entry: `worker/index.ts`
+- SPA fallback is handled by `wrangler.jsonc` (`not_found_handling: "single-page-application"`)
 
 ## Quote requests
 
-The `/book` form validates the request, shows a summary, and opens a pre-filled email to `kautospec@gmail.com`. Visitors can also copy the request. No server is required.
+The `/book` form validates the request and posts it to `/api/quote`. The Worker emails the shop at `kautospec@gmail.com` through the Cloudflare `send_email` binding. Visitors can still copy the submitted request after it is sent.
 
 ## Photos
 
