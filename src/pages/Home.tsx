@@ -18,7 +18,6 @@ import {
 } from "../data/site";
 
 const stats = [
-  { label: "Est.", value: shop.founded },
   { label: "Shop", value: "Homer, AK" },
   { label: "Focus", value: "12-volt" },
   { label: "Bay", value: "By appointment" },
@@ -63,13 +62,15 @@ export function HomePage() {
               {shop.phone}
             </OutlineLink>
           </div>
-          <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-y-6 border-t border-border/70 pt-6 sm:grid-cols-4">
+          <dl className="mt-14 grid max-w-3xl grid-cols-3 gap-x-4 gap-y-6 border-t border-border/70 pt-6">
             {stats.map((stat) => (
               <div key={stat.label}>
                 <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
                   {stat.label}
                 </dt>
-                <dd className="mt-1 font-heading text-xl uppercase tracking-wide">{stat.value}</dd>
+                <dd className="mt-1 font-heading text-base uppercase leading-tight tracking-wide sm:text-xl">
+                  {stat.value}
+                </dd>
               </div>
             ))}
           </dl>

@@ -12,9 +12,8 @@ export function AboutPage() {
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div className="space-y-5 text-muted-foreground">
             <p className="text-lg text-foreground/90">
-              {shop.name} has been wiring trucks, cars and work rigs in Homer since {shop.founded}.
-              One bay, one standard: if it is not good enough for our own trucks, it does not go out
-              the door.
+              {shop.name} wires trucks, cars and work rigs in Homer. One bay, one standard: if it is
+              not good enough for our own trucks, it does not go out the door.
             </p>
             <p>
               This is a town where a vehicle has to work in the dark, in the snow and in salt spray.

@@ -8,7 +8,6 @@ export const shop = {
   street: "41551 Wandering St Unit 4",
   city: "Homer, AK 99603",
   coords: "59.67195° N / 151.44399° W",
-  founded: "2026",
   hours: [
     { day: "Monday – Friday", time: "9:00 AM – 6:00 PM" },
     { day: "Saturday", time: "Closed" },
