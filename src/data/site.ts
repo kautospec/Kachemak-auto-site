@@ -32,6 +32,7 @@ export const photos = {
   bulbHousing: "/images/lucas-bulb-housing.jpg",
   bulbWorkbench: "/images/lucas-bulb-workbench.jpg",
   arcticStartLineup: "/images/arctic-start-lineup.png",
+  morimotoPod: "/images/morimoto-4banger-pod.jpg",
 } as const;
 
 export type ServiceSlug =
@@ -81,6 +82,8 @@ export const services: Service[] = [
     icon: "lightbulb",
     title: "Aftermarket Lighting",
     tagline: "See the moose before the moose sees you",
+    image: photos.morimotoPod,
+    imageAlt: "Yellow tube-mounted Morimoto 4Banger combo-beam LED pod light",
     blurb:
       "Light bars, pods and ditch lights wired to a proper switch panel with relays, fuses and weather-sealed connections that survive the coast.",
     detail:
@@ -294,10 +297,11 @@ export const galleryItems: GalleryItem[] = [
     alt: "Photo slot ready for an Arctic Start install",
   },
   {
-    id: "slot-lighting",
+    id: "morimoto-pod",
     category: "aftermarket-lighting",
-    caption: "Aftermarket lighting · photo slot ready",
-    alt: "Photo slot ready for an aftermarket lighting install",
+    src: photos.morimotoPod,
+    caption: "Morimoto 4Banger · yellow combo beam",
+    alt: "Yellow tube-mounted Morimoto 4Banger combo-beam LED pod light",
   },
   {
     id: "slot-audio",

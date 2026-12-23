@@ -60,6 +60,17 @@ export function ServicesPage() {
                 {service.tagline}
               </p>
               <p className="mt-5 text-muted-foreground">{service.detail}</p>
+              {service.slug === "aftermarket-lighting" && service.image ? (
+                <figure className="mt-8 overflow-hidden rounded-sm border border-border">
+                  <ResponsiveImage
+                    src={service.image}
+                    alt={service.imageAlt ?? service.title}
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    pictureClassName="block w-full"
+                    className="aspect-[3/2] w-full object-cover"
+                  />
+                </figure>
+              ) : null}
               {service.slug === "led-headlight-conversions" ? (
                 <div className="mt-8 grid grid-cols-2 gap-3">
                   {ledHighlights.map((photo) => (

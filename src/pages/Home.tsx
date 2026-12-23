@@ -106,7 +106,9 @@ export function HomePage() {
                       className={
                         service.slug === "remote-starts"
                           ? "h-full w-full object-contain"
-                          : "h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+                          : service.slug === "aftermarket-lighting"
+                            ? "h-full w-full object-cover"
+                            : "h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
                       }
                     />
                     {service.slug === "remote-starts" ? null : (

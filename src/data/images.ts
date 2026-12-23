@@ -42,6 +42,13 @@ export const imageAssets: Record<string, ImageAsset> = {
     height: 900,
     widths: [480, 800, 1200],
   },
+  "/images/morimoto-4banger-pod.jpg": {
+    src: "/images/morimoto-4banger-pod.jpg",
+    stem: "/images/morimoto-4banger-pod",
+    width: 1500,
+    height: 1000,
+    widths: [480, 800, 1200, 1500],
+  },
 };
 
 export function imageAssetFor(src: string): ImageAsset {

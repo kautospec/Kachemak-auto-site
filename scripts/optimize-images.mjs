@@ -12,6 +12,7 @@ const WIDTHS_BY_FILE = {
   "lucas-bulb-housing.jpg": [480, 800, 1200],
   "lucas-bulb-workbench.jpg": [480, 800, 1200],
   "arctic-start-lineup.png": [480, 800, 1200],
+  "morimoto-4banger-pod.jpg": [480, 800, 1200, 1500],
 };
 
 const QUALITY_BY_FILE = {
@@ -20,6 +21,7 @@ const QUALITY_BY_FILE = {
   "lucas-bulb-housing.jpg": 62,
   "lucas-bulb-workbench.jpg": 55,
   "arctic-start-lineup.png": 82,
+  "morimoto-4banger-pod.jpg": 72,
 };
 
 const files = (await readdir(imagesDir)).filter((name) => /\.(jpe?g|png)$/i.test(name));
