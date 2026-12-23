@@ -31,6 +31,7 @@ export const photos = {
   bulbHousing: "/images/lucas-bulb-housing.jpg",
   bulbWorkbench: "/images/lucas-bulb-workbench.jpg",
   arcticStartLineup: "/images/arctic-start-lineup.png",
+  aftermarketLightingLineup: "/images/aftermarket-lighting-lineup.png",
   morimotoPod: "/images/morimoto-4banger-pod.jpg",
 } as const;
 
@@ -51,6 +52,8 @@ export type Service = {
   includes: string[];
   image?: string;
   imageAlt?: string;
+  tileImage?: string;
+  tileImageAlt?: string;
   icon: "radio" | "lightbulb" | "sun" | "audio" | "truck";
 };
 
@@ -83,6 +86,9 @@ export const services: Service[] = [
     tagline: "See the moose before the moose sees you",
     image: photos.morimotoPod,
     imageAlt: "Yellow tube-mounted Morimoto 4Banger combo-beam LED pod light",
+    tileImage: photos.aftermarketLightingLineup,
+    tileImageAlt:
+      "Aftermarket lighting lineup: Rigid SR-Series and E-Series light bars, Morimoto 4Banger and 1Banger pods, Diode Dynamics SS3 and SS5 LED pods, and Vision X Light Cannon and CR-7 Pro pods",
     blurb:
       "Light bars, pods and ditch lights wired to a proper switch panel with relays, fuses and weather-sealed connections that survive the coast.",
     detail:

@@ -88,53 +88,58 @@ export function HomePage() {
           </TextLink>
         </div>
         <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <Link
-              key={service.slug}
-              to={`/services#${service.slug}`}
-              className="group relative flex flex-col bg-card p-6 transition-colors hover:bg-secondary/60"
-            >
-              <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-sm">
-                {service.image ? (
-                  <>
-                    <ResponsiveImage
-                      src={service.image}
-                      alt={service.imageAlt ?? service.title}
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      pictureClassName="block h-full w-full"
-                      className={
-                        service.slug === "remote-starts"
-                          ? "h-full w-full object-contain"
-                          : service.slug === "aftermarket-lighting"
-                            ? "h-full w-full object-cover"
+          {services.map((service) => {
+            const tileSrc = service.tileImage ?? service.image;
+            const tileAlt = service.tileImageAlt ?? service.imageAlt ?? service.title;
+            const isGraphicCard =
+              service.slug === "remote-starts" || service.slug === "aftermarket-lighting";
+
+            return (
+              <Link
+                key={service.slug}
+                to={`/services#${service.slug}`}
+                className="group relative flex flex-col bg-card p-6 transition-colors hover:bg-secondary/60"
+              >
+                <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-sm">
+                  {tileSrc ? (
+                    <>
+                      <ResponsiveImage
+                        src={tileSrc}
+                        alt={tileAlt}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        pictureClassName="block h-full w-full"
+                        className={
+                          isGraphicCard
+                            ? "h-full w-full object-contain"
                             : "h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
-                      }
-                    />
-                    {service.slug === "remote-starts" ? null : (
-                      <>
-                        <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
-                        <span className="absolute left-3 top-3 font-mono text-[10px] tracking-[0.24em] text-primary">
-                          {service.number}
-                        </span>
-                      </>
-                    )}
-                  </>
-                ) : (
-                  <PhotoSlot label={service.title} number={service.number} compact />
-                )}
-              </div>
-              <div className="flex items-center gap-3">
-                <ServiceIcon name={service.icon} />
-                <h3 className="font-heading text-2xl uppercase leading-none tracking-wide">
-                  {service.title}
-                </h3>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.blurb}</p>
-              <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-primary">
-                {service.tagline}
-              </span>
-            </Link>
-          ))}
+                        }
+                      />
+                      {isGraphicCard ? null : (
+                        <>
+                          <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
+                          <span className="absolute left-3 top-3 font-mono text-[10px] tracking-[0.24em] text-primary">
+                            {service.number}
+                          </span>
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    <PhotoSlot label={service.title} number={service.number} compact />
+                  )}
+                </div>
+                <div className="flex items-center gap-3">
+                  <ServiceIcon name={service.icon} />
+                  <h3 className="font-heading text-2xl uppercase leading-none tracking-wide">
+                    {service.title}
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.blurb}</p>
+                <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-primary">
+                  {service.tagline}
+                </span>
+              </Link>
+            );
+          })}
           <div className="flex flex-col justify-between bg-card p-6">
             <div>
               <p className="label-mono">Not on the list?</p>
