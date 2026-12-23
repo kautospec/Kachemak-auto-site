@@ -42,11 +42,9 @@ export function HomePage() {
             <span className="h-px w-10 bg-primary" />
             {shop.coords}
           </p>
-          <h1 className="mt-6 max-w-4xl font-heading text-6xl uppercase leading-[0.92] tracking-tight sm:text-7xl lg:text-8xl">
-            Light.
-            <span className="text-primary text-glow"> Sound.</span>
-            <br />
-            Customize.
+          <h1 className="mt-6 max-w-3xl font-heading text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">
+            Remote starts and 12-volt installs in{" "}
+            <span className="text-primary text-glow">Homer, AK</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg text-foreground/80">
             Remote starts, LED headlight conversions, aftermarket lighting, car audio and truck
