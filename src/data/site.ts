@@ -17,6 +17,13 @@ export const shop = {
     "https://www.google.com/maps/dir/?api=1&destination=41551+Wandering+St+Unit+4+Homer+AK+99603",
 } as const;
 
+export const shopAddress = `${shop.street}, ${shop.city}`;
+
+export const shopMapLinks = {
+  apple: `https://maps.apple.com/?q=${encodeURIComponent(shop.name)}&address=${encodeURIComponent(shopAddress)}`,
+  google: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${shopAddress}`)}`,
+} as const;
+
 export const navLinks = [
   { label: "Services", to: "/services" },
   { label: "Gallery", to: "/gallery" },
