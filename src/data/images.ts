@@ -56,6 +56,13 @@ export const imageAssets: Record<string, ImageAsset> = {
     height: 900,
     widths: [480, 800, 1200],
   },
+  "/images/truck-accessories-lineup-card.png": {
+    src: "/images/truck-accessories-lineup-card.png",
+    stem: "/images/truck-accessories-lineup-card",
+    width: 1200,
+    height: 900,
+    widths: [480, 800, 1200],
+  },
   "/images/morimoto-4banger-pod.jpg": {
     src: "/images/morimoto-4banger-pod.jpg",
     stem: "/images/morimoto-4banger-pod",

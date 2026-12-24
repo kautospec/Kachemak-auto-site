@@ -103,7 +103,8 @@ export function HomePage() {
             const isGraphicCard =
               service.slug === "remote-starts" ||
               service.slug === "aftermarket-lighting" ||
-              service.slug === "led-headlight-conversions";
+              service.slug === "led-headlight-conversions" ||
+              service.slug === "truck-accessories";
 
             return (
               <Link
