@@ -149,7 +149,9 @@ export function HomePage() {
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.blurb}</p>
                 <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-primary">
-                  {service.tagline}
+                  {service.slug === "remote-starts"
+                    ? "Warm cab before you step outside"
+                    : service.tagline}
                 </span>
               </Link>
             );
