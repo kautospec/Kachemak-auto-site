@@ -32,6 +32,7 @@ export const photos = {
   bulbWorkbench: "/images/lucas-bulb-workbench.jpg",
   arcticStartLineup: "/images/arctic-start-lineup.png",
   aftermarketLightingLineup: "/images/aftermarket-lighting-lineup.png",
+  ledHeadlightLineup: "/images/led-headlight-lineup-card.png",
   morimotoPod: "/images/morimoto-4banger-pod.jpg",
 } as const;
 
@@ -110,6 +111,9 @@ export const services: Service[] = [
     image: photos.bulbHousing,
     imageAlt:
       "Lucas Lighting LED bulb seated in a factory Ford headlight housing",
+    tileImage: photos.ledHeadlightLineup,
+    tileImageAlt:
+      "Kachemak Auto Specialties LED Headlight Conversions lineup featuring Lucas Lighting L3 and L5, Morimoto 2Stroke 4.0, and GTR Lighting Ultra 3 bulbs",
     blurb:
       "Lucas Lighting LED bulb upgrades plus projector and housing work, aimed on the wall so the cutoff stays clean and oncoming drivers stay happy.",
     detail:

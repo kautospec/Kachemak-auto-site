@@ -71,6 +71,17 @@ export function ServicesPage() {
                   />
                 </figure>
               ) : null}
+              {service.slug === "led-headlight-conversions" && service.tileImage ? (
+                <figure className="mt-8 overflow-hidden rounded-sm border border-border">
+                  <ResponsiveImage
+                    src={service.tileImage}
+                    alt={service.tileImageAlt ?? service.title}
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    pictureClassName="block w-full"
+                    className="aspect-[4/3] h-auto w-full object-contain"
+                  />
+                </figure>
+              ) : null}
               {service.slug === "led-headlight-conversions" ? (
                 <div className="mt-8 grid grid-cols-2 gap-3">
                   {ledHighlights.map((photo) => (

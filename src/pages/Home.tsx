@@ -101,7 +101,9 @@ export function HomePage() {
             const tileSrc = service.tileImage ?? service.image;
             const tileAlt = service.tileImageAlt ?? service.imageAlt ?? service.title;
             const isGraphicCard =
-              service.slug === "remote-starts" || service.slug === "aftermarket-lighting";
+              service.slug === "remote-starts" ||
+              service.slug === "aftermarket-lighting" ||
+              service.slug === "led-headlight-conversions";
 
             return (
               <Link
