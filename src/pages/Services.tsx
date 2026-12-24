@@ -71,7 +71,8 @@ export function ServicesPage() {
                   />
                 </figure>
               ) : null}
-              {service.slug === "led-headlight-conversions" && service.tileImage ? (
+              {(service.slug === "led-headlight-conversions" || service.slug === "car-audio") &&
+              service.tileImage ? (
                 <figure className="mt-8 overflow-hidden rounded-sm border border-border">
                   <ResponsiveImage
                     src={service.tileImage}

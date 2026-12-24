@@ -105,6 +105,7 @@ export function HomePage() {
               service.slug === "remote-starts" ||
               service.slug === "aftermarket-lighting" ||
               service.slug === "led-headlight-conversions" ||
+              service.slug === "car-audio" ||
               service.slug === "truck-accessories";
 
             return (

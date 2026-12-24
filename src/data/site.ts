@@ -40,6 +40,7 @@ export const photos = {
   arcticStartLineup: "/images/arctic-start-lineup.png",
   aftermarketLightingLineup: "/images/aftermarket-lighting-lineup.png",
   ledHeadlightLineup: "/images/led-headlight-lineup-card.png",
+  carAudioLineup: "/images/car-audio-lineup-card.png",
   truckAccessoriesLineup: "/images/truck-accessories-lineup-card.png",
   morimotoPod: "/images/morimoto-4banger-pod.jpg",
 } as const;
@@ -141,6 +142,9 @@ export const services: Service[] = [
     icon: "audio",
     title: "Car Audio",
     tagline: "Clean sound at highway speed",
+    tileImage: photos.carAudioLineup,
+    tileImageAlt:
+      "Kachemak Auto Specialties Car Audio & Electronics lineup featuring CarPlay stereos, speakers, subwoofers, amplifiers and DSPs, dash and backup cameras, sound deadening, and OEM integration",
     blurb:
       "Head units, amps, subs and sound deadening, tuned by ear in the truck instead of guessed at on a spec sheet.",
     detail:
