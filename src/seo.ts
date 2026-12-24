@@ -60,6 +60,8 @@ export const autoRepairJsonLd = {
   "@type": "AutoRepair",
   name: shop.name,
   url: SITE_ORIGIN,
+  logo: `${SITE_ORIGIN}/icon-512.png`,
+  image: `${SITE_ORIGIN}/images/f150-snow-led.jpg`,
   telephone: "+1-907-630-1486",
   email: shop.email,
   address: {

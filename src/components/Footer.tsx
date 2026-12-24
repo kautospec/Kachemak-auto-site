@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Clock, Mail, MapPin } from "lucide-react";
 import { navLinks, shop } from "../data/site";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
@@ -8,6 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
+            <Logo className="mb-8" imgClassName="h-12 w-auto sm:h-14" />
             <p className="label-mono">Basecamp</p>
             <a
               href={shop.phoneHref}

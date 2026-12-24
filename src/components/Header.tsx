@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, Phone, X } from "lucide-react";
 import { navLinks, shop } from "../data/site";
-import { Logo } from "./Logo";
+import { Logo, LogoMark } from "./Logo";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -27,9 +27,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 frosted">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:h-20 lg:px-8">
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-5 sm:h-20 sm:gap-4 lg:h-24 lg:px-8">
         <Logo />
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 md:flex lg:gap-8" aria-label="Primary">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
@@ -81,7 +81,10 @@ export function Header() {
               />
               <div className="absolute inset-y-0 right-0 flex h-full w-[86%] max-w-sm flex-col border-l border-border bg-background px-6 py-8 shadow-2xl">
                 <div className="mb-6 flex items-center justify-between">
-                  <p className="label-mono">Menu</p>
+                  <div className="flex items-center gap-3">
+                    <LogoMark className="h-9 w-9" />
+                    <p className="label-mono">Menu</p>
+                  </div>
                   <button
                     type="button"
                     className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-border"
