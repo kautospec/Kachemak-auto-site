@@ -167,7 +167,7 @@ export const services: Service[] = [
     tileImageAlt:
       "Kachemak Auto Specialties Truck Accessories lineup: tonneaus and racks, running boards with fender flares and mud flaps, all-weather floor mats and seat covers, B&W Tow & Stow hitch, and bed storage with a crossover toolbox and SwingCase",
     blurb:
-      "Bed racks, running boards, winches, hitches and dash cams, mounted and wired so nothing rattles loose on Anchor Point Road.",
+      "Tonneau covers, running boards, hitches, toolboxes, and bed racks—fitted and wired cleanly so nothing rattles loose on rough Alaska roads.",
     detail:
       "We fit accessories to how you use the truck: gear hauling, boat launches, winter commuting. Hardware gets torqued to spec and every electrical add-on gets its own protected circuit.",
     includes: [
