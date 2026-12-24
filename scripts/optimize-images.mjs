@@ -14,6 +14,7 @@ const WIDTHS_BY_FILE = {
   "arctic-start-lineup.png": [480, 800, 1200],
   "aftermarket-lighting-lineup.png": [480, 800, 1200],
   "led-headlight-lineup-card.png": [480, 800, 1200],
+  "truck-accessories-lineup-card.png": [480, 800, 1200],
   "morimoto-4banger-pod.jpg": [480, 800, 1200, 1500],
 };
 
@@ -25,6 +26,7 @@ const QUALITY_BY_FILE = {
   "arctic-start-lineup.png": 82,
   "aftermarket-lighting-lineup.png": 82,
   "led-headlight-lineup-card.png": 82,
+  "truck-accessories-lineup-card.png": 82,
   "morimoto-4banger-pod.jpg": 72,
 };
 

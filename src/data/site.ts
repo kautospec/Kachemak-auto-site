@@ -33,6 +33,7 @@ export const photos = {
   arcticStartLineup: "/images/arctic-start-lineup.png",
   aftermarketLightingLineup: "/images/aftermarket-lighting-lineup.png",
   ledHeadlightLineup: "/images/led-headlight-lineup-card.png",
+  truckAccessoriesLineup: "/images/truck-accessories-lineup-card.png",
   morimotoPod: "/images/morimoto-4banger-pod.jpg",
 } as const;
 
@@ -151,6 +152,9 @@ export const services: Service[] = [
     icon: "truck",
     title: "Truck Accessories",
     tagline: "Built out for the peninsula",
+    tileImage: photos.truckAccessoriesLineup,
+    tileImageAlt:
+      "Kachemak Auto Specialties Truck Accessories lineup: tonneaus and racks, running boards with fender flares and mud flaps, all-weather floor mats and seat covers, B&W Tow & Stow hitch, and bed storage with a crossover toolbox and SwingCase",
     blurb:
       "Bed racks, running boards, winches, hitches and dash cams, mounted and wired so nothing rattles loose on Anchor Point Road.",
     detail:
