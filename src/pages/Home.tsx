@@ -18,7 +18,16 @@ import {
 } from "../data/site";
 
 const stats = [
-  { label: "Shop", value: "Homer, AK" },
+  {
+    label: "Shop",
+    value: (
+      <>
+        41551 Wandering St, Unit 4
+        <br />
+        {shop.city}
+      </>
+    ),
+  },
   { label: "Focus", value: "12-volt" },
   { label: "Bay", value: "By appointment" },
 ];
@@ -60,13 +69,13 @@ export function HomePage() {
               {shop.phone}
             </OutlineLink>
           </div>
-          <dl className="mt-14 grid max-w-3xl grid-cols-3 gap-x-4 gap-y-6 border-t border-border/70 pt-6">
+          <dl className="mt-14 grid max-w-4xl grid-cols-3 gap-x-3 gap-y-6 border-t border-border/70 pt-6 sm:gap-x-6">
             {stats.map((stat) => (
-              <div key={stat.label}>
+              <div key={stat.label} className="min-w-0">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
                   {stat.label}
                 </dt>
-                <dd className="mt-1 font-heading text-base uppercase leading-tight tracking-wide sm:text-xl">
+                <dd className="mt-1 font-heading text-sm uppercase leading-tight tracking-wide sm:text-lg lg:text-xl">
                   {stat.value}
                 </dd>
               </div>
