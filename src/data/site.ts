@@ -75,7 +75,7 @@ export const services: Service[] = [
     title: "Arctic Start Remote Starts",
     tagline: "The only remote start brand we install",
     blurb:
-      "Arctic Start systems installed with the right bypass modules, so the vehicle starts clean at twenty below and never throws a dash light.",
+      "Arctic Start remote start systems, professionally installed and programmed specifically for your vehicle so it starts clean in Alaska winters and never throws a dash light.",
     image: photos.arcticStartLineup,
     imageAlt:
       "Arctic Start remote lineup: Flex 1, Flex 2, Bolt 2, Edge 3X, and Drone X2 with DroneMobile smartphone control",
