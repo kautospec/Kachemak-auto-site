@@ -95,6 +95,16 @@
   border-color: var(--color-border);
 }
 
+.hero-address-trigger {
+  cursor: pointer;
+  border-color: var(--color-border);
+}
+
+.hero-address-trigger:hover,
+.hero-address-trigger[aria-expanded="true"] {
+  border-color: var(--color-primary);
+}
+
 html {
   scroll-behavior: smooth;
 }
