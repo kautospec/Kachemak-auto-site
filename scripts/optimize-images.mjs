@@ -16,6 +16,7 @@ const WIDTHS_BY_FILE = {
   "led-headlight-lineup-card.png": [480, 800, 1200],
   "car-audio-lineup-card.png": [480, 800, 1200],
   "truck-accessories-lineup-card.png": [480, 800, 1200],
+  "rust-prevention-lineup-card.png": [480, 800, 1200],
   "morimoto-4banger-pod.jpg": [480, 800, 1200, 1500],
 };
 
@@ -29,6 +30,7 @@ const QUALITY_BY_FILE = {
   "led-headlight-lineup-card.png": 82,
   "car-audio-lineup-card.png": 82,
   "truck-accessories-lineup-card.png": 82,
+  "rust-prevention-lineup-card.png": 82,
   "morimoto-4banger-pod.jpg": 72,
 };
 

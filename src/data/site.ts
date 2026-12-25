@@ -42,6 +42,7 @@ export const photos = {
   ledHeadlightLineup: "/images/led-headlight-lineup-card.png",
   carAudioLineup: "/images/car-audio-lineup-card.png",
   truckAccessoriesLineup: "/images/truck-accessories-lineup-card.png",
+  rustPreventionLineup: "/images/rust-prevention-lineup-card.png",
   morimotoPod: "/images/morimoto-4banger-pod.jpg",
 } as const;
 
@@ -50,7 +51,8 @@ export type ServiceSlug =
   | "aftermarket-lighting"
   | "led-headlight-conversions"
   | "car-audio"
-  | "truck-accessories";
+  | "truck-accessories"
+  | "rust-prevention";
 
 export type Service = {
   slug: ServiceSlug;
@@ -64,7 +66,7 @@ export type Service = {
   imageAlt?: string;
   tileImage?: string;
   tileImageAlt?: string;
-  icon: "radio" | "lightbulb" | "sun" | "audio" | "truck";
+  icon: "radio" | "lightbulb" | "sun" | "audio" | "truck" | "shield";
 };
 
 export const services: Service[] = [
@@ -176,6 +178,27 @@ export const services: Service[] = [
       "Winches, bumpers and recovery gear",
       "Hitches, trailer plugs and brake controllers",
       "Dash cams and backup cameras",
+    ],
+  },
+  {
+    slug: "rust-prevention",
+    number: "06",
+    icon: "shield",
+    title: "Rust Prevention & Undercoating",
+    tagline: "No rubberized tar, zero trapped moisture",
+    tileImage: photos.rustPreventionLineup,
+    tileImageAlt:
+      "Kachemak Auto Specialties rust prevention lineup: frame and underbody coating, cavity fogging, clear or black lanolin finish, and annual touch-ups",
+    blurb:
+      "Heavy-duty lanolin undercoating in clear or black—creeping into frame rails, seams, and wheel wells to stop rust from coastal salt air and winter brine.",
+    detail:
+      "We apply heavy-duty lanolin-based undercoating in clear or black. The non-drying, self-healing barrier creeps into seams and welds and stops existing surface rust, unlike rubberized coatings that crack and trap moisture. Coverage includes the full underbody, frame rails, crossmembers, wheel wells and rocker panels, plus interior door, tailgate and frame cavity fogging. It is built for Homer coastal salt air, Kachemak Bay moisture and Kenai Peninsula winter road brine, with quick annual touch-ups available.",
+    includes: [
+      "Full underbody, frame rails and crossmembers",
+      "Wheel wells and rocker panels",
+      "Door, tailgate and frame cavity fogging",
+      "Clear or black lanolin finish",
+      "Annual touch-ups",
     ],
   },
 ];

@@ -5,6 +5,7 @@ import {
   Lightbulb,
   Mountain,
   Radio,
+  Shield,
   Speaker,
   Sun,
   Truck,
@@ -24,6 +25,7 @@ export function ServiceIcon({
     sun: Sun,
     audio: AudioLines,
     truck: Truck,
+    shield: Shield,
   };
   const Icon = icons[name];
   return <Icon className={className} />;

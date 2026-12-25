@@ -48,8 +48,8 @@ export function HomePage() {
             <span className="text-primary text-glow">Homer, AK</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg text-foreground/80">
-            Remote starts, LED headlight conversions, aftermarket lighting, car audio and truck
-            accessories, installed right here in Homer, Alaska.
+            Remote starts, LED headlight conversions, aftermarket lighting, car audio, truck
+            accessories and rust prevention, installed right here in Homer, Alaska.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <PrimaryLink to="/book">
@@ -90,7 +90,7 @@ export function HomePage() {
           <SectionHeading
             kicker="The Modification Lab"
             title="What we build"
-            body="Five specialties, one bay. Every job is wired, tested and finished the same way we would do it on our own trucks."
+            body="Six specialties, one bay. Every job is wired, tested and finished the same way we would do it on our own trucks."
           />
           <TextLink to="/services">
             All service details
@@ -106,7 +106,8 @@ export function HomePage() {
               service.slug === "aftermarket-lighting" ||
               service.slug === "led-headlight-conversions" ||
               service.slug === "car-audio" ||
-              service.slug === "truck-accessories";
+              service.slug === "truck-accessories" ||
+              service.slug === "rust-prevention";
 
             return (
               <Link
@@ -158,25 +159,25 @@ export function HomePage() {
               </Link>
             );
           })}
-          <div className="flex flex-col justify-between bg-card p-6">
-            <div>
-              <p className="label-mono">Not on the list?</p>
-              <h3 className="mt-4 font-heading text-3xl uppercase leading-none tracking-wide">
-                Ask anyway
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Dash cams, backup cameras, block heaters, trailer wiring, dual batteries. If it is
-                12-volt and it goes on a truck, we have probably done it.
-              </p>
-            </div>
-            <Link
-              to="/book"
-              className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-primary"
-            >
-              Send the details
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+        </div>
+        <div className="mt-4 flex flex-col gap-5 rounded-sm border border-border bg-card px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:px-8">
+          <div className="shrink-0">
+            <p className="label-mono">Not on the list?</p>
+            <h3 className="mt-2 font-heading text-3xl uppercase leading-none tracking-wide">
+              Ask anyway
+            </h3>
           </div>
+          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Dash cams, backup cameras, block heaters, trailer wiring, dual batteries. If it is
+            12-volt and it goes on a truck, we have probably done it.
+          </p>
+          <Link
+            to="/book"
+            className="inline-flex shrink-0 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-primary"
+          >
+            Send the details
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </section>
 

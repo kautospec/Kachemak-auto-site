@@ -15,12 +15,12 @@ export const seoRoutes: SeoRoute[] = [
     path: "/",
     title: "Kachemak Auto Specialties | Remote Starts, LED Lighting & Audio in Homer, AK",
     description:
-      "Homer, Alaska specialty shop for remote starts, LED headlight conversions, aftermarket lighting, car audio and truck accessories. Clean 12-volt installs built for the Kenai Peninsula.",
+      "Homer, Alaska specialty shop for remote starts, LED headlight conversions, aftermarket lighting, car audio, truck accessories and rust prevention. Clean installs built for the Kenai Peninsula.",
     image: `${SITE_ORIGIN}/images/f150-snow-led.jpg`,
   },
   {
     path: "/services",
-    title: "Services | Arctic Start, LED Lighting, Audio & Accessories | Kachemak Auto Specialties",
+    title: "Services | Arctic Start, LED Lighting, Audio, Accessories & Undercoating | Kachemak Auto Specialties",
     description:
       "Arctic Start remote starts and DroneMobile, LED headlight conversions, aftermarket lighting, car audio, rust prevention and undercoating, and truck accessories installed in Homer, Alaska.",
     image: `${SITE_ORIGIN}/images/arctic-start-lineup.png`,
@@ -43,7 +43,7 @@ export const seoRoutes: SeoRoute[] = [
     path: "/contact",
     title: "Contact & Hours | Kachemak Auto Specialties in Homer, AK",
     description:
-      "Call (907) 630-1486 or visit 41551 Wandering St Unit 4 in Homer, AK. Monday–Friday 9:00 AM–6:00 PM. Request a quote for remote starts, lighting, audio or accessories.",
+      "Call (907) 630-1486 or visit 41551 Wandering St Unit 4 in Homer, AK. Monday–Friday 9:00 AM–6:00 PM. Request a quote for remote starts, lighting, audio, accessories or undercoating.",
     image: `${SITE_ORIGIN}/images/f150-snow-led.jpg`,
   },
   {

@@ -118,6 +118,7 @@ const serviceToCategory: Record<string, QuoteCategoryId> = {
   "led-headlight-conversions": "lighting",
   "car-audio": "car-audio",
   "truck-accessories": "truck-accessories",
+  "rust-prevention": "rust-prevention",
 };
 
 export function isQuoteCategoryId(value: string | null): value is QuoteCategoryId {
