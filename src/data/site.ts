@@ -188,16 +188,16 @@ export const services: Service[] = [
     tagline: "No rubberized tar, zero trapped moisture",
     tileImage: photos.rustPreventionLineup,
     tileImageAlt:
-      "Kachemak Auto Specialties rust prevention lineup: frame and underbody coating, cavity fogging, clear or black lanolin finish, and annual touch-ups",
+      "Kachemak Auto Specialties rust prevention lineup: frame and underbody coating, cavity fogging, black lanolin finish, and annual touch-ups",
     blurb:
-      "Heavy-duty lanolin undercoating in clear or black—creeping into frame rails, seams, and wheel wells to stop rust from coastal salt air and winter brine.",
+      "Heavy-duty black lanolin undercoating—creeping into frame rails, seams, and wheel wells to stop rust from coastal salt air and winter brine.",
     detail:
-      "We apply heavy-duty lanolin-based undercoating in clear or black. The non-drying, self-healing barrier creeps into seams and welds and stops existing surface rust, unlike rubberized coatings that crack and trap moisture. Coverage includes the full underbody, frame rails, crossmembers, wheel wells and rocker panels, plus interior door, tailgate and frame cavity fogging. It is built for Homer coastal salt air, Kachemak Bay moisture and Kenai Peninsula winter road brine, with quick annual touch-ups available.",
+      "We apply heavy-duty black lanolin-based undercoating. The non-drying, self-healing barrier creeps into seams and welds and stops existing surface rust, unlike rubberized coatings that crack and trap moisture. Coverage includes the full underbody, frame rails, crossmembers, wheel wells and rocker panels, plus interior door, tailgate and frame cavity fogging. It is built for Homer coastal salt air, Kachemak Bay moisture and Kenai Peninsula winter road brine, with quick annual touch-ups available.",
     includes: [
       "Full underbody, frame rails and crossmembers",
       "Wheel wells and rocker panels",
       "Door, tailgate and frame cavity fogging",
-      "Clear or black lanolin finish",
+      "Black lanolin finish",
       "Annual touch-ups",
     ],
   },
