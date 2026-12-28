@@ -12,7 +12,7 @@ const TILE_IMAGE_VERSIONS: Record<string, string> = {
   "/images/arctic-start-lineup.png": "20261227b",
   "/images/aftermarket-lighting-lineup.png": TILE_IMAGE_VERSION,
   "/images/led-headlight-lineup-card.png": TILE_IMAGE_VERSION,
-  "/images/car-audio-lineup-card.png": TILE_IMAGE_VERSION,
+  "/images/car-audio-lineup-card.png": "20261227b",
   "/images/truck-accessories-lineup-card.png": TILE_IMAGE_VERSION,
   "/images/rust-prevention-lineup-card.png": TILE_IMAGE_VERSION,
 };
