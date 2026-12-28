@@ -3,7 +3,6 @@ import { ArrowRight, Check } from "lucide-react";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { PageHero } from "../components/SectionHeading";
 import { ServiceIcon } from "../components/Icons";
-import { quoteCategoryForService } from "../data/quoteCategories";
 import { photos, services, shop } from "../data/site";
 
 const ledHighlights = [
@@ -118,7 +117,7 @@ export function ServicesPage() {
                 ))}
               </ul>
               <Link
-                to={`/book?category=${quoteCategoryForService(service.slug) ?? "remote-start"}`}
+                to={`/book?service=${service.slug}`}
                 className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-sm border border-border font-mono text-[11px] uppercase tracking-[0.18em] hover:border-primary hover:text-primary"
               >
                 Get a quote on {service.title.toLowerCase()}

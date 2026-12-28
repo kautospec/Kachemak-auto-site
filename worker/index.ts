@@ -4,13 +4,26 @@ const FROM_NAME = "Kachemak Auto Specialties Website";
 const MAX_PHOTOS = 3;
 const MAX_PHOTO_BYTES = 1_500_000;
 
-const CATEGORY_LABELS = {
+const SERVICE_OPTIONS = [
+  "Remote Start",
+  "Lighting",
+  "Car Audio",
+  "Rust Prevention & Undercoating",
+  "Truck Accessories",
+  "Other / Not sure yet",
+] as const;
+
+const SERVICE_ALIASES: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
   "remote-start": "Remote Start",
+  "remote-starts": "Remote Start",
   lighting: "Lighting",
+  "aftermarket-lighting": "Lighting",
+  "led-headlight-conversions": "Lighting",
   "car-audio": "Car Audio",
   "rust-prevention": "Rust Prevention & Undercoating",
   "truck-accessories": "Truck Accessories",
-} as const;
+  other: "Other / Not sure yet",
+};
 
 const PREFERRED_CONTACTS = ["Text", "Call", "Email"] as const;
 const PREFERRED_TIMEFRAMES = ["ASAP", "Within 2 weeks", "This month", "Just getting a price"] as const;
@@ -21,8 +34,10 @@ const HEARD_ABOUT_OPTIONS = [
   "Drove by the shop",
   "Other",
 ] as const;
+const PUSH_TO_START_OPTIONS = ["Yes", "No"] as const;
+const TRANSMISSION_OPTIONS = ["Automatic", "Manual"] as const;
 
-type QuoteCategoryId = keyof typeof CATEGORY_LABELS;
+type QuoteService = (typeof SERVICE_OPTIONS)[number];
 type PreferredContact = (typeof PREFERRED_CONTACTS)[number];
 
 type QuotePhoto = {
@@ -32,7 +47,7 @@ type QuotePhoto = {
 };
 
 type QuotePayload = {
-  category: QuoteCategoryId;
+  services: QuoteService[];
   firstName: string;
   lastName: string;
   phone: string;
@@ -46,17 +61,9 @@ type QuotePayload = {
   makeOther: string;
   model: string;
   modelOther: string;
-  trimLevel: string;
   notes: string;
   transmission: string;
-  startType: string;
-  preferredControl: string;
-  droneMobile: string;
-  lightingType: string;
-  audioUpgrade: string;
-  vehicleClass: string;
-  applicationType: string;
-  accessoryType: string;
+  pushToStart: string;
   honeypot: string;
   photos: QuotePhoto[];
 };
@@ -68,8 +75,7 @@ interface Env {
   EMAIL: SendEmail;
 }
 
-const FIELD_LIMITS: Record<Exclude<keyof QuotePayload, "photos">, number> = {
-  category: 40,
+const FIELD_LIMITS: Record<Exclude<keyof QuotePayload, "photos" | "services">, number> = {
   firstName: 80,
   lastName: 80,
   phone: 40,
@@ -83,17 +89,9 @@ const FIELD_LIMITS: Record<Exclude<keyof QuotePayload, "photos">, number> = {
   makeOther: 120,
   model: 80,
   modelOther: 120,
-  trimLevel: 80,
   notes: 5000,
   transmission: 40,
-  startType: 40,
-  preferredControl: 80,
-  droneMobile: 20,
-  lightingType: 80,
-  audioUpgrade: 80,
-  vehicleClass: 80,
-  applicationType: 80,
-  accessoryType: 160,
+  pushToStart: 8,
   honeypot: 200,
 };
 
@@ -147,8 +145,8 @@ async function handleQuote(request: Request, env: Env): Promise<Response> {
 
   const customerName = `${payload.firstName} ${payload.lastName}`.trim();
   const vehicle = vehicleLabel(payload);
-  const service = CATEGORY_LABELS[payload.category];
-  const subject = `New Quote Request: ${service} — ${vehicle || "Vehicle TBD"} (${customerName})`;
+  const services = servicesLabel(payload.services);
+  const subject = `New Quote Request: ${services} — ${vehicle || "Vehicle TBD"} (${customerName})`;
   const rows = quoteRows(payload);
 
   try {
@@ -172,7 +170,7 @@ async function handleQuote(request: Request, env: Env): Promise<Response> {
 
 function readPayload(body: Record<string, unknown>): QuotePayload {
   return {
-    category: asCategory(body.category),
+    services: asServices(body.services, body.category),
     firstName: asString(body.firstName),
     lastName: asString(body.lastName),
     phone: asString(body.phone),
@@ -186,25 +184,17 @@ function readPayload(body: Record<string, unknown>): QuotePayload {
     makeOther: asString(body.makeOther),
     model: asString(body.model),
     modelOther: asString(body.modelOther),
-    trimLevel: asString(body.trimLevel),
     notes: asString(body.notes),
     transmission: asString(body.transmission),
-    startType: asString(body.startType),
-    preferredControl: asString(body.preferredControl),
-    droneMobile: asString(body.droneMobile),
-    lightingType: asString(body.lightingType),
-    audioUpgrade: asString(body.audioUpgrade),
-    vehicleClass: asString(body.vehicleClass),
-    applicationType: asString(body.applicationType),
-    accessoryType: asString(body.accessoryType),
+    pushToStart: asPushToStart(body.pushToStart, body.startType),
     honeypot: asString(body.honeypot),
     photos: asPhotos(body.photos),
   };
 }
 
 function validatePayload(payload: QuotePayload): string | null {
-  if (!isQuoteCategoryId(payload.category)) {
-    return "Select a service category.";
+  if (!payload.services.length) {
+    return "Select at least one service.";
   }
   if (!payload.firstName || !payload.lastName || !payload.phone) {
     return "First name, last name, and phone number are required.";
@@ -224,12 +214,20 @@ function validatePayload(payload: QuotePayload): string | null {
   if (payload.heardAbout && !isHeardAboutOption(payload.heardAbout)) {
     return "Choose how you heard about us from the list.";
   }
+  if (payload.services.includes("Remote Start")) {
+    if (!PUSH_TO_START_OPTIONS.includes(payload.pushToStart as (typeof PUSH_TO_START_OPTIONS)[number])) {
+      return "Select whether the vehicle is push-to-start.";
+    }
+    if (!TRANSMISSION_OPTIONS.includes(payload.transmission as (typeof TRANSMISSION_OPTIONS)[number])) {
+      return "Select the transmission.";
+    }
+  }
   if (payload.photos.length > MAX_PHOTOS) {
     return "You can attach up to 3 photos.";
   }
 
   for (const [key, limit] of Object.entries(FIELD_LIMITS) as [
-    Exclude<keyof QuotePayload, "photos">,
+    Exclude<keyof QuotePayload, "photos" | "services">,
     number,
   ][]) {
     if (payload[key].length > limit) {
@@ -242,7 +240,7 @@ function validatePayload(payload: QuotePayload): string | null {
 
 function quoteRows(payload: QuotePayload): DetailRow[] {
   const rows: DetailRow[] = [
-    { label: "Category", value: CATEGORY_LABELS[payload.category] },
+    { label: "Services", value: servicesLabel(payload.services) },
     { label: "First Name", value: payload.firstName },
     { label: "Last Name", value: payload.lastName },
     { label: "Phone", value: payload.phone },
@@ -263,12 +261,8 @@ function quoteRows(payload: QuotePayload): DetailRow[] {
     });
   }
 
-  if (categoryUsesTrim(payload.category) && payload.trimLevel) {
-    rows.push({ label: "Trim Level", value: payload.trimLevel });
-  }
-
   rows.push({ label: "Vehicle", value: vehicleLabel(payload) });
-  rows.push(...categoryDetailRows(payload));
+  rows.push(...remoteStartDetailRows(payload));
   rows.push({ label: "Notes", value: payload.notes || "None" });
   rows.push({
     label: "Photos",
@@ -277,31 +271,12 @@ function quoteRows(payload: QuotePayload): DetailRow[] {
   return rows.filter((row) => row.value);
 }
 
-function categoryDetailRows(payload: QuotePayload): DetailRow[] {
-  if (payload.category === "remote-start") {
-    return [
-      { label: "Transmission", value: payload.transmission },
-      { label: "Key Type", value: payload.startType },
-      {
-        label: "Preferred Remote",
-        value: payload.preferredControl || "Not sure yet / Recommend for me",
-      },
-      { label: "DroneMobile", value: payload.droneMobile || "Not specified" },
-    ];
-  }
-  if (payload.category === "lighting") {
-    return [{ label: "Lighting Type", value: payload.lightingType }];
-  }
-  if (payload.category === "car-audio") {
-    return [{ label: "Audio Upgrade", value: payload.audioUpgrade }];
-  }
-  if (payload.category === "rust-prevention") {
-    return [
-      { label: "Vehicle Class", value: payload.vehicleClass },
-      { label: "Application Type", value: payload.applicationType },
-    ];
-  }
-  return [{ label: "Accessory Type", value: payload.accessoryType }];
+function remoteStartDetailRows(payload: QuotePayload): DetailRow[] {
+  if (!payload.services.includes("Remote Start")) return [];
+  return [
+    { label: "Push-to-start button?", value: payload.pushToStart || "Not specified" },
+    { label: "Transmission", value: payload.transmission || "Not specified" },
+  ];
 }
 
 function formatTextEmail(payload: QuotePayload, rows: DetailRow[]): string {
@@ -316,6 +291,8 @@ function formatTextEmail(payload: QuotePayload, rows: DetailRow[]): string {
     `Preferred Timeframe: ${payload.preferredTimeframe || "Not specified"}`,
     `How They Heard About Us: ${heardAboutLabel(payload)}`,
     "",
+    `Services: ${servicesLabel(payload.services)}`,
+    "",
     "Vehicle Details",
     `Year: ${payload.year || "Not provided"}`,
     `Make: ${payload.make === "Other" ? payload.makeOther || "Other" : payload.make || "Not provided"}`,
@@ -328,22 +305,12 @@ function formatTextEmail(payload: QuotePayload, rows: DetailRow[]): string {
     }`,
   ];
 
-  if (categoryUsesTrim(payload.category)) {
-    lines.push(`Trim: ${payload.trimLevel || "Not provided"}`);
-  }
-
-  lines.push("", CATEGORY_LABELS[payload.category]);
-  for (const row of categoryDetailRows(payload)) {
-    lines.push(`${row.label}: ${row.value || "Not provided"}`);
+  for (const row of remoteStartDetailRows(payload)) {
+    lines.push(`${row.label}: ${row.value}`);
   }
 
   lines.push("", "Notes:", payload.notes || "None");
-  lines.push(
-    "",
-    payload.photos.length
-      ? `Photos: ${payload.photos.length} attached`
-      : "Photos: None",
-  );
+  lines.push("", payload.photos.length ? `Photos: ${payload.photos.length} attached` : "Photos: None");
   lines.push("", "All submitted fields:");
   for (const row of rows) {
     lines.push(`${row.label}: ${row.value}`);
@@ -363,8 +330,11 @@ function formatHtmlEmail(payload: QuotePayload, rows: DetailRow[]): string {
       { label: "Preferred Timeframe", value: payload.preferredTimeframe || "Not specified" },
       { label: "How They Heard About Us", value: heardAboutLabel(payload) },
     ]),
+    htmlSection("Services", [{ label: "Services", value: servicesLabel(payload.services) }]),
     htmlSection("Vehicle Details", vehicleRows(payload)),
-    htmlSection(CATEGORY_LABELS[payload.category], categoryDetailRows(payload)),
+    ...(payload.services.includes("Remote Start")
+      ? [htmlSection("Remote start details", remoteStartDetailRows(payload))]
+      : []),
     htmlSection("Notes", [{ label: "Notes", value: payload.notes || "None" }]),
     htmlSection("Photos", [
       {
@@ -381,7 +351,7 @@ function formatHtmlEmail(payload: QuotePayload, rows: DetailRow[]): string {
     <div style="max-width:640px;margin:0 auto;background:#121821;border:1px solid #243140;padding:24px;">
       <p style="margin:0 0 8px;color:#00f2ff;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;">Kachemak Auto Specialties</p>
       <h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;">New quote request</h1>
-      <p style="margin:0 0 24px;color:#c5d0da;">${customerName} submitted a ${escapeHtml(CATEGORY_LABELS[payload.category])} request from the website.</p>
+      <p style="margin:0 0 24px;color:#c5d0da;">${customerName} submitted a ${escapeHtml(servicesLabel(payload.services))} request from the website.</p>
       ${sections.join("")}
     </div>
   </body>
@@ -389,7 +359,7 @@ function formatHtmlEmail(payload: QuotePayload, rows: DetailRow[]): string {
 }
 
 function vehicleRows(payload: QuotePayload): DetailRow[] {
-  const rows: DetailRow[] = [
+  return [
     { label: "Year", value: payload.year || "Not provided" },
     {
       label: "Make",
@@ -404,14 +374,8 @@ function vehicleRows(payload: QuotePayload): DetailRow[] {
             ? payload.modelOther || "Not provided"
             : payload.model || "Not provided",
     },
+    { label: "Vehicle", value: vehicleLabel(payload) || "Not provided" },
   ];
-
-  if (categoryUsesTrim(payload.category)) {
-    rows.push({ label: "Trim", value: payload.trimLevel || "Not provided" });
-  }
-
-  rows.push({ label: "Vehicle", value: vehicleLabel(payload) || "Not provided" });
-  return rows;
 }
 
 function htmlSection(title: string, rows: DetailRow[]): string {
@@ -435,6 +399,10 @@ function vehicleLabel(payload: QuotePayload): string {
   return [payload.year, make, model].filter(Boolean).join(" ");
 }
 
+function servicesLabel(services: readonly string[]): string {
+  return services.join(", ");
+}
+
 function heardAboutLabel(payload: QuotePayload): string {
   if (!payload.heardAbout) return "Not specified";
   if (payload.heardAbout === "Other") {
@@ -443,17 +411,34 @@ function heardAboutLabel(payload: QuotePayload): string {
   return payload.heardAbout;
 }
 
-function categoryUsesTrim(category: QuoteCategoryId): boolean {
-  return category === "lighting" || category === "car-audio" || category === "truck-accessories";
+function asServices(value: unknown, legacyCategory: unknown): QuoteService[] {
+  const selected = new Set<QuoteService>();
+  const raw = Array.isArray(value) ? value : [];
+  for (const item of raw) {
+    const service = normalizeService(item);
+    if (service) selected.add(service);
+  }
+  const legacy = normalizeService(legacyCategory);
+  if (legacy) selected.add(legacy);
+  return SERVICE_OPTIONS.filter((option) => selected.has(option));
 }
 
-function asCategory(value: unknown): QuoteCategoryId {
-  const category = asString(value);
-  return isQuoteCategoryId(category) ? category : ("" as QuoteCategoryId);
+function normalizeService(value: unknown): QuoteService | null {
+  const raw = asString(value);
+  if (!raw) return null;
+  if ((SERVICE_OPTIONS as readonly string[]).includes(raw)) {
+    return raw as QuoteService;
+  }
+  return SERVICE_ALIASES[raw] ?? null;
 }
 
-function isQuoteCategoryId(value: string): value is QuoteCategoryId {
-  return value in CATEGORY_LABELS;
+function asPushToStart(pushToStart: unknown, startType: unknown): string {
+  const direct = asString(pushToStart);
+  if (direct) return direct;
+  const legacy = asString(startType);
+  if (legacy === "Push-to-Start") return "Yes";
+  if (legacy === "Key Start") return "No";
+  return "";
 }
 
 function asPreferredContact(value: unknown): PreferredContact | "" {

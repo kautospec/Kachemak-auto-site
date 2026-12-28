@@ -1,29 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ArrowRight, Check, Clock, Copy, Phone, X } from "lucide-react";
-import { OutlineButton, PrimaryButton } from "../components/Buttons";
+import { ArrowRight, Check, Clock, Copy, MessageSquare, Phone, X } from "lucide-react";
+import { OutlineButton, OutlineLink, PrimaryButton } from "../components/Buttons";
 import { PageHero } from "../components/SectionHeading";
 import {
-  accessoryTypeGroups,
-  applicationTypeOptions,
-  audioUpgradeOptions,
-  categoryFromSearch,
-  lightingTypeOptions,
-  droneMobileOptions,
-  preferredRemoteOptions,
-  quoteCategories,
-  quoteCategoryById,
-  startTypeOptions,
+  pushToStartOptions,
+  quoteServiceOptions,
+  servicesFromSearch,
   transmissionOptions,
-  vehicleClassOptions,
-  type QuoteCategoryId,
+  type QuoteServiceOption,
 } from "../data/quoteCategories";
 import { shop } from "../data/site";
 import { modelsForMake, vehicleMakes, vehicleYears } from "../data/vehicles";
 import {
   QUOTE_REPLY_PROMISE,
-  categoryDetailRows,
-  categoryUsesTrim,
   emptyQuoteDraft,
   formatQuoteSummary,
   heardAboutLabel,
@@ -32,6 +22,8 @@ import {
   phoneDigits,
   preferredContactOptions,
   preferredTimeframeOptions,
+  remoteStartDetailRows,
+  servicesLabel,
   vehicleLabel,
   type PreferredContact,
   type QuoteDraft,
@@ -51,12 +43,9 @@ const selectChevron =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23A0A8B1' d='M1.2.7 6 5.5 10.8.7 12 1.9 6 7.9 0 1.9z'/%3E%3C/svg%3E\")";
 
 export function BookPage() {
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const [paramsReady, setParamsReady] = useState(false);
-  const category = categoryFromSearch(
-    paramsReady ? params.get("category") : null,
-    paramsReady ? params.get("service") : null,
-  );
+  const [services, setServices] = useState<QuoteServiceOption[]>([]);
   const [draft, setDraft] = useState<QuoteDraft>(emptyQuoteDraft);
   const [photos, setPhotos] = useState<QuotePhoto[]>([]);
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -65,7 +54,7 @@ export function BookPage() {
   const [sendFailed, setSendFailed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<{
-    category: QuoteCategoryId;
+    services: QuoteServiceOption[];
     draft: QuoteDraft;
     photoCount: number;
   } | null>(null);
@@ -74,8 +63,8 @@ export function BookPage() {
   photosRef.current = photos;
 
   const models = modelsForMake(draft.make);
-  const activeCategory = quoteCategoryById(category);
   const emailRequired = draft.preferredContact === "Email";
+  const wantsRemoteStart = services.includes("Remote Start");
 
   useEffect(() => {
     setParamsReady(true);
@@ -83,9 +72,10 @@ export function BookPage() {
 
   useEffect(() => {
     if (!paramsReady) return;
-    if (params.get("category") === category) return;
-    setParams({ category }, { replace: true });
-  }, [category, params, paramsReady, setParams]);
+    const preselected = servicesFromSearch(params.get("service"), params.get("category"));
+    if (!preselected.length) return;
+    setServices((current) => (current.length ? current : preselected));
+  }, [params, paramsReady]);
 
   useEffect(() => {
     return () => {
@@ -101,10 +91,10 @@ export function BookPage() {
     if (sendFailed) setSendFailed(false);
   }
 
-  function selectCategory(next: QuoteCategoryId) {
-    if (submitting) return;
-    setParams({ category: next }, { replace: true });
-    if (submitted) setSubmitted(null);
+  function toggleService(option: QuoteServiceOption) {
+    setServices((current) =>
+      current.includes(option) ? current.filter((item) => item !== option) : [...current, option],
+    );
     if (error) setError("");
     if (sendFailed) setSendFailed(false);
   }
@@ -187,10 +177,14 @@ export function BookPage() {
       heardAboutOther: draft.heardAbout === "Other" ? draft.heardAboutOther.trim() : "",
       makeOther: draft.makeOther.trim(),
       modelOther: draft.modelOther.trim(),
-      trimLevel: draft.trimLevel.trim(),
       notes: draft.notes.trim(),
     };
+    const selected = quoteServiceOptions.filter((option) => services.includes(option));
 
+    if (!selected.length) {
+      setError("Select at least one service.");
+      return;
+    }
     if (!next.firstName || !next.lastName || !next.phone) {
       setError("First name, last name, and phone number are required.");
       return;
@@ -223,24 +217,8 @@ export function BookPage() {
       setError("Enter the vehicle model.");
       return;
     }
-    if (category === "remote-start" && (!next.transmission || !next.startType)) {
-      setError("Select the transmission and key type.");
-      return;
-    }
-    if (category === "lighting" && !next.lightingType) {
-      setError("Select the lighting type.");
-      return;
-    }
-    if (category === "car-audio" && !next.audioUpgrade) {
-      setError("Select the audio upgrade.");
-      return;
-    }
-    if (category === "rust-prevention" && (!next.vehicleClass || !next.applicationType)) {
-      setError("Select the vehicle class and application type.");
-      return;
-    }
-    if (category === "truck-accessories" && !next.accessoryType) {
-      setError("Select the accessory type.");
+    if (selected.includes("Remote Start") && (!next.pushToStart || !next.transmission)) {
+      setError("Select whether the vehicle is push-to-start and the transmission.");
       return;
     }
 
@@ -254,7 +232,7 @@ export function BookPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          category,
+          services: selected,
           ...next,
           honeypot,
           photos: photos.map((photo) => ({
@@ -274,7 +252,7 @@ export function BookPage() {
         return;
       }
 
-      setSubmitted({ category, draft: next, photoCount: photos.length });
+      setSubmitted({ services: selected, draft: next, photoCount: photos.length });
       window.requestAnimationFrame(() => {
         document.getElementById("quote-summary")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -289,7 +267,7 @@ export function BookPage() {
   async function copySummary() {
     if (!submitted) return;
     try {
-      await navigator.clipboard.writeText(formatQuoteSummary(submitted.category, submitted.draft));
+      await navigator.clipboard.writeText(formatQuoteSummary(submitted.services, submitted.draft));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -300,6 +278,7 @@ export function BookPage() {
   function resetRequest() {
     setSubmitted(null);
     setDraft(emptyQuoteDraft);
+    setServices(servicesFromSearch(params.get("service"), params.get("category")));
     clearPhotos();
     setError("");
     setSendFailed(false);
@@ -311,7 +290,7 @@ export function BookPage() {
         kicker="Spec builder"
         title="Request a"
         accent="quote"
-        body="Choose the job, tell us the vehicle, and we will come back with the parts, the labor and a date in the bay."
+        body="Tell us the vehicle and what you want done. We will come back with the parts, the labor and a date in the bay."
       />
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
         Equipment requires two business day lead time.
@@ -320,40 +299,7 @@ export function BookPage() {
         {QUOTE_REPLY_PROMISE}
       </p>
 
-      <div
-        className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
-        role="tablist"
-        aria-label="Quote category"
-      >
-        {quoteCategories.map((item, index) => {
-          const selected = item.id === category;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => selectCategory(item.id)}
-              className={`min-h-16 rounded-sm border px-3 py-3 text-left transition-colors ${
-                index === quoteCategories.length - 1 ? "col-span-2 sm:col-span-1" : ""
-              } ${
-                selected
-                  ? "border-primary bg-primary/15 text-primary"
-                  : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
-              }`}
-            >
-              <span className="block font-mono text-[10px] uppercase leading-snug tracking-[0.14em] sm:tracking-[0.16em]">
-                {item.shortLabel}
-              </span>
-              <span className="mt-1 hidden text-xs leading-snug text-foreground/70 lg:block">
-                {item.id === "rust-prevention" ? "Undercoating" : item.label}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mt-10 grid min-w-0 gap-6 lg:grid-cols-[1.4fr_1fr]">
         {submitted ? (
           <div id="quote-summary" className="min-w-0 rounded-sm border border-primary/30 bg-card p-6 sm:p-8">
             <span className="flex h-11 w-11 items-center justify-center rounded-sm bg-primary text-primary-foreground glow-cyan">
@@ -361,15 +307,14 @@ export function BookPage() {
             </span>
             <h2 className="mt-6 font-heading text-3xl uppercase tracking-tight">Request sent</h2>
             <p className="mt-3 text-muted-foreground">
-              Thanks {submitted.draft.firstName}. We received your{" "}
-              {quoteCategoryById(submitted.category).label.toLowerCase()} request
+              Thanks {submitted.draft.firstName}. We received your request
               {vehicleLabel(submitted.draft) ? ` for your ${vehicleLabel(submitted.draft)}` : ""}.
             </p>
             <p className="mt-3 border-l border-primary/50 pl-4 text-sm leading-relaxed text-foreground/90">
               {QUOTE_REPLY_PROMISE}
             </p>
             <dl className="mt-6 space-y-3 rounded-sm border border-border bg-background p-5 text-sm">
-              <SummaryRow label="Category" value={quoteCategoryById(submitted.category).label} />
+              <SummaryRow label="Services" value={servicesLabel(submitted.services)} />
               <SummaryRow label="First Name" value={submitted.draft.firstName} />
               <SummaryRow label="Last Name" value={submitted.draft.lastName} />
               <SummaryRow label="Phone" value={submitted.draft.phone} />
@@ -395,11 +340,8 @@ export function BookPage() {
                       : submitted.draft.model
                 }
               />
-              {categoryUsesTrim(submitted.category) && submitted.draft.trimLevel ? (
-                <SummaryRow label="Trim Level" value={submitted.draft.trimLevel} />
-              ) : null}
               <SummaryRow label="Vehicle" value={vehicleLabel(submitted.draft)} />
-              {categoryDetailRows(submitted.category, submitted.draft).map((row) => (
+              {remoteStartDetailRows(submitted.services, submitted.draft).map((row) => (
                 <SummaryRow key={row.label} label={row.label} value={row.value} />
               ))}
               <SummaryRow
@@ -431,31 +373,60 @@ export function BookPage() {
             className="min-w-0 rounded-sm border border-border bg-card p-6 sm:p-8"
             noValidate
           >
-            {category === "remote-start" ? (
-              <div>
-                <p className="label-mono">What We Install</p>
-                <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-                  {[
-                    "Arctic Start remotes",
-                    "Bypass modules",
-                    "DroneMobile",
-                    "OEM-grade installation and wiring",
-                  ].map((item) => (
-                    <li key={item} className="flex items-center gap-2">
-                      <span className="h-1 w-1 shrink-0 rounded-full bg-primary" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+            <fieldset>
+              <legend className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+                What are you looking to have done? *
+              </legend>
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                {quoteServiceOptions.map((option) => {
+                  const selected = services.includes(option);
+                  return (
+                    <label
+                      key={option}
+                      className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-sm border px-3 py-3 text-sm transition-colors ${
+                        selected
+                          ? "border-primary bg-primary/15 text-primary"
+                          : "border-border bg-background text-foreground hover:border-primary/50"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleService(option)}
+                        className="h-4 w-4 accent-primary"
+                      />
+                      {option}
+                    </label>
+                  );
+                })}
               </div>
-            ) : (
-              <>
-                <p className="label-mono">{activeCategory.label}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{activeCategory.blurb}</p>
-              </>
-            )}
+            </fieldset>
 
-            <fieldset className="mt-6">
+            {wantsRemoteStart ? (
+              <fieldset className="mt-8">
+                <legend className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+                  Remote start details
+                </legend>
+                <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                  <PillGroup
+                    legend="Push-to-start button?"
+                    name="push-to-start"
+                    value={draft.pushToStart}
+                    options={pushToStartOptions}
+                    onChange={(value) => update("pushToStart", value)}
+                  />
+                  <PillGroup
+                    legend="Transmission"
+                    name="transmission"
+                    value={draft.transmission}
+                    options={transmissionOptions}
+                    onChange={(value) => update("transmission", value)}
+                  />
+                </div>
+              </fieldset>
+            ) : null}
+
+            <fieldset className="mt-8">
               <legend className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
                 Contact info
               </legend>
@@ -560,118 +531,6 @@ export function BookPage() {
                   />
                 </div>
               ) : null}
-              {categoryUsesTrim(category) ? (
-                <div className="mt-5">
-                  <Field
-                    id="trim-level"
-                    label="Trim Level"
-                    value={draft.trimLevel}
-                    onChange={(value) => update("trimLevel", value)}
-                    placeholder="e.g. XLT, Lariat, SR5, Limited"
-                  />
-                </div>
-              ) : null}
-            </fieldset>
-
-            <fieldset className="mt-8">
-              <legend className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
-                {activeCategory.label}
-              </legend>
-              <div className="mt-4 grid gap-5 sm:grid-cols-2">
-                {category === "remote-start" ? (
-                  <>
-                    <SelectField
-                      id="transmission"
-                      label="Transmission *"
-                      value={draft.transmission}
-                      onChange={(value) => update("transmission", value)}
-                      options={transmissionOptions}
-                      placeholder="Select transmission"
-                    />
-                    <SelectField
-                      id="start-type"
-                      label="Key Type *"
-                      value={draft.startType}
-                      onChange={(value) => update("startType", value)}
-                      options={startTypeOptions}
-                      placeholder="Select key type"
-                    />
-                    <SelectField
-                      id="preferred-remote"
-                      label="Preferred Remote"
-                      value={draft.preferredControl}
-                      onChange={(value) => update("preferredControl", value)}
-                      options={preferredRemoteOptions}
-                      placeholder="Not sure yet / Recommend for me"
-                      includePlaceholder={false}
-                    />
-                    <SelectField
-                      id="drone-mobile"
-                      label="DroneMobile"
-                      value={draft.droneMobile}
-                      onChange={(value) => update("droneMobile", value)}
-                      options={droneMobileOptions}
-                      placeholder="Select Yes or No"
-                    />
-                  </>
-                ) : null}
-                {category === "lighting" ? (
-                  <div className="sm:col-span-2">
-                    <SelectField
-                      id="lighting-type"
-                      label="Lighting Type *"
-                      value={draft.lightingType}
-                      onChange={(value) => update("lightingType", value)}
-                      options={lightingTypeOptions}
-                      placeholder="Select lighting type"
-                    />
-                  </div>
-                ) : null}
-                {category === "car-audio" ? (
-                  <div className="sm:col-span-2">
-                    <SelectField
-                      id="audio-upgrade"
-                      label="Audio Upgrade *"
-                      value={draft.audioUpgrade}
-                      onChange={(value) => update("audioUpgrade", value)}
-                      options={audioUpgradeOptions}
-                      placeholder="Select audio upgrade"
-                    />
-                  </div>
-                ) : null}
-                {category === "rust-prevention" ? (
-                  <>
-                    <SelectField
-                      id="vehicle-class"
-                      label="Vehicle Class *"
-                      value={draft.vehicleClass}
-                      onChange={(value) => update("vehicleClass", value)}
-                      options={vehicleClassOptions}
-                      placeholder="Select vehicle class"
-                    />
-                    <SelectField
-                      id="application-type"
-                      label="Application Type *"
-                      value={draft.applicationType}
-                      onChange={(value) => update("applicationType", value)}
-                      options={applicationTypeOptions}
-                      placeholder="Select application type"
-                    />
-                  </>
-                ) : null}
-                {category === "truck-accessories" ? (
-                  <div className="sm:col-span-2">
-                    <SelectField
-                      id="accessory-type"
-                      label="Accessory Type *"
-                      value={draft.accessoryType}
-                      onChange={(value) => update("accessoryType", value)}
-                      groups={accessoryTypeGroups}
-                      placeholder="Select accessory type"
-                    />
-                  </div>
-                ) : null}
-              </div>
             </fieldset>
 
             <div className="mt-8">
@@ -728,13 +587,7 @@ export function BookPage() {
                 value={draft.notes}
                 onChange={(event) => update("notes", event.target.value)}
                 rows={5}
-                placeholder={
-                  category === "lighting"
-                    ? "Tell us about your lighting project — bulbs, housings, taillights, bars, pods, or interior lighting."
-                    : category === "truck-accessories"
-                      ? "Tell us what you're looking to outfit — tonneau cover, camper shell, winch, floor mats, or anything else."
-                      : "What do you want done, any existing gear, and when you would like to get it in."
-                }
+                placeholder="What do you want done, any existing gear, and anything else we should know."
                 className="mt-2 w-full min-w-0 rounded-sm border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
               />
             </div>
@@ -835,15 +688,20 @@ export function BookPage() {
 
         <aside className="min-w-0 space-y-4">
           <div className="rounded-sm border border-border bg-card p-6">
-            <p className="label-mono">Prefer to talk?</p>
-            <a
-              href={shop.phoneHref}
-              className="mt-3 flex items-center gap-3 font-heading text-3xl uppercase leading-none tracking-tight transition-colors hover:text-primary"
-            >
-              <Phone className="h-5 w-5 text-primary" />
-              {shop.phone}
-            </a>
-            <p className="mt-3 text-sm text-muted-foreground">Call us.</p>
+            <p className="label-mono">Prefer to call or text?</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Call or text us directly at {shop.phone}
+            </p>
+            <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <OutlineLink href={shop.phoneHref} className="h-10 whitespace-nowrap px-3 tracking-[0.08em]">
+                <Phone className="mr-2 h-4 w-4 shrink-0" />
+                Call {shop.phone}
+              </OutlineLink>
+              <OutlineLink href={shop.smsHref} className="h-10 whitespace-nowrap px-3 tracking-[0.08em]">
+                <MessageSquare className="mr-2 h-4 w-4 shrink-0" />
+                Text {shop.phone}
+              </OutlineLink>
+            </div>
           </div>
           <div className="rounded-sm border border-border bg-card p-6">
             <div className="flex items-center gap-2">

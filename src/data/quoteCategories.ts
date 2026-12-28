@@ -112,6 +112,19 @@ export const accessoryTypeGroups = [
   },
 ] as const;
 
+export const quoteServiceOptions = [
+  "Remote Start",
+  "Lighting",
+  "Car Audio",
+  "Rust Prevention & Undercoating",
+  "Truck Accessories",
+  "Other / Not sure yet",
+] as const;
+
+export type QuoteServiceOption = (typeof quoteServiceOptions)[number];
+
+export const pushToStartOptions = ["Yes", "No"] as const;
+
 const serviceToCategory: Record<string, QuoteCategoryId> = {
   "remote-starts": "remote-start",
   "aftermarket-lighting": "lighting",
@@ -119,6 +132,26 @@ const serviceToCategory: Record<string, QuoteCategoryId> = {
   "car-audio": "car-audio",
   "truck-accessories": "truck-accessories",
   "rust-prevention": "rust-prevention",
+};
+
+const categoryToService: Record<QuoteCategoryId, QuoteServiceOption> = {
+  "remote-start": "Remote Start",
+  lighting: "Lighting",
+  "car-audio": "Car Audio",
+  "rust-prevention": "Rust Prevention & Undercoating",
+  "truck-accessories": "Truck Accessories",
+};
+
+const serviceSlugToOption: Record<string, QuoteServiceOption> = {
+  "remote-starts": "Remote Start",
+  "remote-start": "Remote Start",
+  "aftermarket-lighting": "Lighting",
+  "led-headlight-conversions": "Lighting",
+  lighting: "Lighting",
+  "car-audio": "Car Audio",
+  "truck-accessories": "Truck Accessories",
+  "rust-prevention": "Rust Prevention & Undercoating",
+  other: "Other / Not sure yet",
 };
 
 export function isQuoteCategoryId(value: string | null): value is QuoteCategoryId {
@@ -137,4 +170,22 @@ export function quoteCategoryForService(slug: string): QuoteCategoryId | undefin
 
 export function quoteCategoryById(id: QuoteCategoryId) {
   return quoteCategories.find((category) => category.id === id) ?? quoteCategories[0];
+}
+
+export function isQuoteServiceOption(value: string): value is QuoteServiceOption {
+  return (quoteServiceOptions as readonly string[]).includes(value);
+}
+
+export function servicesFromSearch(
+  service: string | null,
+  category: string | null,
+): QuoteServiceOption[] {
+  const selected = new Set<QuoteServiceOption>();
+  if (service && serviceSlugToOption[service]) {
+    selected.add(serviceSlugToOption[service]);
+  }
+  if (isQuoteCategoryId(category)) {
+    selected.add(categoryToService[category]);
+  }
+  return quoteServiceOptions.filter((option) => selected.has(option));
 }

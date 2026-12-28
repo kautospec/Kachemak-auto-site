@@ -4,6 +4,7 @@ export const shop = {
   tagline: "12-volt specialists, Homer, Alaska",
   phone: "(907) 630-1486",
   phoneHref: "tel:+19076301486",
+  smsHref: "sms:+19076301486",
   email: "kautospec@gmail.com",
   street: "41551 Wandering St Unit 4",
   city: "Homer, AK 99603",

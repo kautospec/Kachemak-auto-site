@@ -1,5 +1,5 @@
-import { quoteCategoryById, type QuoteCategoryId } from "../data/quoteCategories";
 import { shop } from "../data/site";
+import type { QuoteServiceOption } from "../data/quoteCategories";
 
 export const preferredContactOptions = ["Text", "Call", "Email"] as const;
 export type PreferredContact = (typeof preferredContactOptions)[number];
@@ -36,17 +36,9 @@ export type QuoteDraft = {
   makeOther: string;
   model: string;
   modelOther: string;
-  trimLevel: string;
   notes: string;
   transmission: string;
-  startType: string;
-  preferredControl: string;
-  droneMobile: string;
-  lightingType: string;
-  audioUpgrade: string;
-  vehicleClass: string;
-  applicationType: string;
-  accessoryType: string;
+  pushToStart: string;
 };
 
 export const emptyQuoteDraft: QuoteDraft = {
@@ -63,22 +55,10 @@ export const emptyQuoteDraft: QuoteDraft = {
   makeOther: "",
   model: "",
   modelOther: "",
-  trimLevel: "",
   notes: "",
   transmission: "",
-  startType: "",
-  preferredControl: "Not sure yet / Recommend for me",
-  droneMobile: "",
-  lightingType: "",
-  audioUpgrade: "",
-  vehicleClass: "",
-  applicationType: "",
-  accessoryType: "",
+  pushToStart: "",
 };
-
-export function categoryUsesTrim(category: QuoteCategoryId): boolean {
-  return category === "lighting" || category === "car-audio" || category === "truck-accessories";
-}
 
 export function fullName(draft: QuoteDraft): string {
   return `${draft.firstName} ${draft.lastName}`.trim();
@@ -95,44 +75,26 @@ export function vehicleLabel(draft: QuoteDraft): string {
   return [draft.year, make, model].filter(Boolean).join(" ");
 }
 
-export function categoryDetailRows(
-  category: QuoteCategoryId,
-  draft: QuoteDraft,
-): { label: string; value: string }[] {
-  if (category === "remote-start") {
-    return [
-      { label: "Transmission", value: draft.transmission },
-      { label: "Key Type", value: draft.startType },
-      {
-        label: "Preferred Remote",
-        value: draft.preferredControl || "Not sure yet / Recommend for me",
-      },
-      {
-        label: "DroneMobile",
-        value: draft.droneMobile || "Not specified",
-      },
-    ];
-  }
-  if (category === "lighting") {
-    return [{ label: "Lighting Type", value: draft.lightingType }];
-  }
-  if (category === "car-audio") {
-    return [{ label: "Audio Upgrade", value: draft.audioUpgrade }];
-  }
-  if (category === "rust-prevention") {
-    return [
-      { label: "Vehicle Class", value: draft.vehicleClass },
-      { label: "Application Type", value: draft.applicationType },
-    ];
-  }
-  return [{ label: "Accessory Type", value: draft.accessoryType }];
+export function servicesLabel(services: readonly string[]): string {
+  return services.join(", ");
 }
 
-export function formatQuoteSummary(category: QuoteCategoryId, draft: QuoteDraft): string {
+export function remoteStartDetailRows(
+  services: readonly string[],
+  draft: QuoteDraft,
+): { label: string; value: string }[] {
+  if (!services.includes("Remote Start")) return [];
+  return [
+    { label: "Push-to-start button?", value: draft.pushToStart || "Not specified" },
+    { label: "Transmission", value: draft.transmission || "Not specified" },
+  ];
+}
+
+export function formatQuoteSummary(services: readonly QuoteServiceOption[], draft: QuoteDraft): string {
   const lines = [
     `Quote request for ${shop.name}`,
     "",
-    `Category: ${quoteCategoryById(category).label}`,
+    `Services: ${servicesLabel(services) || "Not specified"}`,
     `First Name: ${draft.firstName}`,
     `Last Name: ${draft.lastName}`,
     `Phone: ${draft.phone}`,
@@ -145,11 +107,8 @@ export function formatQuoteSummary(category: QuoteCategoryId, draft: QuoteDraft)
     draft.make === "Other"
       ? `Make / Model: ${draft.makeOther}`
       : `Model: ${draft.model === "Other" ? draft.modelOther : draft.model}`,
-    ...(categoryUsesTrim(category) && draft.trimLevel
-      ? [`Trim Level: ${draft.trimLevel}`]
-      : []),
     `Vehicle: ${vehicleLabel(draft)}`,
-    ...categoryDetailRows(category, draft).map((row) => `${row.label}: ${row.value}`),
+    ...remoteStartDetailRows(services, draft).map((row) => `${row.label}: ${row.value}`),
     "",
     "Notes:",
     draft.notes || "None",
@@ -165,9 +124,9 @@ export function heardAboutLabel(draft: Pick<QuoteDraft, "heardAbout" | "heardAbo
   return draft.heardAbout;
 }
 
-export function quoteMailtoHref(category: QuoteCategoryId, draft: QuoteDraft): string {
-  const subject = `Quote request — ${quoteCategoryById(category).label} — ${vehicleLabel(draft) || fullName(draft)}`;
-  const body = formatQuoteSummary(category, draft);
+export function quoteMailtoHref(services: readonly QuoteServiceOption[], draft: QuoteDraft): string {
+  const subject = `Quote request — ${servicesLabel(services) || "Quote"} — ${vehicleLabel(draft) || fullName(draft)}`;
+  const body = formatQuoteSummary(services, draft);
   return `mailto:${shop.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
