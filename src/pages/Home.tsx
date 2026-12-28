@@ -177,7 +177,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-card/30">
+      <BrandStrip />
+
+      <section className="border-b border-border bg-card/30">
         <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
           <SectionHeading
             kicker="How it runs"
@@ -272,7 +274,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <BrandStrip />
       <div className="pt-16">
         <CtaPanel />
       </div>
