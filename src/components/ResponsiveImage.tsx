@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import { imageAssetFor, webpSrcSet } from "../data/images";
+import { imageAssetFor, versionedImageUrl, webpSrcSet } from "../data/images";
 
 type ResponsiveImageProps = {
   src: string;
@@ -26,7 +26,7 @@ export function ResponsiveImage({
     <picture className={pictureClassName}>
       <source type="image/webp" srcSet={webpSrcSet(asset)} sizes={sizes} />
       <img
-        src={asset.src}
+        src={versionedImageUrl(asset.src, asset.src)}
         alt={alt}
         width={asset.width}
         height={asset.height}

@@ -6,6 +6,22 @@ export type ImageAsset = {
   widths: number[];
 };
 
+export const TILE_IMAGE_VERSION = "20261227";
+
+const VERSIONED_TILE_SRCS = new Set([
+  "/images/arctic-start-lineup.png",
+  "/images/aftermarket-lighting-lineup.png",
+  "/images/led-headlight-lineup-card.png",
+  "/images/car-audio-lineup-card.png",
+  "/images/truck-accessories-lineup-card.png",
+  "/images/rust-prevention-lineup-card.png",
+]);
+
+export function versionedImageUrl(url: string, assetSrc: string): string {
+  if (!VERSIONED_TILE_SRCS.has(assetSrc)) return url;
+  return `${url}?v=${TILE_IMAGE_VERSION}`;
+}
+
 export const imageAssets: Record<string, ImageAsset> = {
   "/images/f150-snow-led.jpg": {
     src: "/images/f150-snow-led.jpg",
@@ -95,7 +111,9 @@ export function imageAssetFor(src: string): ImageAsset {
 }
 
 export function webpSrcSet(asset: ImageAsset): string {
-  return asset.widths.map((width) => `${asset.stem}-${width}.webp ${width}w`).join(", ");
+  return asset.widths
+    .map((width) => `${versionedImageUrl(`${asset.stem}-${width}.webp`, asset.src)} ${width}w`)
+    .join(", ");
 }
 
 export const heroImage = imageAssets["/images/f150-snow-led.jpg"];
