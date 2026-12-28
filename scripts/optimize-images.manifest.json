@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "encoder": {
+    "effort": 6
+  },
+  "sources": {
+    "aftermarket-lighting-lineup.png": {
+      "sha256": "c09a2fc28ef22e3b67f8ea3be5f76adb622b558ae14fa45380283ea65db380d7",
+      "quality": 82,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "aftermarket-lighting-lineup-480.webp",
+        "aftermarket-lighting-lineup-800.webp",
+        "aftermarket-lighting-lineup-1200.webp"
+      ]
+    },
+    "arctic-start-lineup.png": {
+      "sha256": "b8375fed5da79083c725c2200970e9ea9948adf24fd595d10e90471008ff31aa",
+      "quality": 82,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "arctic-start-lineup-480.webp",
+        "arctic-start-lineup-800.webp",
+        "arctic-start-lineup-1200.webp"
+      ]
+    },
+    "car-audio-lineup-card.png": {
+      "sha256": "1c8634654fbefebc13cdef2f73ab45640fa71ff448c7ec47ebb11e4d4ebeeb97",
+      "quality": 82,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "car-audio-lineup-card-480.webp",
+        "car-audio-lineup-card-800.webp",
+        "car-audio-lineup-card-1200.webp"
+      ]
+    },
+    "f150-beam-comparison.jpg": {
+      "sha256": "1615cc105b9c0426ea8a7dd8ba4276bffdf36a6bce3d6fede775c100cfaa4e29",
+      "quality": 58,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "f150-beam-comparison-480.webp",
+        "f150-beam-comparison-800.webp",
+        "f150-beam-comparison-1200.webp"
+      ]
+    },
+    "f150-snow-led.jpg": {
+      "sha256": "2cdb9a414356c8d9957700246b6d8917edf00f82a9fcea472893e8ebc8673a52",
+      "quality": 76,
+      "widths": [
+        480,
+        800,
+        1200,
+        1500
+      ],
+      "outputs": [
+        "f150-snow-led-480.webp",
+        "f150-snow-led-800.webp",
+        "f150-snow-led-1200.webp",
+        "f150-snow-led-1500.webp"
+      ]
+    },
+    "led-headlight-lineup-card.png": {
+      "sha256": "7b94e94b2ead787abb8b43a1b9395097c21fdd3d6729922b1fecc0c077e44299",
+      "quality": 82,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "led-headlight-lineup-card-480.webp",
+        "led-headlight-lineup-card-800.webp",
+        "led-headlight-lineup-card-1200.webp"
+      ]
+    },
+    "lucas-bulb-housing.jpg": {
+      "sha256": "7b66a7d245b092578cdf78211ea14975717244c76c809251a49c4053ffc68317",
+      "quality": 62,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "lucas-bulb-housing-480.webp",
+        "lucas-bulb-housing-800.webp",
+        "lucas-bulb-housing-1200.webp"
+      ]
+    },
+    "lucas-bulb-workbench.jpg": {
+      "sha256": "fdcd6bad7a0c3696b71103db89a88a835823e12d5dbcabcb498d69b4314f9e49",
+      "quality": 55,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "lucas-bulb-workbench-480.webp",
+        "lucas-bulb-workbench-800.webp",
+        "lucas-bulb-workbench-1200.webp"
+      ]
+    },
+    "morimoto-4banger-pod.jpg": {
+      "sha256": "5349fd3d6411bff305eb84ec24ed4d87f9df22dcc51ba2e34cf97b75b1a9b50c",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200,
+        1500
+      ],
+      "outputs": [
+        "morimoto-4banger-pod-480.webp",
+        "morimoto-4banger-pod-800.webp",
+        "morimoto-4banger-pod-1200.webp",
+        "morimoto-4banger-pod-1500.webp"
+      ]
+    },
+    "rust-prevention-lineup-card.png": {
+      "sha256": "29f17de533d0eb33ae48f7cbc66f833feb288d4ebd61c21206cf97e2ab8f7d8b",
+      "quality": 82,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "rust-prevention-lineup-card-480.webp",
+        "rust-prevention-lineup-card-800.webp",
+        "rust-prevention-lineup-card-1200.webp"
+      ]
+    },
+    "truck-accessories-lineup-card.png": {
+      "sha256": "017fb8ecf7d89013a9791b4195133657b699273b223b4fa06182bcc2ffadeb39",
+      "quality": 82,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "truck-accessories-lineup-card-480.webp",
+        "truck-accessories-lineup-card-800.webp",
+        "truck-accessories-lineup-card-1200.webp"
+      ]
+    }
+  }
+}
