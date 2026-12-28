@@ -45,6 +45,13 @@ export const imageAssets: Record<string, ImageAsset> = {
     height: 2000,
     widths: [480, 800, 1200],
   },
+  "/images/kyler-mahoney-owner.jpg": {
+    src: "/images/kyler-mahoney-owner.jpg",
+    stem: "/images/kyler-mahoney-owner",
+    width: 1500,
+    height: 960,
+    widths: [480, 800, 1200],
+  },
   "/images/lucas-bulb-housing.jpg": {
     src: "/images/lucas-bulb-housing.jpg",
     stem: "/images/lucas-bulb-housing",

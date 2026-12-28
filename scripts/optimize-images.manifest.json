@@ -90,6 +90,20 @@
         "f150-snow-led-1500.webp"
       ]
     },
+    "kyler-mahoney-owner.jpg": {
+      "sha256": "0682cabd3c92b1fb0f916c468c0c996c3a95608db919befeea4e11be849b896a",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "kyler-mahoney-owner-480.webp",
+        "kyler-mahoney-owner-800.webp",
+        "kyler-mahoney-owner-1200.webp"
+      ]
+    },
     "led-headlight-lineup-card.png": {
       "sha256": "7b94e94b2ead787abb8b43a1b9395097c21fdd3d6729922b1fecc0c077e44299",
       "quality": 82,

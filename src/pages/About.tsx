@@ -12,6 +12,15 @@ export function AboutPage() {
         <PageHero kicker="About the shop" title="Meet the" accent="Owner" />
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div className="space-y-5 text-muted-foreground">
+            <div className="overflow-hidden rounded-sm border border-border">
+              <ResponsiveImage
+                src={photos.ownerPortrait}
+                alt="Kyler Mahoney, owner of Kachemak Auto Specialties, on a ridge above the Kenai Peninsula in Alaska"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                pictureClassName="block w-full"
+                className="h-auto w-full"
+              />
+            </div>
             <p className="text-lg text-foreground/90">
               I'm Kyler Mahoney — born and raised right here in Homer, Alaska, and the owner behind
               Kachemak Auto Specialties.
