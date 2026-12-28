@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowRight, Check, Clock, Copy, MessageSquare, Phone, X } from "lucide-react";
 import { OutlineButton, OutlineLink, PrimaryButton } from "../components/Buttons";
@@ -458,7 +458,16 @@ export function BookPage() {
                 />
                 <Field
                   id="email"
-                  label={emailRequired ? "Email *" : "Email"}
+                  label={
+                    <>
+                      {emailRequired ? "Email *" : "Email"}{" "}
+                      <span className="normal-case tracking-normal text-muted-foreground/70">
+                        {emailRequired
+                          ? "(quote only, no newsletters)"
+                          : "(optional — quote only, no newsletters)"}
+                      </span>
+                    </>
+                  }
                   type="email"
                   value={draft.email}
                   onChange={(value) => update("email", value)}
@@ -752,7 +761,7 @@ function Field({
   autoComplete,
 }: {
   id: string;
-  label: string;
+  label: ReactNode;
   value: string;
   onChange: (value: string) => void;
   placeholder: string;
