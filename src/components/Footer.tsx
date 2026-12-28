@@ -10,10 +10,9 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Logo className="mb-8" imgClassName="h-12 w-auto sm:h-14" />
-            <p className="label-mono">Basecamp</p>
             <a
               href={shop.phoneHref}
-              className="mt-4 block font-heading text-4xl uppercase leading-none tracking-tight transition-colors hover:text-primary sm:text-5xl"
+              className="block font-heading text-4xl uppercase leading-none tracking-tight transition-colors hover:text-primary sm:text-5xl"
             >
               {shop.phone}
             </a>
