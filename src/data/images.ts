@@ -14,7 +14,7 @@ const TILE_IMAGE_VERSIONS: Record<string, string> = {
   "/images/led-headlight-lineup-card.png": "20261228",
   "/images/car-audio-lineup-card.png": "20261227b",
   "/images/truck-accessories-lineup-card.png": TILE_IMAGE_VERSION,
-  "/images/rust-prevention-lineup-card.png": "20261228c",
+  "/images/rust-prevention-lineup-card.png": "20261228d",
 };
 
 export function versionedImageUrl(url: string, assetSrc: string): string {
