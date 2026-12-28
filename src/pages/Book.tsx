@@ -23,6 +23,8 @@ import {
   preferredContactOptions,
   preferredTimeframeOptions,
   remoteStartDetailRows,
+  serviceDetailFields,
+  serviceDetailRows,
   servicesLabel,
   vehicleLabel,
   type PreferredContact,
@@ -177,7 +179,14 @@ export function BookPage() {
       heardAboutOther: draft.heardAbout === "Other" ? draft.heardAboutOther.trim() : "",
       makeOther: draft.makeOther.trim(),
       modelOther: draft.modelOther.trim(),
+      trim: draft.trim.trim(),
       notes: draft.notes.trim(),
+      lightingDetails: draft.lightingDetails.trim(),
+      carAudioDetails: draft.carAudioDetails.trim(),
+      truckAccessoriesDetails: draft.truckAccessoriesDetails.trim(),
+      dashCamDetails: draft.dashCamDetails.trim(),
+      starlightDetails: draft.starlightDetails.trim(),
+      otherDetails: draft.otherDetails.trim(),
     };
     const selected = quoteServiceOptions.filter((option) => services.includes(option));
 
@@ -340,8 +349,12 @@ export function BookPage() {
                       : submitted.draft.model
                 }
               />
+              {submitted.draft.trim ? <SummaryRow label="Trim" value={submitted.draft.trim} /> : null}
               <SummaryRow label="Vehicle" value={vehicleLabel(submitted.draft)} />
               {remoteStartDetailRows(submitted.services, submitted.draft).map((row) => (
+                <SummaryRow key={row.label} label={row.label} value={row.value} />
+              ))}
+              {serviceDetailRows(submitted.services, submitted.draft).map((row) => (
                 <SummaryRow key={row.label} label={row.label} value={row.value} />
               ))}
               <SummaryRow
@@ -426,6 +439,24 @@ export function BookPage() {
               </fieldset>
             ) : null}
 
+            {serviceDetailFields
+              .filter((field) => services.includes(field.service))
+              .map((field) => (
+                <fieldset key={field.key} className="mt-8">
+                  <legend className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+                    {field.legend}
+                  </legend>
+                  <textarea
+                    id={field.key}
+                    value={draft[field.key]}
+                    onChange={(event) => update(field.key, event.target.value)}
+                    rows={3}
+                    placeholder={field.placeholder}
+                    className="mt-4 w-full min-w-0 rounded-sm border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
+                  />
+                </fieldset>
+              ))}
+
             <fieldset className="mt-8">
               <legend className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
                 Contact info
@@ -490,7 +521,7 @@ export function BookPage() {
               <legend className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
                 Vehicle details
               </legend>
-              <div className="mt-4 grid gap-5 sm:grid-cols-3">
+              <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 <SelectField
                   id="year"
                   label="Year *"
@@ -508,7 +539,7 @@ export function BookPage() {
                   placeholder="Select make"
                 />
                 {draft.make === "Other" ? (
-                  <div className="sm:col-span-3">
+                  <div className="sm:col-span-2 lg:col-span-1">
                     <Field
                       id="make-other"
                       label="Make / Model *"
@@ -528,6 +559,13 @@ export function BookPage() {
                     disabled={!draft.make}
                   />
                 )}
+                <Field
+                  id="trim"
+                  label="Trim"
+                  value={draft.trim}
+                  onChange={(value) => update("trim", value)}
+                  placeholder="e.g. XLT, Lariat, SR5, TRD Off-Road, Denali, Limited"
+                />
               </div>
               {draft.make !== "Other" && draft.model === "Other" ? (
                 <div className="mt-5">

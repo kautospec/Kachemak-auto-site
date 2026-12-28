@@ -68,9 +68,16 @@ type QuotePayload = {
   makeOther: string;
   model: string;
   modelOther: string;
+  trim: string;
   notes: string;
   transmission: string;
   pushToStart: string;
+  lightingDetails: string;
+  carAudioDetails: string;
+  truckAccessoriesDetails: string;
+  dashCamDetails: string;
+  starlightDetails: string;
+  otherDetails: string;
   honeypot: string;
   photos: QuotePhoto[];
 };
@@ -96,7 +103,14 @@ const FIELD_LIMITS: Record<Exclude<keyof QuotePayload, "photos" | "services">, n
   makeOther: 120,
   model: 80,
   modelOther: 120,
+  trim: 80,
   notes: 5000,
+  lightingDetails: 2000,
+  carAudioDetails: 2000,
+  truckAccessoriesDetails: 2000,
+  dashCamDetails: 2000,
+  starlightDetails: 2000,
+  otherDetails: 2000,
   transmission: 40,
   pushToStart: 8,
   honeypot: 200,
@@ -191,7 +205,14 @@ function readPayload(body: Record<string, unknown>): QuotePayload {
     makeOther: asString(body.makeOther),
     model: asString(body.model),
     modelOther: asString(body.modelOther),
+    trim: asString(body.trim) || asString(body.trimLevel),
     notes: asString(body.notes),
+    lightingDetails: asString(body.lightingDetails),
+    carAudioDetails: asString(body.carAudioDetails),
+    truckAccessoriesDetails: asString(body.truckAccessoriesDetails),
+    dashCamDetails: asString(body.dashCamDetails),
+    starlightDetails: asString(body.starlightDetails),
+    otherDetails: asString(body.otherDetails),
     transmission: asString(body.transmission),
     pushToStart: asPushToStart(body.pushToStart, body.startType),
     honeypot: asString(body.honeypot),
@@ -268,8 +289,12 @@ function quoteRows(payload: QuotePayload): DetailRow[] {
     });
   }
 
+  if (payload.trim) {
+    rows.push({ label: "Trim", value: payload.trim });
+  }
   rows.push({ label: "Vehicle", value: vehicleLabel(payload) });
   rows.push(...remoteStartDetailRows(payload));
+  rows.push(...serviceDetailRows(payload));
   rows.push({ label: "Notes", value: payload.notes || "None" });
   rows.push({
     label: "Photos",
@@ -284,6 +309,21 @@ function remoteStartDetailRows(payload: QuotePayload): DetailRow[] {
     { label: "Push-to-start button?", value: payload.pushToStart || "Not specified" },
     { label: "Transmission", value: payload.transmission || "Not specified" },
   ];
+}
+
+const SERVICE_DETAIL_FIELDS = [
+  { service: "Lighting", key: "lightingDetails", label: "Lighting Details" },
+  { service: "Car Audio", key: "carAudioDetails", label: "Car Audio Details" },
+  { service: "Truck Accessories", key: "truckAccessoriesDetails", label: "Truck Accessories Details" },
+  { service: "Dash Cams / Rear Cams", key: "dashCamDetails", label: "Dash Cams / Rear Cams Details" },
+  { service: "Starlight Headliner", key: "starlightDetails", label: "Starlight Headliner Details" },
+  { service: "Other / Not sure yet", key: "otherDetails", label: "Other Details" },
+] as const;
+
+function serviceDetailRows(payload: QuotePayload): DetailRow[] {
+  return SERVICE_DETAIL_FIELDS.filter(
+    (field) => payload.services.includes(field.service) && payload[field.key],
+  ).map((field) => ({ label: field.label, value: payload[field.key] }));
 }
 
 function formatTextEmail(payload: QuotePayload, rows: DetailRow[]): string {
@@ -312,7 +352,14 @@ function formatTextEmail(payload: QuotePayload, rows: DetailRow[]): string {
     }`,
   ];
 
+  if (payload.trim) {
+    lines.push(`Trim: ${payload.trim}`);
+  }
+
   for (const row of remoteStartDetailRows(payload)) {
+    lines.push(`${row.label}: ${row.value}`);
+  }
+  for (const row of serviceDetailRows(payload)) {
     lines.push(`${row.label}: ${row.value}`);
   }
 
@@ -342,6 +389,7 @@ function formatHtmlEmail(payload: QuotePayload, rows: DetailRow[]): string {
     ...(payload.services.includes("Remote Start")
       ? [htmlSection("Remote start details", remoteStartDetailRows(payload))]
       : []),
+    ...serviceDetailRows(payload).map((row) => htmlSection(row.label, [row])),
     htmlSection("Notes", [{ label: "Notes", value: payload.notes || "None" }]),
     htmlSection("Photos", [
       {
@@ -381,6 +429,7 @@ function vehicleRows(payload: QuotePayload): DetailRow[] {
             ? payload.modelOther || "Not provided"
             : payload.model || "Not provided",
     },
+    ...(payload.trim ? [{ label: "Trim", value: payload.trim }] : []),
     { label: "Vehicle", value: vehicleLabel(payload) || "Not provided" },
   ];
 }

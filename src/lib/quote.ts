@@ -38,9 +38,16 @@ export type QuoteDraft = {
   makeOther: string;
   model: string;
   modelOther: string;
+  trim: string;
   notes: string;
   transmission: string;
   pushToStart: string;
+  lightingDetails: string;
+  carAudioDetails: string;
+  truckAccessoriesDetails: string;
+  dashCamDetails: string;
+  starlightDetails: string;
+  otherDetails: string;
 };
 
 export const emptyQuoteDraft: QuoteDraft = {
@@ -57,10 +64,57 @@ export const emptyQuoteDraft: QuoteDraft = {
   makeOther: "",
   model: "",
   modelOther: "",
+  trim: "",
   notes: "",
   transmission: "",
   pushToStart: "",
+  lightingDetails: "",
+  carAudioDetails: "",
+  truckAccessoriesDetails: "",
+  dashCamDetails: "",
+  starlightDetails: "",
+  otherDetails: "",
 };
+
+export const serviceDetailFields = [
+  {
+    service: "Lighting",
+    key: "lightingDetails",
+    legend: "Lighting Details",
+    placeholder: "e.g. LED headlights, fog lights, light bar, ditch lights, rock lights",
+  },
+  {
+    service: "Car Audio",
+    key: "carAudioDetails",
+    legend: "Car Audio Details",
+    placeholder: "e.g. CarPlay head unit, door speakers, sub & amp, SoundShield, steering wheel controls",
+  },
+  {
+    service: "Truck Accessories",
+    key: "truckAccessoriesDetails",
+    legend: "Truck Accessories Details",
+    placeholder:
+      "e.g. tonneau cover, running boards, hitch, toolbox, bed rack, rear helper air bags, cat-back exhaust",
+  },
+  {
+    service: "Dash Cams / Rear Cams",
+    key: "dashCamDetails",
+    legend: "Dash Cams / Rear Cams Details",
+    placeholder: "e.g. front only, front & rear hardwired, backup camera upgrade",
+  },
+  {
+    service: "Starlight Headliner",
+    key: "starlightDetails",
+    legend: "Starlight Headliner Details",
+    placeholder: "e.g. cab size, sunroof or solid roof, star count / shooting stars",
+  },
+  {
+    service: "Other / Not sure yet",
+    key: "otherDetails",
+    legend: "Other Details",
+    placeholder: "Tell us what you have in mind for your vehicle",
+  },
+] as const;
 
 export function fullName(draft: QuoteDraft): string {
   return `${draft.firstName} ${draft.lastName}`.trim();
@@ -92,6 +146,15 @@ export function remoteStartDetailRows(
   ];
 }
 
+export function serviceDetailRows(
+  services: readonly string[],
+  draft: QuoteDraft,
+): { label: string; value: string }[] {
+  return serviceDetailFields
+    .filter((field) => services.includes(field.service) && draft[field.key].trim())
+    .map((field) => ({ label: field.legend, value: draft[field.key].trim() }));
+}
+
 export function formatQuoteSummary(services: readonly QuoteServiceOption[], draft: QuoteDraft): string {
   const lines = [
     `Quote request for ${shop.name}`,
@@ -109,8 +172,10 @@ export function formatQuoteSummary(services: readonly QuoteServiceOption[], draf
     draft.make === "Other"
       ? `Make / Model: ${draft.makeOther}`
       : `Model: ${draft.model === "Other" ? draft.modelOther : draft.model}`,
+    ...(draft.trim.trim() ? [`Trim: ${draft.trim.trim()}`] : []),
     `Vehicle: ${vehicleLabel(draft)}`,
     ...remoteStartDetailRows(services, draft).map((row) => `${row.label}: ${row.value}`),
+    ...serviceDetailRows(services, draft).map((row) => `${row.label}: ${row.value}`),
     "",
     "Notes:",
     draft.notes || "None",
