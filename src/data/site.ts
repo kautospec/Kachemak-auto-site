@@ -191,7 +191,7 @@ export const services: Service[] = [
     tagline: "No rubberized tar, zero trapped moisture",
     tileImage: photos.rustPreventionLineup,
     tileImageAlt:
-      "Kachemak Auto Specialties rust prevention lineup: frame and underbody coating, cavity fogging, black lanolin finish, and annual touch-ups",
+      "Kachemak Auto Specialties rust prevention lineup: frame and underbody coating, cavity fogging, and annual touch-ups",
     blurb:
       "Heavy-duty black lanolin undercoating—creeping into frame rails, seams, and wheel wells to stop rust from coastal salt air and winter brine.",
     detail:
