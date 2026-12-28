@@ -10,6 +10,7 @@ const SERVICE_OPTIONS = [
   "Car Audio",
   "Rust Prevention & Undercoating",
   "Truck Accessories",
+  "Dash Cams / Rear Cams",
   "Other / Not sure yet",
 ] as const;
 
@@ -22,6 +23,8 @@ const SERVICE_ALIASES: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
   "car-audio": "Car Audio",
   "rust-prevention": "Rust Prevention & Undercoating",
   "truck-accessories": "Truck Accessories",
+  "dash-cams": "Dash Cams / Rear Cams",
+  "rear-cams": "Dash Cams / Rear Cams",
   other: "Other / Not sure yet",
 };
 
