@@ -1,10 +1,13 @@
-import { readdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const imagesDir = path.join(root, "public/images");
+const manifestPath = path.join(root, "scripts/optimize-images.manifest.json");
+const force = process.argv.includes("--force");
 
 const WIDTHS_BY_FILE = {
   "f150-snow-led.jpg": [480, 800, 1200, 1500],
@@ -34,41 +37,154 @@ const QUALITY_BY_FILE = {
   "morimoto-4banger-pod.jpg": 72,
 };
 
-const files = (await readdir(imagesDir)).filter((name) => /\.(jpe?g|png)$/i.test(name));
+const ENCODER = {
+  effort: 6,
+};
+
+const files = (await readdir(imagesDir))
+  .filter((name) => /\.(jpe?g|png)$/i.test(name))
+  .sort();
+
+const previousManifest = await readManifest();
+const nextManifest = {
+  version: 1,
+  encoder: ENCODER,
+  sources: {},
+};
+
+let generated = 0;
+let skipped = 0;
 
 for (const file of files) {
   const input = path.join(imagesDir, file);
   const stem = file.replace(/\.(jpe?g|png)$/i, "");
-  const image = sharp(input);
-  const meta = await image.metadata();
+  const sourceBytes = await readFile(input);
+  const sourceHash = sha256(sourceBytes);
+  const meta = await sharp(sourceBytes).metadata();
   const widths = WIDTHS_BY_FILE[file] ?? defaultWidths(meta.width ?? 1200);
-  const quality = QUALITY_BY_FILE[file] ?? (file.endsWith(".png") ? 82 : 58);
-  const isGraphic = file.endsWith(".png");
+  const quality = QUALITY_BY_FILE[file] ?? (file.toLowerCase().endsWith(".png") ? 82 : 58);
+  const isGraphic = file.toLowerCase().endsWith(".png");
+  const outputs = widths.map((width) => `${stem}-${width}.webp`);
+  const previous = previousManifest.sources?.[file];
+  const outputsPresent = await allExist(outputs);
+  const settingsMatch =
+    Boolean(previous) &&
+    previous.sha256 === sourceHash &&
+    previous.quality === quality &&
+    sameWidths(previous.widths, widths) &&
+    sameEncoder(previousManifest.encoder, ENCODER);
+  const canAdoptExisting = !previous && outputsPresent;
+
+  nextManifest.sources[file] = {
+    sha256: sourceHash,
+    quality,
+    widths,
+    outputs,
+  };
+
+  if (!force && outputsPresent && (settingsMatch || canAdoptExisting)) {
+    skipped += 1;
+    if (canAdoptExisting) {
+      console.log(`adopted existing WebP variants for ${file}`);
+    }
+    continue;
+  }
 
   for (const width of widths) {
-    const output = path.join(imagesDir, `${stem}-${width}.webp`);
-    await sharp(input)
+    const outputName = `${stem}-${width}.webp`;
+    const output = path.join(imagesDir, outputName);
+    const buffer = await sharp(sourceBytes)
       .rotate()
       .resize({
         width,
         withoutEnlargement: true,
-        kernel: isGraphic ? sharp.kernel.lanczos3 : sharp.kernel.lanczos3,
+        kernel: sharp.kernel.lanczos3,
       })
       .webp({
         quality,
-        effort: 6,
+        effort: ENCODER.effort,
         smartSubsample: !isGraphic,
       })
-      .toFile(output);
+      .toBuffer();
 
-    const { size } = await sharp(output).metadata().then(async () => {
-      const { stat } = await import("node:fs/promises");
-      return stat(output);
-    });
-    console.log(`${path.basename(output)}  ${(size / 1024).toFixed(1)} KB  q=${quality}`);
+    const wrote = await writeIfChanged(output, buffer);
+    generated += 1;
+    console.log(
+      `${outputName}  ${(buffer.length / 1024).toFixed(1)} KB  q=${quality}  ${wrote ? "wrote" : "unchanged"}`,
+    );
   }
+}
+
+if (skipped > 0 && generated === 0) {
+  console.log(`optimize-images: ${skipped} source image(s) already up to date`);
+} else {
+  console.log(
+    `optimize-images: generated ${generated} WebP file(s), skipped ${skipped} source image(s)`,
+  );
+}
+
+if (await writeManifestIfChanged(nextManifest)) {
+  console.log(`updated ${path.relative(root, manifestPath)}`);
 }
 
 function defaultWidths(intrinsicWidth) {
   return [480, 800, 1200, 1500].filter((width) => width <= intrinsicWidth || width === 480);
+}
+
+function sha256(buffer) {
+  return createHash("sha256").update(buffer).digest("hex");
+}
+
+function sameWidths(left, right) {
+  return Array.isArray(left) && left.length === right.length && left.every((width, i) => width === right[i]);
+}
+
+function sameEncoder(left, right) {
+  return Boolean(left) && left.effort === right.effort;
+}
+
+async function allExist(names) {
+  for (const name of names) {
+    try {
+      await readFile(path.join(imagesDir, name));
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+async function writeIfChanged(filePath, buffer) {
+  try {
+    const existing = await readFile(filePath);
+    if (existing.equals(buffer)) {
+      return false;
+    }
+  } catch {
+    // Missing output; write a new file.
+  }
+  await writeFile(filePath, buffer);
+  return true;
+}
+
+async function readManifest() {
+  try {
+    return JSON.parse(await readFile(manifestPath, "utf8"));
+  } catch {
+    return { version: 1, encoder: ENCODER, sources: {} };
+  }
+}
+
+async function writeManifestIfChanged(manifest) {
+  const serialized = `${JSON.stringify(manifest, null, 2)}\n`;
+  try {
+    const existing = await readFile(manifestPath, "utf8");
+    if (existing === serialized) {
+      return false;
+    }
+  } catch {
+    // Manifest does not exist yet.
+  }
+  await writeFile(manifestPath, serialized);
+  return true;
 }
