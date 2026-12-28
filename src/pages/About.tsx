@@ -8,29 +8,31 @@ export function AboutPage() {
   return (
     <div>
       <div className="mx-auto max-w-7xl px-5 pt-16 lg:px-8 lg:pt-24">
-        <PageHero kicker="About the shop" title="Local hands," accent="clean wiring" />
+        <PageHero kicker="About the shop" title="Meet the" accent="Owner" />
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div className="space-y-5 text-muted-foreground">
             <p className="text-lg text-foreground/90">
-              {shop.name} wires trucks, cars and work rigs in Homer. One bay, one standard: if it is
-              not good enough for our own trucks, it does not go out the door.
+              I'm Kyler Mahoney — born and raised right here in Homer, Alaska, and the owner behind
+              Kachemak Auto Specialties.
             </p>
             <p>
-              This is a town where a vehicle has to work in the dark, in the snow and in salt spray.
-              That shapes what we install. Lights get aimed, not just bolted on. Remote starts get
-              tested on a cold morning in the lot. Audio gets tuned with the engine running and the
-              road noise in the background.
+              I've been into customizing vehicles for as far back as I can remember, and I've always
+              been obsessed with one standard: making aftermarket upgrades feel OEM+. Subtle, classy,
+              and as clean as possible — where the wiring is tucked, loomed, and weather-sealed, the
+              switches look like they belong in the dash, and nothing looks hacked together or out of
+              place.
             </p>
             <p>
-              We are a small shop by design. That means you talk to the person doing the work, the
-              quote covers the parts and the labor before anything is ordered, and you leave knowing
-              how every switch and setting works.
+              Living on the Southern Peninsula means your rig has to work in the dark, in the snow,
+              on salty winter roads, and on rough gravel in the summer. That's why I don't cut
+              corners on the details — headlights aimed accurately instead of just bolted on, remote
+              starts programmed cleanly so they never throw a dash light, audio and electronics
+              integrated cleanly with your factory controls, and underbody protection applied to hold
+              up through Alaska winters.
             </p>
             <p>
-              Most of our customers are everyday drivers, truck and off-road owners, audio people and
-              local businesses with work vehicles. Different rigs, same approach. Homer sits on
-              Kachemak Bay, and the work has to hold up on the spit, the Sterling Highway, and the
-              gravel that starts as soon as you leave town.
+              At Kachemak Auto Specialties, every vehicle that comes in gets held to one simple
+              standard: if it isn't clean enough for my own truck, it doesn't roll out of the bay.
             </p>
           </div>
           <div className="min-h-[320px] overflow-hidden rounded-sm border border-border lg:min-h-full">

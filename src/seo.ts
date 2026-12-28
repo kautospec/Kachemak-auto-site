@@ -36,7 +36,7 @@ export const seoRoutes: SeoRoute[] = [
     path: "/about",
     title: "About the Shop | Kachemak Auto Specialties in Homer, AK",
     description:
-      "Kachemak Auto Specialties is a Homer, Alaska 12-volt shop for clean wiring, cold-start checks, and installs built for Kenai Peninsula trucks.",
+      "Meet Kyler Mahoney, owner of Kachemak Auto Specialties in Homer, Alaska. OEM+ installs with tucked, weather-sealed wiring built for Kenai Peninsula winters.",
     image: `${SITE_ORIGIN}/images/f150-beam-comparison.jpg`,
   },
   {
