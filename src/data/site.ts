@@ -75,7 +75,7 @@ export const services: Service[] = [
     number: "01",
     icon: "radio",
     title: "Arctic Start Remote Starts",
-    tagline: "The only remote start brand we install",
+    tagline: "Warm cab before you step outside",
     blurb:
       "Arctic Start remote start systems, professionally installed and programmed specifically for your vehicle so it starts clean in Alaska winters and never throws a dash light.",
     image: photos.arcticStartLineup,
@@ -143,7 +143,7 @@ export const services: Service[] = [
     number: "04",
     icon: "audio",
     title: "Car Audio",
-    tagline: "Clean sound at highway speed",
+    tagline: "Factory integration, modern features",
     tileImage: photos.carAudioLineup,
     tileImageAlt:
       "Kachemak Auto Specialties Car Audio & Electronics lineup featuring CarPlay stereos, speakers, subwoofers, amplifiers and DSPs, dash and backup cameras, sound deadening, and OEM integration",
@@ -164,7 +164,7 @@ export const services: Service[] = [
     number: "05",
     icon: "truck",
     title: "Truck Accessories",
-    tagline: "Built out for the peninsula",
+    tagline: "Accessories for Alaska",
     tileImage: photos.truckAccessoriesLineup,
     tileImageAlt:
       "Kachemak Auto Specialties Truck Accessories lineup: tonneaus and racks, running boards with fender flares and mud flaps, all-weather floor mats and seat covers, B&W Tow & Stow hitch, and bed storage with a crossover toolbox and SwingCase",
