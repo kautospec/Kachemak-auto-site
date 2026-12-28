@@ -8,18 +8,19 @@ export type ImageAsset = {
 
 export const TILE_IMAGE_VERSION = "20261227";
 
-const VERSIONED_TILE_SRCS = new Set([
-  "/images/arctic-start-lineup.png",
-  "/images/aftermarket-lighting-lineup.png",
-  "/images/led-headlight-lineup-card.png",
-  "/images/car-audio-lineup-card.png",
-  "/images/truck-accessories-lineup-card.png",
-  "/images/rust-prevention-lineup-card.png",
-]);
+const TILE_IMAGE_VERSIONS: Record<string, string> = {
+  "/images/arctic-start-lineup.png": "20261227b",
+  "/images/aftermarket-lighting-lineup.png": TILE_IMAGE_VERSION,
+  "/images/led-headlight-lineup-card.png": TILE_IMAGE_VERSION,
+  "/images/car-audio-lineup-card.png": TILE_IMAGE_VERSION,
+  "/images/truck-accessories-lineup-card.png": TILE_IMAGE_VERSION,
+  "/images/rust-prevention-lineup-card.png": TILE_IMAGE_VERSION,
+};
 
 export function versionedImageUrl(url: string, assetSrc: string): string {
-  if (!VERSIONED_TILE_SRCS.has(assetSrc)) return url;
-  return `${url}?v=${TILE_IMAGE_VERSION}`;
+  const version = TILE_IMAGE_VERSIONS[assetSrc];
+  if (!version) return url;
+  return `${url}?v=${version}`;
 }
 
 export const imageAssets: Record<string, ImageAsset> = {
