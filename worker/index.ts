@@ -11,6 +11,7 @@ const SERVICE_OPTIONS = [
   "Rust Prevention & Undercoating",
   "Truck Accessories",
   "Dash Cams / Rear Cams",
+  "Starlight Headliner",
   "Other / Not sure yet",
 ] as const;
 
@@ -25,6 +26,7 @@ const SERVICE_ALIASES: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
   "truck-accessories": "Truck Accessories",
   "dash-cams": "Dash Cams / Rear Cams",
   "rear-cams": "Dash Cams / Rear Cams",
+  "starlight-headliner": "Starlight Headliner",
   other: "Other / Not sure yet",
 };
 
@@ -32,6 +34,8 @@ const PREFERRED_CONTACTS = ["Text", "Call", "Email"] as const;
 const PREFERRED_TIMEFRAMES = ["ASAP", "Within 2 weeks", "This month", "Just getting a price"] as const;
 const HEARD_ABOUT_OPTIONS = [
   "Facebook / Homer Communications",
+  "Instagram",
+  "Snapchat",
   "Google",
   "Word of mouth",
   "Drove by the shop",

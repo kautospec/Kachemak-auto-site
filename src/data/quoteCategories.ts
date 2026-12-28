@@ -119,6 +119,7 @@ export const quoteServiceOptions = [
   "Rust Prevention & Undercoating",
   "Truck Accessories",
   "Dash Cams / Rear Cams",
+  "Starlight Headliner",
   "Other / Not sure yet",
 ] as const;
 
@@ -154,6 +155,7 @@ const serviceSlugToOption: Record<string, QuoteServiceOption> = {
   "rust-prevention": "Rust Prevention & Undercoating",
   "dash-cams": "Dash Cams / Rear Cams",
   "rear-cams": "Dash Cams / Rear Cams",
+  "starlight-headliner": "Starlight Headliner",
   other: "Other / Not sure yet",
 };
 

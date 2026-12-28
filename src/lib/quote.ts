@@ -13,6 +13,8 @@ export const preferredTimeframeOptions = [
 
 export const heardAboutOptions = [
   "Facebook / Homer Communications",
+  "Instagram",
+  "Snapchat",
   "Google",
   "Word of mouth",
   "Drove by the shop",
