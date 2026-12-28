@@ -12,6 +12,7 @@ const force = process.argv.includes("--force");
 const WIDTHS_BY_FILE = {
   "f150-snow-led.jpg": [480, 800, 1200, 1500],
   "f150-beam-comparison.jpg": [480, 800, 1200],
+  "bay-headlight-alignment.jpg": [480, 800, 1200],
   "lucas-bulb-housing.jpg": [480, 800, 1200],
   "lucas-bulb-workbench.jpg": [480, 800, 1200],
   "arctic-start-lineup.png": [480, 800, 1200],
@@ -26,6 +27,7 @@ const WIDTHS_BY_FILE = {
 const QUALITY_BY_FILE = {
   "f150-snow-led.jpg": 76,
   "f150-beam-comparison.jpg": 58,
+  "bay-headlight-alignment.jpg": 72,
   "lucas-bulb-housing.jpg": 62,
   "lucas-bulb-workbench.jpg": 55,
   "arctic-start-lineup.png": 82,

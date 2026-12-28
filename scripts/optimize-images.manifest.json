@@ -32,6 +32,20 @@
         "arctic-start-lineup-1200.webp"
       ]
     },
+    "bay-headlight-alignment.jpg": {
+      "sha256": "0e2c733c861363004a6226bd9174526117ee9b34e93b8870cf7c945674796eed",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "bay-headlight-alignment-480.webp",
+        "bay-headlight-alignment-800.webp",
+        "bay-headlight-alignment-1200.webp"
+      ]
+    },
     "car-audio-lineup-card.png": {
       "sha256": "1c8634654fbefebc13cdef2f73ab45640fa71ff448c7ec47ebb11e4d4ebeeb97",
       "quality": 82,

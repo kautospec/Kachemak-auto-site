@@ -38,6 +38,13 @@ export const imageAssets: Record<string, ImageAsset> = {
     height: 2000,
     widths: [480, 800, 1200],
   },
+  "/images/bay-headlight-alignment.jpg": {
+    src: "/images/bay-headlight-alignment.jpg",
+    stem: "/images/bay-headlight-alignment",
+    width: 1500,
+    height: 2000,
+    widths: [480, 800, 1200],
+  },
   "/images/lucas-bulb-housing.jpg": {
     src: "/images/lucas-bulb-housing.jpg",
     stem: "/images/lucas-bulb-housing",

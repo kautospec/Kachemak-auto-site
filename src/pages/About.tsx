@@ -43,11 +43,11 @@ export function AboutPage() {
           </div>
           <div className="min-h-[320px] overflow-hidden rounded-sm border border-border lg:min-h-full">
             <ResponsiveImage
-              src={photos.beamComparison}
-              alt="2018 Ford F-150 aimed at a garage door for a Lucas Lighting LED vs factory halogen comparison"
+              src={photos.bayHeadlightAlignment}
+              alt="LED headlight beam alignment with blue tape cutoff marks inside the Kachemak Auto Specialties shop bay in Homer, AK"
               sizes="(min-width: 1024px) 45vw, 100vw"
               pictureClassName="block h-full min-h-[320px] w-full"
-              className="h-full min-h-[320px] w-full object-cover object-[50%_42%]"
+              className="h-full min-h-[320px] w-full object-cover object-[50%_54%]"
             />
           </div>
         </div>
