@@ -521,7 +521,7 @@ export function BookPage() {
               <legend className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
                 Vehicle details
               </legend>
-              <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-4 grid gap-5 sm:grid-cols-3">
                 <SelectField
                   id="year"
                   label="Year *"
@@ -539,7 +539,7 @@ export function BookPage() {
                   placeholder="Select make"
                 />
                 {draft.make === "Other" ? (
-                  <div className="sm:col-span-2 lg:col-span-1">
+                  <div className="sm:col-span-3">
                     <Field
                       id="make-other"
                       label="Make / Model *"
@@ -559,6 +559,8 @@ export function BookPage() {
                     disabled={!draft.make}
                   />
                 )}
+              </div>
+              <div className="mt-5">
                 <Field
                   id="trim"
                   label="Trim"
