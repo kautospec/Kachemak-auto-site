@@ -49,8 +49,9 @@ export function HomePage() {
             <span className="text-primary text-glow">Homer, AK</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg text-foreground/80">
-            Remote starts, LED headlight conversions, aftermarket lighting, car audio, truck
-            accessories and rust prevention, installed right here in Homer, Alaska.
+            Remote starts, LED headlight conversions, aftermarket lighting, car audio, dash
+            cams, reverse cameras, truck accessories and rust prevention, installed right here
+            in Homer, Alaska.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <PrimaryLink to="/book">
