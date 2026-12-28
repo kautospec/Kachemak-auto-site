@@ -1,6 +1,8 @@
 const SHOP_EMAIL = "kautospec@gmail.com";
 const FROM_EMAIL = "quotes@kachemakautospecialties.com";
 const FROM_NAME = "Kachemak Auto Specialties Website";
+const MAX_PHOTOS = 3;
+const MAX_PHOTO_BYTES = 1_500_000;
 
 const CATEGORY_LABELS = {
   "remote-start": "Remote Start",
@@ -10,7 +12,24 @@ const CATEGORY_LABELS = {
   "truck-accessories": "Truck Accessories",
 } as const;
 
+const PREFERRED_CONTACTS = ["Text", "Call", "Email"] as const;
+const PREFERRED_TIMEFRAMES = ["ASAP", "Within 2 weeks", "This month", "Just getting a price"] as const;
+const HEARD_ABOUT_OPTIONS = [
+  "Facebook / Homer Communications",
+  "Google",
+  "Word of mouth",
+  "Drove by the shop",
+  "Other",
+] as const;
+
 type QuoteCategoryId = keyof typeof CATEGORY_LABELS;
+type PreferredContact = (typeof PREFERRED_CONTACTS)[number];
+
+type QuotePhoto = {
+  filename: string;
+  type: string;
+  data: string;
+};
 
 type QuotePayload = {
   category: QuoteCategoryId;
@@ -18,6 +37,10 @@ type QuotePayload = {
   lastName: string;
   phone: string;
   email: string;
+  preferredContact: PreferredContact | "";
+  preferredTimeframe: string;
+  heardAbout: string;
+  heardAboutOther: string;
   year: string;
   make: string;
   makeOther: string;
@@ -35,6 +58,7 @@ type QuotePayload = {
   applicationType: string;
   accessoryType: string;
   honeypot: string;
+  photos: QuotePhoto[];
 };
 
 type DetailRow = { label: string; value: string };
@@ -44,12 +68,16 @@ interface Env {
   EMAIL: SendEmail;
 }
 
-const FIELD_LIMITS: Record<keyof QuotePayload, number> = {
+const FIELD_LIMITS: Record<Exclude<keyof QuotePayload, "photos">, number> = {
   category: 40,
   firstName: 80,
   lastName: 80,
   phone: 40,
   email: 254,
+  preferredContact: 20,
+  preferredTimeframe: 40,
+  heardAbout: 80,
+  heardAboutOther: 200,
   year: 8,
   make: 80,
   makeOther: 120,
@@ -112,6 +140,11 @@ async function handleQuote(request: Request, env: Env): Promise<Response> {
     return json({ ok: false, error: validationError }, 400);
   }
 
+  const attachments = decodePhotoAttachments(payload.photos);
+  if ("error" in attachments) {
+    return json({ ok: false, error: attachments.error }, 400);
+  }
+
   const customerName = `${payload.firstName} ${payload.lastName}`.trim();
   const vehicle = vehicleLabel(payload);
   const service = CATEGORY_LABELS[payload.category];
@@ -122,10 +155,11 @@ async function handleQuote(request: Request, env: Env): Promise<Response> {
     const result = await env.EMAIL.send({
       to: SHOP_EMAIL,
       from: { email: FROM_EMAIL, name: FROM_NAME },
-      replyTo: { email: payload.email, name: customerName },
+      ...(payload.email ? { replyTo: { email: payload.email, name: customerName } } : {}),
       subject,
       text: formatTextEmail(payload, rows),
       html: formatHtmlEmail(payload, rows),
+      ...(attachments.files.length ? { attachments: attachments.files } : {}),
     });
 
     return json({ ok: true, messageId: result.messageId });
@@ -143,6 +177,10 @@ function readPayload(body: Record<string, unknown>): QuotePayload {
     lastName: asString(body.lastName),
     phone: asString(body.phone),
     email: asString(body.email),
+    preferredContact: asPreferredContact(body.preferredContact),
+    preferredTimeframe: asString(body.preferredTimeframe),
+    heardAbout: asString(body.heardAbout),
+    heardAboutOther: asString(body.heardAboutOther),
     year: asString(body.year),
     make: asString(body.make),
     makeOther: asString(body.makeOther),
@@ -160,6 +198,7 @@ function readPayload(body: Record<string, unknown>): QuotePayload {
     applicationType: asString(body.applicationType),
     accessoryType: asString(body.accessoryType),
     honeypot: asString(body.honeypot),
+    photos: asPhotos(body.photos),
   };
 }
 
@@ -167,14 +206,32 @@ function validatePayload(payload: QuotePayload): string | null {
   if (!isQuoteCategoryId(payload.category)) {
     return "Select a service category.";
   }
-  if (!payload.firstName || !payload.lastName || !payload.phone || !payload.email) {
-    return "First name, last name, phone number, and email are required.";
+  if (!payload.firstName || !payload.lastName || !payload.phone) {
+    return "First name, last name, and phone number are required.";
   }
-  if (!isValidEmail(payload.email)) {
-    return "Enter a valid email so we can send the quote back.";
+  if (!payload.preferredContact) {
+    return "Choose how you would like us to reach you.";
+  }
+  if (payload.preferredContact === "Email" && !payload.email) {
+    return "Add an email so we can reach you that way.";
+  }
+  if (payload.email && !isValidEmail(payload.email)) {
+    return "Enter a valid email, or leave it blank.";
+  }
+  if (payload.preferredTimeframe && !isPreferredTimeframe(payload.preferredTimeframe)) {
+    return "Choose a preferred timeframe from the list.";
+  }
+  if (payload.heardAbout && !isHeardAboutOption(payload.heardAbout)) {
+    return "Choose how you heard about us from the list.";
+  }
+  if (payload.photos.length > MAX_PHOTOS) {
+    return "You can attach up to 3 photos.";
   }
 
-  for (const [key, limit] of Object.entries(FIELD_LIMITS) as [keyof QuotePayload, number][]) {
+  for (const [key, limit] of Object.entries(FIELD_LIMITS) as [
+    Exclude<keyof QuotePayload, "photos">,
+    number,
+  ][]) {
     if (payload[key].length > limit) {
       return "One or more fields are too long.";
     }
@@ -189,7 +246,10 @@ function quoteRows(payload: QuotePayload): DetailRow[] {
     { label: "First Name", value: payload.firstName },
     { label: "Last Name", value: payload.lastName },
     { label: "Phone", value: payload.phone },
-    { label: "Email", value: payload.email },
+    { label: "Email", value: payload.email || "Not provided" },
+    { label: "Preferred Contact", value: payload.preferredContact },
+    { label: "Preferred Timeframe", value: payload.preferredTimeframe || "Not specified" },
+    { label: "How They Heard About Us", value: heardAboutLabel(payload) },
     { label: "Year", value: payload.year },
     { label: "Make", value: payload.make === "Other" ? "Other" : payload.make },
   ];
@@ -209,7 +269,11 @@ function quoteRows(payload: QuotePayload): DetailRow[] {
 
   rows.push({ label: "Vehicle", value: vehicleLabel(payload) });
   rows.push(...categoryDetailRows(payload));
-  rows.push({ label: "Notes", value: payload.notes });
+  rows.push({ label: "Notes", value: payload.notes || "None" });
+  rows.push({
+    label: "Photos",
+    value: payload.photos.length ? `${payload.photos.length} attached` : "None",
+  });
   return rows.filter((row) => row.value);
 }
 
@@ -247,7 +311,10 @@ function formatTextEmail(payload: QuotePayload, rows: DetailRow[]): string {
     "Customer Info",
     `Name: ${payload.firstName} ${payload.lastName}`.trim(),
     `Phone: ${payload.phone}`,
-    `Email: ${payload.email}`,
+    `Email: ${payload.email || "Not provided"}`,
+    `Preferred Contact: ${payload.preferredContact}`,
+    `Preferred Timeframe: ${payload.preferredTimeframe || "Not specified"}`,
+    `How They Heard About Us: ${heardAboutLabel(payload)}`,
     "",
     "Vehicle Details",
     `Year: ${payload.year || "Not provided"}`,
@@ -271,6 +338,12 @@ function formatTextEmail(payload: QuotePayload, rows: DetailRow[]): string {
   }
 
   lines.push("", "Notes:", payload.notes || "None");
+  lines.push(
+    "",
+    payload.photos.length
+      ? `Photos: ${payload.photos.length} attached`
+      : "Photos: None",
+  );
   lines.push("", "All submitted fields:");
   for (const row of rows) {
     lines.push(`${row.label}: ${row.value}`);
@@ -285,11 +358,20 @@ function formatHtmlEmail(payload: QuotePayload, rows: DetailRow[]): string {
     htmlSection("Customer Info", [
       { label: "Name", value: `${payload.firstName} ${payload.lastName}`.trim() },
       { label: "Phone", value: payload.phone },
-      { label: "Email", value: payload.email },
+      { label: "Email", value: payload.email || "Not provided" },
+      { label: "Preferred Contact", value: payload.preferredContact },
+      { label: "Preferred Timeframe", value: payload.preferredTimeframe || "Not specified" },
+      { label: "How They Heard About Us", value: heardAboutLabel(payload) },
     ]),
     htmlSection("Vehicle Details", vehicleRows(payload)),
     htmlSection(CATEGORY_LABELS[payload.category], categoryDetailRows(payload)),
     htmlSection("Notes", [{ label: "Notes", value: payload.notes || "None" }]),
+    htmlSection("Photos", [
+      {
+        label: "Photos",
+        value: payload.photos.length ? `${payload.photos.length} attached` : "None",
+      },
+    ]),
     htmlSection("All submitted fields", rows),
   ];
 
@@ -353,6 +435,14 @@ function vehicleLabel(payload: QuotePayload): string {
   return [payload.year, make, model].filter(Boolean).join(" ");
 }
 
+function heardAboutLabel(payload: QuotePayload): string {
+  if (!payload.heardAbout) return "Not specified";
+  if (payload.heardAbout === "Other") {
+    return payload.heardAboutOther ? `Other — ${payload.heardAboutOther}` : "Other";
+  }
+  return payload.heardAbout;
+}
+
 function categoryUsesTrim(category: QuoteCategoryId): boolean {
   return category === "lighting" || category === "car-audio" || category === "truck-accessories";
 }
@@ -364,6 +454,88 @@ function asCategory(value: unknown): QuoteCategoryId {
 
 function isQuoteCategoryId(value: string): value is QuoteCategoryId {
   return value in CATEGORY_LABELS;
+}
+
+function asPreferredContact(value: unknown): PreferredContact | "" {
+  const contact = asString(value);
+  return PREFERRED_CONTACTS.includes(contact as PreferredContact)
+    ? (contact as PreferredContact)
+    : "";
+}
+
+function isPreferredTimeframe(value: string): boolean {
+  return (PREFERRED_TIMEFRAMES as readonly string[]).includes(value);
+}
+
+function isHeardAboutOption(value: string): boolean {
+  return (HEARD_ABOUT_OPTIONS as readonly string[]).includes(value);
+}
+
+function asPhotos(value: unknown): QuotePhoto[] {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, MAX_PHOTOS + 1).map((item) => {
+    if (!isRecord(item)) {
+      return { filename: "", type: "", data: "" };
+    }
+    return {
+      filename: asString(item.filename),
+      type: asString(item.type),
+      data: typeof item.data === "string" ? item.data.trim() : "",
+    };
+  });
+}
+
+function decodePhotoAttachments(
+  photos: QuotePhoto[],
+): { files: EmailAttachment[] } | { error: string } {
+  const files: EmailAttachment[] = [];
+
+  for (const [index, photo] of photos.entries()) {
+    if (photo.type !== "image/jpeg") {
+      return { error: "Photos must be JPEG images." };
+    }
+    const decoded = decodeBase64(photo.data);
+    if (!decoded) {
+      return { error: "One of the photos could not be read." };
+    }
+    if (decoded.byteLength === 0 || decoded.byteLength > MAX_PHOTO_BYTES) {
+      return { error: "One of the photos is too large." };
+    }
+    if (decoded[0] !== 0xff || decoded[1] !== 0xd8) {
+      return { error: "Photos must be JPEG images." };
+    }
+    files.push({
+      filename: safePhotoFilename(photo.filename, index),
+      type: "image/jpeg",
+      content: decoded,
+      disposition: "attachment",
+    });
+  }
+
+  return { files };
+}
+
+function decodeBase64(value: string): Uint8Array | null {
+  const raw = value.includes(",") ? value.slice(value.indexOf(",") + 1) : value;
+  if (!raw) return null;
+  try {
+    const binary = atob(raw);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return bytes;
+  } catch {
+    return null;
+  }
+}
+
+function safePhotoFilename(name: string, index: number): string {
+  const cleaned = name.replace(/[^\w.-]+/g, "-").replace(/^-+|-+$/g, "");
+  if (cleaned.toLowerCase().endsWith(".jpg") || cleaned.toLowerCase().endsWith(".jpeg")) {
+    return cleaned;
+  }
+  return `quote-photo-${index + 1}.jpg`;
 }
 
 function asString(value: unknown): string {

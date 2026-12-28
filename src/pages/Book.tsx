@@ -1,6 +1,6 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ArrowRight, Check, Clock, Copy, Phone } from "lucide-react";
+import { ArrowRight, Check, Clock, Copy, Phone, X } from "lucide-react";
 import { OutlineButton, PrimaryButton } from "../components/Buttons";
 import { PageHero } from "../components/SectionHeading";
 import {
@@ -21,15 +21,26 @@ import {
 import { shop } from "../data/site";
 import { modelsForMake, vehicleMakes, vehicleYears } from "../data/vehicles";
 import {
+  QUOTE_REPLY_PROMISE,
   categoryDetailRows,
   categoryUsesTrim,
   emptyQuoteDraft,
   formatQuoteSummary,
+  heardAboutLabel,
+  heardAboutOptions,
   isValidEmail,
   phoneDigits,
+  preferredContactOptions,
+  preferredTimeframeOptions,
   vehicleLabel,
+  type PreferredContact,
   type QuoteDraft,
 } from "../lib/quote";
+import {
+  MAX_QUOTE_PHOTOS,
+  compressQuotePhoto,
+  type QuotePhoto,
+} from "../lib/quotePhotos";
 
 const controlClass =
   "mt-2 h-10 w-full min-w-0 rounded-sm border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground";
@@ -47,17 +58,24 @@ export function BookPage() {
     paramsReady ? params.get("service") : null,
   );
   const [draft, setDraft] = useState<QuoteDraft>(emptyQuoteDraft);
+  const [photos, setPhotos] = useState<QuotePhoto[]>([]);
+  const [photoBusy, setPhotoBusy] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
   const [sendFailed, setSendFailed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState<{ category: QuoteCategoryId; draft: QuoteDraft } | null>(
-    null,
-  );
+  const [submitted, setSubmitted] = useState<{
+    category: QuoteCategoryId;
+    draft: QuoteDraft;
+    photoCount: number;
+  } | null>(null);
   const [copied, setCopied] = useState(false);
+  const photosRef = useRef(photos);
+  photosRef.current = photos;
 
   const models = modelsForMake(draft.make);
   const activeCategory = quoteCategoryById(category);
+  const emailRequired = draft.preferredContact === "Email";
 
   useEffect(() => {
     setParamsReady(true);
@@ -68,6 +86,14 @@ export function BookPage() {
     if (params.get("category") === category) return;
     setParams({ category }, { replace: true });
   }, [category, params, paramsReady, setParams]);
+
+  useEffect(() => {
+    return () => {
+      for (const photo of photosRef.current) {
+        URL.revokeObjectURL(photo.previewUrl);
+      }
+    };
+  }, []);
 
   function update<K extends keyof QuoteDraft>(key: K, value: QuoteDraft[K]) {
     setDraft((current) => ({ ...current, [key]: value }));
@@ -105,31 +131,80 @@ export function BookPage() {
     if (sendFailed) setSendFailed(false);
   }
 
+  function clearPhotos() {
+    setPhotos((current) => {
+      for (const photo of current) URL.revokeObjectURL(photo.previewUrl);
+      return [];
+    });
+  }
+
+  function removePhoto(id: string) {
+    setPhotos((current) => {
+      const next = current.filter((photo) => photo.id !== id);
+      const removed = current.find((photo) => photo.id === id);
+      if (removed) URL.revokeObjectURL(removed.previewUrl);
+      return next;
+    });
+    if (error) setError("");
+  }
+
+  async function onPhotosSelected(fileList: FileList | null) {
+    if (!fileList?.length || photoBusy || submitting) return;
+    const remaining = MAX_QUOTE_PHOTOS - photos.length;
+    if (remaining <= 0) {
+      setError("You can attach up to 3 photos.");
+      return;
+    }
+
+    const files = Array.from(fileList).slice(0, remaining);
+    setPhotoBusy(true);
+    setError("");
+    try {
+      const compressed: QuotePhoto[] = [];
+      for (const file of files) {
+        compressed.push(await compressQuotePhoto(file));
+      }
+      setPhotos((current) => [...current, ...compressed].slice(0, MAX_QUOTE_PHOTOS));
+      if (fileList.length > remaining) {
+        setError("You can attach up to 3 photos.");
+      }
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not add that photo.");
+    } finally {
+      setPhotoBusy(false);
+    }
+  }
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting) return;
+    if (submitting || photoBusy) return;
     const next: QuoteDraft = {
       ...draft,
       firstName: draft.firstName.trim(),
       lastName: draft.lastName.trim(),
       phone: draft.phone.trim(),
       email: draft.email.trim(),
+      heardAboutOther: draft.heardAbout === "Other" ? draft.heardAboutOther.trim() : "",
       makeOther: draft.makeOther.trim(),
       modelOther: draft.modelOther.trim(),
       trimLevel: draft.trimLevel.trim(),
       notes: draft.notes.trim(),
     };
 
-    if (!next.firstName || !next.lastName || !next.phone || !next.email) {
-      setError("First name, last name, phone number, and email are required.");
+    if (!next.firstName || !next.lastName || !next.phone) {
+      setError("First name, last name, and phone number are required.");
       return;
     }
     if (phoneDigits(next.phone).length < 10) {
       setError("Enter a phone number with at least 10 digits.");
       return;
     }
-    if (!isValidEmail(next.email)) {
-      setError("Enter a valid email so we can send the quote back.");
+    if (next.preferredContact === "Email" && !next.email) {
+      setError("Add an email so we can reach you that way.");
+      return;
+    }
+    if (next.email && !isValidEmail(next.email)) {
+      setError("Enter a valid email, or leave it blank.");
       return;
     }
     if (!next.year || !next.make) {
@@ -168,10 +243,6 @@ export function BookPage() {
       setError("Select the accessory type.");
       return;
     }
-    if (!next.notes) {
-      setError("Add a few notes about the project.");
-      return;
-    }
 
     setError("");
     setSendFailed(false);
@@ -182,7 +253,16 @@ export function BookPage() {
       const response = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ category, ...next, honeypot }),
+        body: JSON.stringify({
+          category,
+          ...next,
+          honeypot,
+          photos: photos.map((photo) => ({
+            filename: photo.filename,
+            type: photo.type,
+            data: photo.data,
+          })),
+        }),
       });
       const result = (await response.json().catch(() => null)) as
         | { ok?: boolean; error?: string }
@@ -194,7 +274,7 @@ export function BookPage() {
         return;
       }
 
-      setSubmitted({ category, draft: next });
+      setSubmitted({ category, draft: next, photoCount: photos.length });
       window.requestAnimationFrame(() => {
         document.getElementById("quote-summary")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -217,6 +297,14 @@ export function BookPage() {
     }
   }
 
+  function resetRequest() {
+    setSubmitted(null);
+    setDraft(emptyQuoteDraft);
+    clearPhotos();
+    setError("");
+    setSendFailed(false);
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 lg:px-8 lg:pt-24">
       <PageHero
@@ -227,6 +315,9 @@ export function BookPage() {
       />
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
         Equipment requires two business day lead time.
+      </p>
+      <p className="mt-4 max-w-2xl border-l border-primary/50 pl-4 text-sm leading-relaxed text-foreground/90">
+        {QUOTE_REPLY_PROMISE}
       </p>
 
       <div
@@ -270,15 +361,25 @@ export function BookPage() {
             </span>
             <h2 className="mt-6 font-heading text-3xl uppercase tracking-tight">Request sent</h2>
             <p className="mt-3 text-muted-foreground">
-              Thanks {submitted.draft.firstName}. We received your quote request and will come back
-              with the parts, the labor and a date in the bay. If it is urgent, call the shop.
+              Thanks {submitted.draft.firstName}. We received your{" "}
+              {quoteCategoryById(submitted.category).label.toLowerCase()} request
+              {vehicleLabel(submitted.draft) ? ` for your ${vehicleLabel(submitted.draft)}` : ""}.
+            </p>
+            <p className="mt-3 border-l border-primary/50 pl-4 text-sm leading-relaxed text-foreground/90">
+              {QUOTE_REPLY_PROMISE}
             </p>
             <dl className="mt-6 space-y-3 rounded-sm border border-border bg-background p-5 text-sm">
               <SummaryRow label="Category" value={quoteCategoryById(submitted.category).label} />
               <SummaryRow label="First Name" value={submitted.draft.firstName} />
               <SummaryRow label="Last Name" value={submitted.draft.lastName} />
               <SummaryRow label="Phone" value={submitted.draft.phone} />
-              <SummaryRow label="Email" value={submitted.draft.email} />
+              <SummaryRow label="Email" value={submitted.draft.email || "Not provided"} />
+              <SummaryRow label="Preferred Contact" value={submitted.draft.preferredContact} />
+              <SummaryRow
+                label="Preferred Timeframe"
+                value={submitted.draft.preferredTimeframe || "Not specified"}
+              />
+              <SummaryRow label="How You Heard About Us" value={heardAboutLabel(submitted.draft)} />
               <SummaryRow label="Year" value={submitted.draft.year} />
               <SummaryRow
                 label="Make"
@@ -301,29 +402,28 @@ export function BookPage() {
               {categoryDetailRows(submitted.category, submitted.draft).map((row) => (
                 <SummaryRow key={row.label} label={row.label} value={row.value} />
               ))}
+              <SummaryRow
+                label="Photos"
+                value={submitted.photoCount ? `${submitted.photoCount} attached` : "None"}
+              />
               <div>
                 <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                   Notes
                 </dt>
-                <dd className="mt-1 whitespace-pre-wrap text-foreground/90">{submitted.draft.notes}</dd>
+                <dd className="mt-1 whitespace-pre-wrap text-foreground/90">
+                  {submitted.draft.notes || "None"}
+                </dd>
               </div>
             </dl>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <PrimaryButton type="button" onClick={resetRequest} className="h-10 px-6">
+                Send another request
+              </PrimaryButton>
               <OutlineButton type="button" onClick={copySummary} className="h-10 px-6">
                 <Copy className="mr-2 h-4 w-4" />
                 {copied ? "Copied" : "Copy request"}
               </OutlineButton>
             </div>
-            <button
-              type="button"
-              className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-primary"
-              onClick={() => {
-                setSubmitted(null);
-                setDraft(emptyQuoteDraft);
-              }}
-            >
-              Send another request
-            </button>
           </div>
         ) : (
           <form
@@ -387,12 +487,21 @@ export function BookPage() {
                 />
                 <Field
                   id="email"
-                  label="Email *"
+                  label={emailRequired ? "Email *" : "Email"}
                   type="email"
                   value={draft.email}
                   onChange={(value) => update("email", value)}
                   placeholder="you@email.com"
                   autoComplete="email"
+                />
+              </div>
+              <div className="mt-5">
+                <PillGroup
+                  legend="Preferred way to reach you"
+                  name="preferred-contact"
+                  value={draft.preferredContact}
+                  options={preferredContactOptions}
+                  onChange={(value) => update("preferredContact", value as PreferredContact)}
                 />
               </div>
             </fieldset>
@@ -566,11 +675,53 @@ export function BookPage() {
             </fieldset>
 
             <div className="mt-8">
+              <PillGroup
+                legend="Preferred timeframe"
+                name="preferred-timeframe"
+                value={draft.preferredTimeframe}
+                options={preferredTimeframeOptions}
+                optional
+                onChange={(value) =>
+                  update("preferredTimeframe", draft.preferredTimeframe === value ? "" : value)
+                }
+              />
+            </div>
+
+            <div className="mt-8">
+              <SelectField
+                id="heard-about"
+                label="How did you hear about us?"
+                value={draft.heardAbout}
+                onChange={(value) => {
+                  setDraft((current) => ({
+                    ...current,
+                    heardAbout: value,
+                    heardAboutOther: value === "Other" ? current.heardAboutOther : "",
+                  }));
+                  if (error) setError("");
+                }}
+                options={heardAboutOptions}
+                placeholder="Optional"
+              />
+              {draft.heardAbout === "Other" ? (
+                <div className="mt-5">
+                  <Field
+                    id="heard-about-other"
+                    label="Tell us more"
+                    value={draft.heardAboutOther}
+                    onChange={(value) => update("heardAboutOther", value)}
+                    placeholder="Anything you'd like to add"
+                  />
+                </div>
+              ) : null}
+            </div>
+
+            <div className="mt-8">
               <label
                 htmlFor="notes"
                 className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
               >
-                Notes / Project Details *
+                Notes / Project Details
               </label>
               <textarea
                 id="notes"
@@ -586,6 +737,54 @@ export function BookPage() {
                 }
                 className="mt-2 w-full min-w-0 rounded-sm border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
               />
+            </div>
+
+            <div className="mt-8">
+              <label
+                htmlFor="quote-photos"
+                className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+              >
+                Photos
+              </label>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Optional. Add up to 3 photos of the vehicle or the gear you have in mind.
+              </p>
+              <input
+                id="quote-photos"
+                type="file"
+                accept="image/*"
+                multiple
+                disabled={photoBusy || submitting || photos.length >= MAX_QUOTE_PHOTOS}
+                onChange={(event) => {
+                  void onPhotosSelected(event.target.files);
+                  event.target.value = "";
+                }}
+                className="mt-3 block w-full min-w-0 text-sm text-muted-foreground file:mr-3 file:rounded-sm file:border file:border-primary/40 file:bg-transparent file:px-3 file:py-2 file:font-mono file:text-[11px] file:uppercase file:tracking-[0.16em] file:text-foreground hover:file:border-primary hover:file:text-primary"
+              />
+              {photoBusy ? (
+                <p className="mt-2 text-sm text-muted-foreground">Preparing photos...</p>
+              ) : null}
+              {photos.length ? (
+                <ul className="mt-4 grid grid-cols-3 gap-3">
+                  {photos.map((photo) => (
+                    <li key={photo.id} className="relative overflow-hidden rounded-sm border border-border bg-background">
+                      <img
+                        src={photo.previewUrl}
+                        alt=""
+                        className="aspect-square h-full w-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removePhoto(photo.id)}
+                        className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center rounded-sm bg-background/90 text-foreground hover:text-primary"
+                        aria-label={`Remove ${photo.filename}`}
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
 
             <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -621,7 +820,10 @@ export function BookPage() {
               </p>
             ) : null}
 
-            <PrimaryButton type="submit" className="mt-6 w-full" disabled={submitting}>
+            <p className="mt-6 border-l border-primary/50 pl-4 text-sm leading-relaxed text-foreground/90">
+              {QUOTE_REPLY_PROMISE}
+            </p>
+            <PrimaryButton type="submit" className="mt-4 w-full" disabled={submitting || photoBusy}>
               {submitting ? "Sending..." : "Send Request"}
               {submitting ? null : <ArrowRight className="ml-2 h-4 w-4" />}
             </PrimaryButton>
@@ -775,6 +977,56 @@ function SelectField({
             ))}
       </select>
     </div>
+  );
+}
+
+function PillGroup({
+  legend,
+  name,
+  value,
+  options,
+  onChange,
+  optional = false,
+}: {
+  legend: string;
+  name: string;
+  value: string;
+  options: readonly string[];
+  onChange: (value: string) => void;
+  optional?: boolean;
+}) {
+  return (
+    <fieldset>
+      <legend className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+        {legend}
+        {optional ? "" : " *"}
+      </legend>
+      <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label={legend}>
+        {options.map((option) => {
+          const selected = value === option;
+          return (
+            <label
+              key={option}
+              className={`inline-flex cursor-pointer items-center rounded-sm border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                selected
+                  ? "border-primary bg-primary/15 text-primary"
+                  : "border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground"
+              }`}
+            >
+              <input
+                type="radio"
+                name={name}
+                value={option}
+                checked={selected}
+                onChange={() => onChange(option)}
+                className="sr-only"
+              />
+              {option}
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
   );
 }
 

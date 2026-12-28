@@ -84,7 +84,7 @@ export function HomePage() {
                 </div>
               ))}
             </dl>
-            <DealerSeal className="h-auto w-[220px] shrink-0 sm:w-[248px]" />
+            <DealerSeal className="h-auto w-[220px] shrink-0 sm:w-[248px] lg:absolute lg:right-8 lg:top-32 lg:z-10" />
           </div>
         </div>
       </section>

@@ -1,11 +1,36 @@
 import { quoteCategoryById, type QuoteCategoryId } from "../data/quoteCategories";
 import { shop } from "../data/site";
 
+export const preferredContactOptions = ["Text", "Call", "Email"] as const;
+export type PreferredContact = (typeof preferredContactOptions)[number];
+
+export const preferredTimeframeOptions = [
+  "ASAP",
+  "Within 2 weeks",
+  "This month",
+  "Just getting a price",
+] as const;
+
+export const heardAboutOptions = [
+  "Facebook / Homer Communications",
+  "Google",
+  "Word of mouth",
+  "Drove by the shop",
+  "Other",
+] as const;
+
+export const QUOTE_REPLY_PROMISE =
+  "We'll get back to you with a parts + labor quote within 1 business day.";
+
 export type QuoteDraft = {
   firstName: string;
   lastName: string;
   phone: string;
   email: string;
+  preferredContact: PreferredContact;
+  preferredTimeframe: string;
+  heardAbout: string;
+  heardAboutOther: string;
   year: string;
   make: string;
   makeOther: string;
@@ -29,6 +54,10 @@ export const emptyQuoteDraft: QuoteDraft = {
   lastName: "",
   phone: "",
   email: "",
+  preferredContact: "Text",
+  preferredTimeframe: "",
+  heardAbout: "",
+  heardAboutOther: "",
   year: "",
   make: "",
   makeOther: "",
@@ -107,7 +136,10 @@ export function formatQuoteSummary(category: QuoteCategoryId, draft: QuoteDraft)
     `First Name: ${draft.firstName}`,
     `Last Name: ${draft.lastName}`,
     `Phone: ${draft.phone}`,
-    `Email: ${draft.email}`,
+    `Email: ${draft.email || "Not provided"}`,
+    `Preferred Contact: ${draft.preferredContact}`,
+    `Preferred Timeframe: ${draft.preferredTimeframe || "Not specified"}`,
+    `How They Heard About Us: ${heardAboutLabel(draft)}`,
     `Year: ${draft.year}`,
     `Make: ${draft.make === "Other" ? "Other" : draft.make}`,
     draft.make === "Other"
@@ -120,9 +152,17 @@ export function formatQuoteSummary(category: QuoteCategoryId, draft: QuoteDraft)
     ...categoryDetailRows(category, draft).map((row) => `${row.label}: ${row.value}`),
     "",
     "Notes:",
-    draft.notes,
+    draft.notes || "None",
   ];
   return lines.join("\n");
+}
+
+export function heardAboutLabel(draft: Pick<QuoteDraft, "heardAbout" | "heardAboutOther">): string {
+  if (!draft.heardAbout) return "Not specified";
+  if (draft.heardAbout === "Other") {
+    return draft.heardAboutOther.trim() ? `Other — ${draft.heardAboutOther.trim()}` : "Other";
+  }
+  return draft.heardAbout;
 }
 
 export function quoteMailtoHref(category: QuoteCategoryId, draft: QuoteDraft): string {
