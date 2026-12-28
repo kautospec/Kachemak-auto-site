@@ -1,5 +1,6 @@
 import { BrandStrip } from "../components/BrandStrip";
 import { CtaPanel } from "../components/CtaPanel";
+import { ShieldCheckIcon } from "../components/DealerSeal";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { PageHero } from "../components/SectionHeading";
 import { photos, pillars, shop } from "../data/site";
@@ -21,6 +22,11 @@ export function AboutPage() {
               and as clean as possible — where the wiring is tucked, loomed, and weather-sealed, the
               switches look like they belong in the dash, and nothing looks hacked together or out of
               place.
+            </p>
+            <p className="border-l border-primary/50 pl-4 text-sm leading-relaxed text-foreground/85">
+              From factory-integrated remote starts and precision-aimed LED lighting to full audio
+              and wiring builds, every job is backed by years of hands-on 12-volt experience and an
+              obsession with OEM+ fit and finish.
             </p>
             <p>
               Living on the Southern Peninsula means your rig has to work in the dark, in the snow,
@@ -55,26 +61,89 @@ export function AboutPage() {
             </div>
           ))}
         </div>
-        <div className="mt-16 rounded-sm border border-border bg-card/60 p-6 sm:p-8">
+        <div className="mt-16">
           <p className="label-mono">Shop details</p>
-          <div className="mt-5 grid gap-6 sm:grid-cols-3">
-            <div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-sm border border-border border-l-2 border-l-primary/70 bg-[#111519] p-5">
               <p className="font-heading text-2xl uppercase tracking-wide">One bay</p>
               <p className="mt-2 text-sm text-muted-foreground">
                 By appointment at {shop.street}, {shop.city}.
               </p>
             </div>
-            <div>
+            <div className="rounded-sm border border-border border-l-2 border-l-primary/70 bg-[#111519] p-5">
               <p className="font-heading text-2xl uppercase tracking-wide">Wiring standard</p>
               <p className="mt-2 text-sm text-muted-foreground">
                 Soldered, heat-shrunk and loomed. Relays, fuses and weather-sealed connections on
                 every circuit that leaves the cab.
               </p>
             </div>
-            <div>
+            <div className="rounded-sm border border-border border-l-2 border-l-primary/70 bg-[#111519] p-5">
               <p className="font-heading text-2xl uppercase tracking-wide">Kenai Peninsula</p>
               <p className="mt-2 text-sm text-muted-foreground">
                 Built for Homer winters, coastal salt, and the dark months when a clean beam matters.
+              </p>
+            </div>
+            <div className="rounded-sm border border-border border-l-2 border-l-primary/70 bg-[#111519] p-5">
+              <p
+                className="inline-flex items-center gap-2 border bg-primary/10 px-3 py-1 font-heading text-sm font-semibold uppercase tracking-[0.16em] text-primary shadow-[0_0_16px_rgba(0,242,255,0.28)]"
+                style={{
+                  borderColor: "#00F2FF",
+                  clipPath:
+                    "polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)",
+                }}
+              >
+                <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0" />
+                Authorized Dealer
+              </p>
+              <p className="mt-3 font-heading text-2xl uppercase tracking-wide">
+                Firstech & Arctic Start
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Genuine factory-backed remote start systems and DroneMobile hardware, ordered
+                directly and programmed specifically for your vehicle.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="mt-16">
+          <h2 className="font-heading text-4xl uppercase leading-none tracking-tight sm:text-5xl">
+            Lifetime Workmanship Warranty
+          </h2>
+          <div className="mt-8 grid gap-4 lg:grid-cols-3">
+            <div className="rounded-sm border border-border border-l-2 border-l-primary/70 bg-[#111519] p-5">
+              <h3 className="font-heading text-2xl uppercase tracking-wide text-primary">
+                Installation & Wiring Labor
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Every install done at Kachemak Auto Specialties is backed by a lifetime workmanship
+                warranty on our wiring, connections, and mounting for as long as you own the vehicle
+                (non-transferable, original owner and vehicle). If an issue ever traces back to our
+                installation, bring it back and we'll make it right at no charge.
+              </p>
+            </div>
+            <div className="rounded-sm border border-border border-l-2 border-l-primary/70 bg-[#111519] p-5">
+              <h3 className="font-heading text-2xl uppercase tracking-wide text-primary">
+                Parts Coverage
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                All parts purchased through Kachemak Auto Specialties carry their full manufacturer
+                warranty—including Arctic Start's lifetime control-module and 1-year remote warranty,
+                which applies only to systems purchased and installed by an Authorized Firstech
+                Dealer—and we handle warranty claims directly for the gear we sell. Customer-supplied
+                parts do not carry a parts warranty; if a customer-supplied part fails, diagnostic
+                and replacement labor is billed at standard shop rates.
+              </p>
+            </div>
+            <div className="rounded-sm border border-border border-l-2 border-l-primary/70 bg-[#111519] p-5">
+              <h3 className="font-heading text-2xl uppercase tracking-wide text-primary">
+                What's Not Covered
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                This warranty does not cover normal wear and tear, physical or collision damage,
+                off-road impact or water intrusion beyond a component's rating, or any system
+                modified or worked on by someone else after installation. Black lanolin undercoating
+                is a preventative rust-protection service with recommended annual touch-ups rather
+                than a rust-through guarantee.
               </p>
             </div>
           </div>

@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { BrandStrip } from "../components/BrandStrip";
 import { OutlineLink, PrimaryLink, TextLink } from "../components/Buttons";
 import { CtaPanel } from "../components/CtaPanel";
+import { DealerSeal } from "../components/DealerSeal";
 import { AudienceIcon, ServiceIcon } from "../components/Icons";
 import { HeroAddressMaps } from "../components/HeroAddressMaps";
 import { PhotoSlot } from "../components/PhotoSlot";
@@ -61,27 +62,30 @@ export function HomePage() {
               {shop.phone}
             </OutlineLink>
           </div>
-          <dl className="mt-14 grid max-w-4xl grid-cols-2 gap-x-3 gap-y-6 border-t border-border/70 pt-6 sm:grid-cols-3 sm:gap-x-6">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className={`min-w-0 ${stat.value === "address" ? "col-span-2 sm:col-span-1" : ""}`}
-              >
-                <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
-                  {stat.label}
-                </dt>
-                <dd
-                  className={
-                    stat.value === "address"
-                      ? "mt-2"
-                      : "mt-1 font-heading text-sm uppercase leading-tight tracking-wide sm:text-lg lg:text-xl"
-                  }
+          <div className="mt-14 flex flex-col gap-8 border-t border-border/70 pt-6 lg:flex-row lg:items-end lg:justify-between">
+            <dl className="grid max-w-4xl flex-1 grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-6">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className={`min-w-0 ${stat.value === "address" ? "col-span-2 sm:col-span-1" : ""}`}
                 >
-                  {stat.value === "address" ? <HeroAddressMaps /> : stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+                    {stat.label}
+                  </dt>
+                  <dd
+                    className={
+                      stat.value === "address"
+                        ? "mt-2"
+                        : "mt-1 font-heading text-sm uppercase leading-tight tracking-wide sm:text-lg lg:text-xl"
+                    }
+                  >
+                    {stat.value === "address" ? <HeroAddressMaps /> : stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <DealerSeal className="h-auto w-[220px] shrink-0 sm:w-[248px]" />
+          </div>
         </div>
       </section>
 
