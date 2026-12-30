@@ -89,7 +89,8 @@ export const services: Service[] = [
     includes: [
       "Arctic Start remotes and Drone Mobile",
       "Diesel and gas, automatic",
-      "1 way and 2 way remotes with real range",
+      "1 way and 2 way remotes with up to 2-mile range",
+      "DroneMobile smartphone app control with unlimited range",
       "Factory fob and alarm integration",
     ],
   },
