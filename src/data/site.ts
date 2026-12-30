@@ -108,13 +108,15 @@ export const services: Service[] = [
     blurb:
       "Light bars, pods and ditch lights wired to a proper switch panel with relays, fuses and weather-sealed connections that survive the coast.",
     detail:
-      "Rigid, Baja Designs and Diode Dynamics hardware mounted on custom brackets, properly aimed down the road. We keep your beam patterns legal for the highway and bright for the trail.",
+      "Morimoto, AlphaRex, Rigid, Baja Designs, Diode Dynamics, Vision X, KC HiLiTES, GTR Lighting and Lucas Lighting hardware mounted on custom brackets, properly aimed down the road. We keep your beam patterns legal for the highway and bright for the trail.",
     includes: [
-      "Light bars, pods and ditch lights",
-      "Custom switch panels and OEM-style buttons",
-      "Relays, fusing and marine-grade connectors",
+      "Aftermarket headlight & tail light housings (Morimoto XB, AlphaRex)",
+      "Plug-and-play LED headlight & fog bulb upgrades",
+      "Light bars, ditch lights & LED pods",
+      "Factory-style switches and clean relay/fused wiring",
+      "Proper beam aiming on every headlight install",
+      "Amber/white options for fog & snow",
       "Auxiliary battery and dual-battery wiring",
-      "Aiming and beam pattern setup",
     ],
   },
   {
