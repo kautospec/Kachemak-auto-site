@@ -72,7 +72,7 @@ export function DealerSeal({ className = "" }: { className?: string }) {
       </text>
       <text
         x="124"
-        y="112"
+        y="110"
         textAnchor="middle"
         fill="#F8FAFC"
         fontFamily="Barlow Condensed, Arial Narrow, sans-serif"
@@ -84,7 +84,7 @@ export function DealerSeal({ className = "" }: { className?: string }) {
       </text>
       <text
         x="124"
-        y="132"
+        y="130"
         textAnchor="middle"
         fill="#F8FAFC"
         fontFamily="Barlow Condensed, Arial Narrow, sans-serif"
@@ -96,7 +96,7 @@ export function DealerSeal({ className = "" }: { className?: string }) {
       </text>
       <text
         x="124"
-        y="152"
+        y="150"
         textAnchor="middle"
         fill="#A0A8B1"
         fontFamily="JetBrains Mono, monospace"
