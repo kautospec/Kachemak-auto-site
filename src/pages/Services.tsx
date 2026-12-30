@@ -32,7 +32,6 @@ export function ServicesPage() {
   return (
     <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 lg:px-8 lg:pt-24">
       <PageHero
-        kicker="Services"
         title="Six specialties,"
         accent="one bay"
         body="Everything below is installed in-house in Homer. If you do not see what you need, ask: dash cams, block heaters, dual batteries and trailer wiring all happen here too."
