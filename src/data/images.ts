@@ -59,6 +59,20 @@ export const imageAssets: Record<string, ImageAsset> = {
     height: 2000,
     widths: [480, 800, 1200],
   },
+  "/images/renegade-light-bar.jpg": {
+    src: "/images/renegade-light-bar.jpg",
+    stem: "/images/renegade-light-bar",
+    width: 1500,
+    height: 2000,
+    widths: [480, 800, 1200],
+  },
+  "/images/f150-snow-night.jpg": {
+    src: "/images/f150-snow-night.jpg",
+    stem: "/images/f150-snow-night",
+    width: 1500,
+    height: 975,
+    widths: [480, 800, 1200],
+  },
   "/images/lucas-bulb-housing.jpg": {
     src: "/images/lucas-bulb-housing.jpg",
     stem: "/images/lucas-bulb-housing",

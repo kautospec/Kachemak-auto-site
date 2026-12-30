@@ -28,6 +28,27 @@ const ledHighlights = [
   },
 ];
 
+const aftermarketHighlights = [
+  {
+    src: photos.morimotoPod,
+    alt: "Yellow tube-mounted Morimoto 4Banger combo-beam LED pod light",
+    caption: "Tube-mounted combo-beam pod",
+    imageClassName: "aspect-[4/3] w-full object-cover",
+  },
+  {
+    src: photos.renegadeLightBar,
+    alt: "Yellow Jeep in a shop bay with a lit LED light bar in the lower bumper and headlights on",
+    caption: "Light bar in the lower bumper",
+    imageClassName: "aspect-[4/3] w-full object-cover object-[center_62%]",
+  },
+  {
+    src: photos.f150SnowNight,
+    alt: "Black pickup at night in falling snow with bright white LED headlights",
+    caption: "LED headlights in falling snow",
+    imageClassName: "aspect-[4/3] w-full object-cover object-[62%_center]",
+  },
+];
+
 export function ServicesPage() {
   return (
     <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 lg:px-8 lg:pt-24">
@@ -69,18 +90,8 @@ export function ServicesPage() {
                   />
                 </figure>
               ) : null}
-              {service.slug === "aftermarket-lighting" && service.image ? (
-                <figure className="mt-8 overflow-hidden rounded-sm border border-border">
-                  <ResponsiveImage
-                    src={service.image}
-                    alt={service.imageAlt ?? service.title}
-                    sizes="(min-width: 1024px) 45vw, 100vw"
-                    pictureClassName="block w-full"
-                    className="aspect-[3/2] w-full object-cover"
-                  />
-                </figure>
-              ) : null}
-              {(service.slug === "led-headlight-conversions" ||
+              {(service.slug === "aftermarket-lighting" ||
+                service.slug === "led-headlight-conversions" ||
                 service.slug === "car-audio" ||
                 service.slug === "rust-prevention") &&
               service.tileImage ? (
@@ -93,6 +104,27 @@ export function ServicesPage() {
                     className="aspect-[4/3] h-auto w-full object-contain"
                   />
                 </figure>
+              ) : null}
+              {service.slug === "aftermarket-lighting" ? (
+                <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {aftermarketHighlights.map((photo) => (
+                    <figure
+                      key={photo.caption}
+                      className="overflow-hidden rounded-sm border border-border"
+                    >
+                      <ResponsiveImage
+                        src={photo.src}
+                        alt={photo.alt}
+                        sizes="(min-width: 1024px) 15vw, (min-width: 640px) 33vw, 100vw"
+                        pictureClassName="block w-full"
+                        className={photo.imageClassName}
+                      />
+                      <figcaption className="border-t border-border bg-card px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                        {photo.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
               ) : null}
               {service.slug === "led-headlight-conversions" ? (
                 <div className="mt-8 grid grid-cols-2 gap-3">
