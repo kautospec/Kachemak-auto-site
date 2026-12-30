@@ -4,6 +4,7 @@ import { ArrowRight, Check, Clock, Copy, MessageSquare, Phone, X } from "lucide-
 import { OutlineButton, OutlineLink, PrimaryButton } from "../components/Buttons";
 import { PageHero } from "../components/SectionHeading";
 import {
+  hybridOptions,
   pushToStartOptions,
   quoteServiceOptions,
   servicesFromSearch,
@@ -226,8 +227,8 @@ export function BookPage() {
       setError("Enter the vehicle model.");
       return;
     }
-    if (selected.includes("Remote Start") && (!next.pushToStart || !next.transmission)) {
-      setError("Select whether the vehicle is push-to-start and the transmission.");
+    if (selected.includes("Remote Start") && (!next.pushToStart || !next.hybrid || !next.transmission)) {
+      setError("Select whether the vehicle is push-to-start, whether it is a hybrid, and the transmission.");
       return;
     }
 
@@ -427,6 +428,13 @@ export function BookPage() {
                     value={draft.pushToStart}
                     options={pushToStartOptions}
                     onChange={(value) => update("pushToStart", value)}
+                  />
+                  <PillGroup
+                    legend="Is it a hybrid?"
+                    name="hybrid"
+                    value={draft.hybrid}
+                    options={hybridOptions}
+                    onChange={(value) => update("hybrid", value)}
                   />
                   <PillGroup
                     legend="Transmission"

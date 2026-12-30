@@ -43,6 +43,7 @@ export type QuoteDraft = {
   notes: string;
   transmission: string;
   pushToStart: string;
+  hybrid: string;
   lightingDetails: string;
   carAudioDetails: string;
   truckAccessoriesDetails: string;
@@ -69,6 +70,7 @@ export const emptyQuoteDraft: QuoteDraft = {
   notes: "",
   transmission: "",
   pushToStart: "",
+  hybrid: "",
   lightingDetails: "",
   carAudioDetails: "",
   truckAccessoriesDetails: "",
@@ -143,6 +145,7 @@ export function remoteStartDetailRows(
   if (!services.includes("Remote Start")) return [];
   return [
     { label: "Push-to-start button?", value: draft.pushToStart || "Not specified" },
+    { label: "Hybrid", value: draft.hybrid || "Not specified" },
     { label: "Transmission", value: draft.transmission || "Not specified" },
   ];
 }

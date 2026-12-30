@@ -43,6 +43,7 @@ const HEARD_ABOUT_OPTIONS = [
   "Other",
 ] as const;
 const PUSH_TO_START_OPTIONS = ["Yes", "No"] as const;
+const HYBRID_OPTIONS = ["Yes", "No", "Not sure"] as const;
 const TRANSMISSION_OPTIONS = ["Automatic", "Manual"] as const;
 
 type QuoteService = (typeof SERVICE_OPTIONS)[number];
@@ -73,6 +74,7 @@ type QuotePayload = {
   notes: string;
   transmission: string;
   pushToStart: string;
+  hybrid: string;
   lightingDetails: string;
   carAudioDetails: string;
   truckAccessoriesDetails: string;
@@ -114,6 +116,7 @@ const FIELD_LIMITS: Record<Exclude<keyof QuotePayload, "photos" | "services">, n
   otherDetails: 2000,
   transmission: 40,
   pushToStart: 8,
+  hybrid: 8,
   honeypot: 200,
 };
 
@@ -216,6 +219,7 @@ function readPayload(body: Record<string, unknown>): QuotePayload {
     otherDetails: asString(body.otherDetails),
     transmission: asString(body.transmission),
     pushToStart: asPushToStart(body.pushToStart, body.startType),
+    hybrid: asString(body.hybrid),
     honeypot: asString(body.honeypot),
     photos: asPhotos(body.photos),
   };
@@ -246,6 +250,9 @@ function validatePayload(payload: QuotePayload): string | null {
   if (payload.services.includes("Remote Start")) {
     if (!PUSH_TO_START_OPTIONS.includes(payload.pushToStart as (typeof PUSH_TO_START_OPTIONS)[number])) {
       return "Select whether the vehicle is push-to-start.";
+    }
+    if (!HYBRID_OPTIONS.includes(payload.hybrid as (typeof HYBRID_OPTIONS)[number])) {
+      return "Select whether the vehicle is a hybrid.";
     }
     if (!TRANSMISSION_OPTIONS.includes(payload.transmission as (typeof TRANSMISSION_OPTIONS)[number])) {
       return "Select the transmission.";
@@ -308,6 +315,7 @@ function remoteStartDetailRows(payload: QuotePayload): DetailRow[] {
   if (!payload.services.includes("Remote Start")) return [];
   return [
     { label: "Push-to-start button?", value: payload.pushToStart || "Not specified" },
+    { label: "Hybrid", value: payload.hybrid || "Not specified" },
     { label: "Transmission", value: payload.transmission || "Not specified" },
   ];
 }
