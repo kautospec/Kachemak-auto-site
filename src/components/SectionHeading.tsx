@@ -39,15 +39,15 @@ export function PageHero({
   accent,
   body,
 }: {
-  kicker: string;
+  kicker?: string;
   title: string;
   accent: string;
   body?: string;
 }) {
   return (
     <div>
-      <Eyebrow withRule>{kicker}</Eyebrow>
-      <h1 className="mt-5 max-w-4xl font-heading text-5xl uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+      {kicker ? <Eyebrow withRule>{kicker}</Eyebrow> : null}
+      <h1 className={`${kicker ? "mt-5 " : ""}max-w-4xl font-heading text-5xl uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl`}>
         {title} <span className="text-primary">{accent}</span>
       </h1>
       {body ? <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{body}</p> : null}

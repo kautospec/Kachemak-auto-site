@@ -6,7 +6,7 @@ import { shop } from "../data/site";
 export function ContactPage() {
   return (
     <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 lg:px-8 lg:pt-24">
-      <PageHero kicker="Basecamp" title="Find the" accent="shop" />
+      <PageHero title="Find the" accent="shop" />
 
       <div className="mt-14 grid gap-4 lg:grid-cols-3">
         <a

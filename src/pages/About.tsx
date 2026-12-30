@@ -9,7 +9,7 @@ export function AboutPage() {
   return (
     <div>
       <div className="mx-auto max-w-7xl px-5 pt-16 lg:px-8 lg:pt-24">
-        <PageHero kicker="About the shop" title="Meet the" accent="Owner" />
+        <PageHero title="Meet the" accent="Owner" />
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div className="space-y-5 text-muted-foreground">
             <div className="overflow-hidden rounded-sm border border-border">
