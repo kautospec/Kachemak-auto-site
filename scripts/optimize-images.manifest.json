@@ -90,6 +90,20 @@
         "f150-snow-led-1500.webp"
       ]
     },
+    "f150-snow-night.jpg": {
+      "sha256": "4ec64fa78d7f2ed26fd58dfb35058f98eda453fd377b24b7e01fd4bbb4592870",
+      "quality": 76,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "f150-snow-night-480.webp",
+        "f150-snow-night-800.webp",
+        "f150-snow-night-1200.webp"
+      ]
+    },
     "kyler-mahoney-owner.jpg": {
       "sha256": "0682cabd3c92b1fb0f916c468c0c996c3a95608db919befeea4e11be849b896a",
       "quality": 74,
@@ -160,6 +174,20 @@
         "morimoto-4banger-pod-800.webp",
         "morimoto-4banger-pod-1200.webp",
         "morimoto-4banger-pod-1500.webp"
+      ]
+    },
+    "renegade-light-bar.jpg": {
+      "sha256": "962795aebe0a03a602ae64ced93dd29ee2502300b96b59a91c0fdc693dd16d1c",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "renegade-light-bar-480.webp",
+        "renegade-light-bar-800.webp",
+        "renegade-light-bar-1200.webp"
       ]
     },
     "rust-prevention-lineup-card.png": {

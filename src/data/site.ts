@@ -38,6 +38,8 @@ export const photos = {
   bayHeadlightAlignment: "/images/bay-headlight-alignment.jpg",
   ownerPortrait: "/images/kyler-mahoney-owner.jpg",
   silveradoRemoteStartInstall: "/images/silverado-remote-start-install.jpg",
+  renegadeLightBar: "/images/renegade-light-bar.jpg",
+  f150SnowNight: "/images/f150-snow-night.jpg",
   snowLed: "/images/f150-snow-led.jpg",
   bulbHousing: "/images/lucas-bulb-housing.jpg",
   bulbWorkbench: "/images/lucas-bulb-workbench.jpg",
