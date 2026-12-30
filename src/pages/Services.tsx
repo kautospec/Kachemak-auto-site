@@ -34,7 +34,6 @@ const aftermarketHighlights = [
     alt: "Yellow tube-mounted Morimoto 4Banger combo-beam LED pod light",
     caption: "Tube-mounted combo-beam pod",
     imageClassName: "aspect-[4/3] w-full object-cover",
-    featured: true,
   },
   {
     src: photos.renegadeLightBar,
@@ -107,22 +106,16 @@ export function ServicesPage() {
                 </figure>
               ) : null}
               {service.slug === "aftermarket-lighting" ? (
-                <div className="mt-8 grid grid-cols-2 gap-3">
+                <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {aftermarketHighlights.map((photo) => (
                     <figure
                       key={photo.caption}
-                      className={`overflow-hidden rounded-sm border border-border${
-                        photo.featured ? " col-span-2" : ""
-                      }`}
+                      className="overflow-hidden rounded-sm border border-border"
                     >
                       <ResponsiveImage
                         src={photo.src}
                         alt={photo.alt}
-                        sizes={
-                          photo.featured
-                            ? "(min-width: 1024px) 45vw, 100vw"
-                            : "(min-width: 1024px) 25vw, 50vw"
-                        }
+                        sizes="(min-width: 1024px) 15vw, (min-width: 640px) 33vw, 100vw"
                         pictureClassName="block w-full"
                         className={photo.imageClassName}
                       />
