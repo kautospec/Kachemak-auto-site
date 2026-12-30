@@ -30,6 +30,13 @@ const ledHighlights = [
 
 const aftermarketHighlights = [
   {
+    src: photos.morimotoPod,
+    alt: "Yellow tube-mounted Morimoto 4Banger combo-beam LED pod light",
+    caption: "Tube-mounted combo-beam pod",
+    imageClassName: "aspect-[4/3] w-full object-cover",
+    featured: true,
+  },
+  {
     src: photos.renegadeLightBar,
     alt: "Yellow Jeep in a shop bay with a lit LED light bar in the lower bumper and headlights on",
     caption: "Light bar in the lower bumper",
@@ -104,12 +111,18 @@ export function ServicesPage() {
                   {aftermarketHighlights.map((photo) => (
                     <figure
                       key={photo.caption}
-                      className="overflow-hidden rounded-sm border border-border"
+                      className={`overflow-hidden rounded-sm border border-border${
+                        photo.featured ? " col-span-2" : ""
+                      }`}
                     >
                       <ResponsiveImage
                         src={photo.src}
                         alt={photo.alt}
-                        sizes="(min-width: 1024px) 25vw, 50vw"
+                        sizes={
+                          photo.featured
+                            ? "(min-width: 1024px) 45vw, 100vw"
+                            : "(min-width: 1024px) 25vw, 50vw"
+                        }
                         pictureClassName="block w-full"
                         className={photo.imageClassName}
                       />
