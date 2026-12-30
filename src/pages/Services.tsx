@@ -58,6 +58,17 @@ export function ServicesPage() {
                 {service.tagline}
               </p>
               <p className="mt-5 text-muted-foreground">{service.detail}</p>
+              {service.slug === "remote-starts" ? (
+                <figure className="mt-8 overflow-hidden rounded-sm border border-border">
+                  <ResponsiveImage
+                    src={photos.silveradoRemoteStartInstall}
+                    alt="Kyler Mahoney installing an Arctic Start remote start in a Chevy Silverado at Kachemak Auto Specialties in Homer, AK"
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    pictureClassName="block w-full"
+                    className="aspect-[3/4] w-full object-cover object-center"
+                  />
+                </figure>
+              ) : null}
               {service.slug === "aftermarket-lighting" && service.image ? (
                 <figure className="mt-8 overflow-hidden rounded-sm border border-border">
                   <ResponsiveImage

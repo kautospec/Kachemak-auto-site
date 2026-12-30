@@ -52,6 +52,13 @@ export const imageAssets: Record<string, ImageAsset> = {
     height: 960,
     widths: [480, 800, 1200],
   },
+  "/images/silverado-remote-start-install.jpg": {
+    src: "/images/silverado-remote-start-install.jpg",
+    stem: "/images/silverado-remote-start-install",
+    width: 1500,
+    height: 2000,
+    widths: [480, 800, 1200],
+  },
   "/images/lucas-bulb-housing.jpg": {
     src: "/images/lucas-bulb-housing.jpg",
     stem: "/images/lucas-bulb-housing",

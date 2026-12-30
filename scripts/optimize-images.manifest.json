@@ -176,6 +176,20 @@
         "rust-prevention-lineup-card-1200.webp"
       ]
     },
+    "silverado-remote-start-install.jpg": {
+      "sha256": "0bb4865ae6d31451ced4318155af4ee8a784cffeaeb5d6fa72f25cb273571380",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "silverado-remote-start-install-480.webp",
+        "silverado-remote-start-install-800.webp",
+        "silverado-remote-start-install-1200.webp"
+      ]
+    },
     "truck-accessories-lineup-card.png": {
       "sha256": "017fb8ecf7d89013a9791b4195133657b699273b223b4fa06182bcc2ffadeb39",
       "quality": 82,
