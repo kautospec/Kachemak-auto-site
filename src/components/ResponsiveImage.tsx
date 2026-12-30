@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import { imageAssetFor, versionedImageUrl, webpSrcSet } from "../data/images";
 
 type ResponsiveImageProps = {
@@ -7,6 +7,7 @@ type ResponsiveImageProps = {
   sizes: string;
   className?: string;
   pictureClassName?: string;
+  style?: CSSProperties;
   priority?: boolean;
   onClick?: (event: MouseEvent<HTMLImageElement>) => void;
 };
@@ -17,6 +18,7 @@ export function ResponsiveImage({
   sizes,
   className,
   pictureClassName,
+  style,
   priority = false,
   onClick,
 }: ResponsiveImageProps) {
@@ -32,6 +34,7 @@ export function ResponsiveImage({
         height={asset.height}
         sizes={sizes}
         className={className}
+        style={style}
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
         fetchPriority={priority ? "high" : "auto"}

@@ -18,6 +18,20 @@
         "aftermarket-lighting-lineup-1200.webp"
       ]
     },
+    "arctic-start-hood-decal.jpg": {
+      "sha256": "888a529608d409c20d97b87300ad495dbdf4a705100282828c29013761d3c314",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "arctic-start-hood-decal-480.webp",
+        "arctic-start-hood-decal-800.webp",
+        "arctic-start-hood-decal-1200.webp"
+      ]
+    },
     "arctic-start-lineup.png": {
       "sha256": "b8375fed5da79083c725c2200970e9ea9948adf24fd595d10e90471008ff31aa",
       "quality": 82,
@@ -46,6 +60,22 @@
         "bay-headlight-alignment-1200.webp"
       ]
     },
+    "bed-liner.jpg": {
+      "sha256": "f25d1e600a0393a53f0fc60ba4073f7b42f74e657f6cbadd2ffd584fc607d2b0",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "outputs": [
+        "bed-liner-480.webp",
+        "bed-liner-800.webp",
+        "bed-liner-1200.webp",
+        "bed-liner-1600.webp"
+      ]
+    },
     "car-audio-lineup-card.png": {
       "sha256": "1c8634654fbefebc13cdef2f73ab45640fa71ff448c7ec47ebb11e4d4ebeeb97",
       "quality": 82,
@@ -58,6 +88,20 @@
         "car-audio-lineup-card-480.webp",
         "car-audio-lineup-card-800.webp",
         "car-audio-lineup-card-1200.webp"
+      ]
+    },
+    "cmx-blade-al-mounted.jpg": {
+      "sha256": "86747c918be3e6e569d1142e7e531d73a0f5c4383e5677cbecfc9ae59552f7ab",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "cmx-blade-al-mounted-480.webp",
+        "cmx-blade-al-mounted-800.webp",
+        "cmx-blade-al-mounted-1200.webp"
       ]
     },
     "f150-beam-comparison.jpg": {
@@ -88,6 +132,104 @@
         "f150-snow-led-800.webp",
         "f150-snow-led-1200.webp",
         "f150-snow-led-1500.webp"
+      ]
+    },
+    "hard-folding-tonneau.jpg": {
+      "sha256": "a903627641cc7cf3fd5b1d9878cd77b066dfc35d30da1cbd99d02a49d0234cd7",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "hard-folding-tonneau-480.webp",
+        "hard-folding-tonneau-800.webp",
+        "hard-folding-tonneau-1200.webp"
+      ]
+    },
+    "harness-bench-1.jpg": {
+      "sha256": "5b06c7c0baa2faf66a031804d160bf2d19e837d1b645253d8aec0fb980cef82f",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "harness-bench-1-480.webp",
+        "harness-bench-1-800.webp",
+        "harness-bench-1-1200.webp"
+      ]
+    },
+    "harness-bench-2.jpg": {
+      "sha256": "c226f593549671ed6faf2a987c2bafaf534b73eb801c33e852825056eb2bc66f",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "harness-bench-2-480.webp",
+        "harness-bench-2-800.webp",
+        "harness-bench-2-1200.webp"
+      ]
+    },
+    "harness-bench-3.jpg": {
+      "sha256": "6a3ab347bb81a8874355f70bbf7e739b35f22ab8d65589dda06a44ca8d8ed2b3",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "harness-bench-3-480.webp",
+        "harness-bench-3-800.webp",
+        "harness-bench-3-1200.webp"
+      ]
+    },
+    "harness-bench-4.jpg": {
+      "sha256": "9c7a56c21f4358a1be2d15a6ccff58dfdd501613d419ac5a7a66930af2e3a6cd",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "harness-bench-4-480.webp",
+        "harness-bench-4-800.webp",
+        "harness-bench-4-1200.webp"
+      ]
+    },
+    "harness-bench-5.jpg": {
+      "sha256": "ecce9467b9fa05ffdaa307edc981f446ad511c92e5990bec961c015a550b8209",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "harness-bench-5-480.webp",
+        "harness-bench-5-800.webp",
+        "harness-bench-5-1200.webp"
+      ]
+    },
+    "harness-in-cab.jpg": {
+      "sha256": "5f4b9323271947a7d00ea390a9d3c5934262721b7cbccb1b0db20a3e93987697",
+      "quality": 72,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "harness-in-cab-480.webp",
+        "harness-in-cab-800.webp",
+        "harness-in-cab-1200.webp"
       ]
     },
     "kyler-mahoney-owner.jpg": {
@@ -162,6 +304,52 @@
         "morimoto-4banger-pod-1500.webp"
       ]
     },
+    "mud-flaps.jpg": {
+      "sha256": "8a5cf5c8429540240806c8768944a64cbae1659153c63a446c9df3a317539533",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "mud-flaps-480.webp",
+        "mud-flaps-800.webp",
+        "mud-flaps-1200.webp"
+      ]
+    },
+    "rollup-tonneau.jpg": {
+      "sha256": "7d3b80110c775120b0ea354e1425a5bfa22057cc28c9df2ed72e3f1522104750",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "outputs": [
+        "rollup-tonneau-480.webp",
+        "rollup-tonneau-800.webp",
+        "rollup-tonneau-1200.webp",
+        "rollup-tonneau-1600.webp"
+      ]
+    },
+    "running-boards.jpg": {
+      "sha256": "2d07761702c7fa6cf08f6c064b4e882f77bffc4f8e4fc598c2ca2aa05b91bcc1",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "outputs": [
+        "running-boards-480.webp",
+        "running-boards-800.webp",
+        "running-boards-1200.webp",
+        "running-boards-1600.webp"
+      ]
+    },
     "rust-prevention-lineup-card.png": {
       "sha256": "654849a6f43254274c9a845006221ea0510591bc939b042d54328d49f680fe15",
       "quality": 82,
@@ -190,6 +378,38 @@
         "silverado-remote-start-install-1200.webp"
       ]
     },
+    "step-bars.jpg": {
+      "sha256": "2b1e1729ab48efac84af9b3b2d7cfcdbf8a61b4bcd9b661a6896da84ee1400d2",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "outputs": [
+        "step-bars-480.webp",
+        "step-bars-800.webp",
+        "step-bars-1200.webp",
+        "step-bars-1600.webp"
+      ]
+    },
+    "trifold-tonneau.jpg": {
+      "sha256": "6fad59c539233ee5076feaf749765ac2d6edf31859ca007e7ebaf52c601a007b",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "outputs": [
+        "trifold-tonneau-480.webp",
+        "trifold-tonneau-800.webp",
+        "trifold-tonneau-1200.webp",
+        "trifold-tonneau-1600.webp"
+      ]
+    },
     "truck-accessories-lineup-card.png": {
       "sha256": "017fb8ecf7d89013a9791b4195133657b699273b223b4fa06182bcc2ffadeb39",
       "quality": 82,
@@ -202,6 +422,20 @@
         "truck-accessories-lineup-card-480.webp",
         "truck-accessories-lineup-card-800.webp",
         "truck-accessories-lineup-card-1200.webp"
+      ]
+    },
+    "truck-rack.jpg": {
+      "sha256": "e182ff6ef4d9fee32ce402c274f4db32f9558ce6fcd1a74e8ee4c4dad083850b",
+      "quality": 74,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "outputs": [
+        "truck-rack-480.webp",
+        "truck-rack-800.webp",
+        "truck-rack-1200.webp"
       ]
     }
   }

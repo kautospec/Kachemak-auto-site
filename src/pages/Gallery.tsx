@@ -23,7 +23,7 @@ export function GalleryPage() {
         kicker="Field work"
         title="Built in"
         accent="Homer"
-        body="Lighting, audio, remote starts and accessories from the bay. Every one of these trucks gets used on the peninsula, not parked in a garage."
+        body="Lighting, audio, remote starts and accessories from the bay in Homer. Stock photos show the truck accessories we install."
       />
 
       <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Gallery filters">
@@ -60,6 +60,7 @@ export function GalleryPage() {
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   pictureClassName="absolute inset-0 block h-full w-full"
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                  style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                 />
               ) : (
                 <div className="absolute inset-0">
