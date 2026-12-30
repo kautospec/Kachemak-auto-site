@@ -49,7 +49,7 @@ export function DealerSeal({ className = "" }: { className?: string }) {
         strokeOpacity="0.55"
         strokeWidth="1.2"
       />
-      <g transform="translate(112 18)" fill="none" stroke="#00F2FF" strokeWidth="1.7">
+      <g transform="translate(112 25)" fill="none" stroke="#00F2FF" strokeWidth="1.7">
         <path d="M12 1.8 21.2 5.6v6.2c0 5.6-3.8 9.6-9.2 11.4C6.6 21.4 2.8 17.4 2.8 11.8V5.6L12 1.8Z" />
         <path d="m8.1 12.2 2.6 2.6 5.3-5.4" strokeLinecap="round" strokeLinejoin="round" />
       </g>
@@ -72,7 +72,7 @@ export function DealerSeal({ className = "" }: { className?: string }) {
       </text>
       <text
         x="124"
-        y="110"
+        y="111"
         textAnchor="middle"
         fill="#F8FAFC"
         fontFamily="Barlow Condensed, Arial Narrow, sans-serif"
@@ -84,7 +84,7 @@ export function DealerSeal({ className = "" }: { className?: string }) {
       </text>
       <text
         x="124"
-        y="130"
+        y="128"
         textAnchor="middle"
         fill="#F8FAFC"
         fontFamily="Barlow Condensed, Arial Narrow, sans-serif"
@@ -96,7 +96,7 @@ export function DealerSeal({ className = "" }: { className?: string }) {
       </text>
       <text
         x="124"
-        y="150"
+        y="140"
         textAnchor="middle"
         fill="#A0A8B1"
         fontFamily="JetBrains Mono, monospace"
