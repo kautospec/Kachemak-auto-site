@@ -33,7 +33,8 @@ const SERVICE_ALIASES: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
 const PREFERRED_CONTACTS = ["Text", "Call", "Email"] as const;
 const PREFERRED_TIMEFRAMES = ["ASAP", "Within 2 weeks", "This month", "Just getting a price"] as const;
 const HEARD_ABOUT_OPTIONS = [
-  "Facebook / Homer Communications",
+  "Facebook",
+  "Homer Communications",
   "Instagram",
   "Snapchat",
   "Google",
