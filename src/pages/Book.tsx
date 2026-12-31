@@ -11,6 +11,10 @@ import {
   transmissionOptions,
   type QuoteServiceOption,
 } from "../data/quoteCategories";
+import {
+  factoryAudioOptionsForQuote,
+  factoryAudioQuestion,
+} from "../data/factoryAudio";
 import { shop } from "../data/site";
 import { modelsForMake, vehicleMakes, vehicleYears } from "../data/vehicles";
 import {
@@ -23,6 +27,7 @@ import {
   phoneDigits,
   preferredContactOptions,
   preferredTimeframeOptions,
+  factoryAudioDetailRows,
   remoteStartDetailRows,
   serviceDetailFields,
   serviceDetailRows,
@@ -68,6 +73,9 @@ export function BookPage() {
   const models = modelsForMake(draft.make);
   const emailRequired = draft.preferredContact === "Email";
   const wantsRemoteStart = services.includes("Remote Start");
+  const factoryAudioOptions = services.includes("Car Audio")
+    ? factoryAudioOptionsForQuote(draft)
+    : null;
 
   useEffect(() => {
     setParamsReady(true);
@@ -89,7 +97,7 @@ export function BookPage() {
   }, []);
 
   function update<K extends keyof QuoteDraft>(key: K, value: QuoteDraft[K]) {
-    setDraft((current) => ({ ...current, [key]: value }));
+    setDraft((current) => withValidFactoryAudio({ ...current, [key]: value }));
     if (error) setError("");
     if (sendFailed) setSendFailed(false);
   }
@@ -103,23 +111,27 @@ export function BookPage() {
   }
 
   function onMakeChange(make: string) {
-    setDraft((current) => ({
-      ...current,
-      make,
-      model: "",
-      modelOther: "",
-      makeOther: make === "Other" ? current.makeOther : "",
-    }));
+    setDraft((current) =>
+      withValidFactoryAudio({
+        ...current,
+        make,
+        model: "",
+        modelOther: "",
+        makeOther: make === "Other" ? current.makeOther : "",
+      }),
+    );
     if (error) setError("");
     if (sendFailed) setSendFailed(false);
   }
 
   function onModelChange(model: string) {
-    setDraft((current) => ({
-      ...current,
-      model,
-      modelOther: model === "Other" ? current.modelOther : "",
-    }));
+    setDraft((current) =>
+      withValidFactoryAudio({
+        ...current,
+        model,
+        modelOther: model === "Other" ? current.modelOther : "",
+      }),
+    );
     if (error) setError("");
     if (sendFailed) setSendFailed(false);
   }
@@ -229,6 +241,13 @@ export function BookPage() {
     }
     if (selected.includes("Remote Start") && (!next.pushToStart || !next.hybrid || !next.transmission)) {
       setError("Select whether the vehicle is push-to-start, whether it is a hybrid, and the transmission.");
+      return;
+    }
+    const nextFactoryAudioOptions = selected.includes("Car Audio")
+      ? factoryAudioOptionsForQuote(next)
+      : null;
+    if (nextFactoryAudioOptions && !nextFactoryAudioOptions.includes(next.factoryAudio)) {
+      setError("Select the factory audio system.");
       return;
     }
 
@@ -353,6 +372,9 @@ export function BookPage() {
               {submitted.draft.trim ? <SummaryRow label="Trim" value={submitted.draft.trim} /> : null}
               <SummaryRow label="Vehicle" value={vehicleLabel(submitted.draft)} />
               {remoteStartDetailRows(submitted.services, submitted.draft).map((row) => (
+                <SummaryRow key={row.label} label={row.label} value={row.value} />
+              ))}
+              {factoryAudioDetailRows(submitted.services, submitted.draft).map((row) => (
                 <SummaryRow key={row.label} label={row.label} value={row.value} />
               ))}
               {serviceDetailRows(submitted.services, submitted.draft).map((row) => (
@@ -589,6 +611,18 @@ export function BookPage() {
                 </div>
               ) : null}
             </fieldset>
+
+            {factoryAudioOptions ? (
+              <div className="mt-8">
+                <PillGroup
+                  legend={factoryAudioQuestion}
+                  name="factory-audio"
+                  value={draft.factoryAudio}
+                  options={factoryAudioOptions}
+                  onChange={(value) => update("factoryAudio", value)}
+                />
+              </div>
+            ) : null}
 
             <div className="mt-8">
               <PillGroup
@@ -943,6 +977,13 @@ function PillGroup({
       </div>
     </fieldset>
   );
+}
+
+function withValidFactoryAudio(draft: QuoteDraft): QuoteDraft {
+  const options = factoryAudioOptionsForQuote(draft);
+  if (!draft.factoryAudio) return draft;
+  if (options?.includes(draft.factoryAudio)) return draft;
+  return { ...draft, factoryAudio: "" };
 }
 
 function SummaryRow({ label, value }: { label: string; value: string }) {

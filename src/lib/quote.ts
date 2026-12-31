@@ -1,3 +1,7 @@
+import {
+  factoryAudioEmailLabel,
+  factoryAudioOptionsForQuote,
+} from "../data/factoryAudio";
 import { shop } from "../data/site";
 import type { QuoteServiceOption } from "../data/quoteCategories";
 
@@ -44,6 +48,7 @@ export type QuoteDraft = {
   transmission: string;
   pushToStart: string;
   hybrid: string;
+  factoryAudio: string;
   lightingDetails: string;
   carAudioDetails: string;
   truckAccessoriesDetails: string;
@@ -71,6 +76,7 @@ export const emptyQuoteDraft: QuoteDraft = {
   transmission: "",
   pushToStart: "",
   hybrid: "",
+  factoryAudio: "",
   lightingDetails: "",
   carAudioDetails: "",
   truckAccessoriesDetails: "",
@@ -150,6 +156,15 @@ export function remoteStartDetailRows(
   ];
 }
 
+export function factoryAudioDetailRows(
+  services: readonly string[],
+  draft: QuoteDraft,
+): { label: string; value: string }[] {
+  if (!services.includes("Car Audio")) return [];
+  if (!factoryAudioOptionsForQuote(draft)) return [];
+  return [{ label: factoryAudioEmailLabel, value: draft.factoryAudio || "Not specified" }];
+}
+
 export function serviceDetailRows(
   services: readonly string[],
   draft: QuoteDraft,
@@ -179,6 +194,7 @@ export function formatQuoteSummary(services: readonly QuoteServiceOption[], draf
     ...(draft.trim.trim() ? [`Trim: ${draft.trim.trim()}`] : []),
     `Vehicle: ${vehicleLabel(draft)}`,
     ...remoteStartDetailRows(services, draft).map((row) => `${row.label}: ${row.value}`),
+    ...factoryAudioDetailRows(services, draft).map((row) => `${row.label}: ${row.value}`),
     ...serviceDetailRows(services, draft).map((row) => `${row.label}: ${row.value}`),
     "",
     "Notes:",
