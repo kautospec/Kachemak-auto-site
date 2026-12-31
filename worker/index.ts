@@ -1,3 +1,8 @@
+import {
+  factoryAudioEmailLabel,
+  factoryAudioOptionsForQuote,
+} from "../src/data/factoryAudio.ts";
+
 const SHOP_EMAIL = "kautospec@gmail.com";
 const FROM_EMAIL = "quotes@kachemakautospecialties.com";
 const FROM_NAME = "Kachemak Auto Specialties Website";
@@ -43,6 +48,7 @@ const HEARD_ABOUT_OPTIONS = [
   "Other",
 ] as const;
 const PUSH_TO_START_OPTIONS = ["Yes", "No"] as const;
+const HYBRID_OPTIONS = ["Yes", "No", "Not sure"] as const;
 const TRANSMISSION_OPTIONS = ["Automatic", "Manual"] as const;
 
 type QuoteService = (typeof SERVICE_OPTIONS)[number];
@@ -73,6 +79,8 @@ type QuotePayload = {
   notes: string;
   transmission: string;
   pushToStart: string;
+  hybrid: string;
+  factoryAudio: string;
   lightingDetails: string;
   carAudioDetails: string;
   truckAccessoriesDetails: string;
@@ -114,6 +122,8 @@ const FIELD_LIMITS: Record<Exclude<keyof QuotePayload, "photos" | "services">, n
   otherDetails: 2000,
   transmission: 40,
   pushToStart: 8,
+  hybrid: 8,
+  factoryAudio: 80,
   honeypot: 200,
 };
 
@@ -216,6 +226,8 @@ function readPayload(body: Record<string, unknown>): QuotePayload {
     otherDetails: asString(body.otherDetails),
     transmission: asString(body.transmission),
     pushToStart: asPushToStart(body.pushToStart, body.startType),
+    hybrid: asString(body.hybrid),
+    factoryAudio: asString(body.factoryAudio),
     honeypot: asString(body.honeypot),
     photos: asPhotos(body.photos),
   };
@@ -247,9 +259,18 @@ function validatePayload(payload: QuotePayload): string | null {
     if (!PUSH_TO_START_OPTIONS.includes(payload.pushToStart as (typeof PUSH_TO_START_OPTIONS)[number])) {
       return "Select whether the vehicle is push-to-start.";
     }
+    if (!HYBRID_OPTIONS.includes(payload.hybrid as (typeof HYBRID_OPTIONS)[number])) {
+      return "Select whether the vehicle is a hybrid.";
+    }
     if (!TRANSMISSION_OPTIONS.includes(payload.transmission as (typeof TRANSMISSION_OPTIONS)[number])) {
       return "Select the transmission.";
     }
+  }
+  const factoryAudioOptions = payload.services.includes("Car Audio")
+    ? factoryAudioOptionsForQuote(payload)
+    : null;
+  if (factoryAudioOptions && !factoryAudioOptions.includes(payload.factoryAudio)) {
+    return "Select the factory audio system.";
   }
   if (payload.photos.length > MAX_PHOTOS) {
     return "You can attach up to 3 photos.";
@@ -295,6 +316,7 @@ function quoteRows(payload: QuotePayload): DetailRow[] {
   }
   rows.push({ label: "Vehicle", value: vehicleLabel(payload) });
   rows.push(...remoteStartDetailRows(payload));
+  rows.push(...factoryAudioDetailRows(payload));
   rows.push(...serviceDetailRows(payload));
   rows.push({ label: "Notes", value: payload.notes || "None" });
   rows.push({
@@ -308,8 +330,15 @@ function remoteStartDetailRows(payload: QuotePayload): DetailRow[] {
   if (!payload.services.includes("Remote Start")) return [];
   return [
     { label: "Push-to-start button?", value: payload.pushToStart || "Not specified" },
+    { label: "Hybrid", value: payload.hybrid || "Not specified" },
     { label: "Transmission", value: payload.transmission || "Not specified" },
   ];
+}
+
+function factoryAudioDetailRows(payload: QuotePayload): DetailRow[] {
+  if (!payload.services.includes("Car Audio")) return [];
+  if (!factoryAudioOptionsForQuote(payload)) return [];
+  return [{ label: factoryAudioEmailLabel, value: payload.factoryAudio || "Not specified" }];
 }
 
 const SERVICE_DETAIL_FIELDS = [
@@ -360,6 +389,9 @@ function formatTextEmail(payload: QuotePayload, rows: DetailRow[]): string {
   for (const row of remoteStartDetailRows(payload)) {
     lines.push(`${row.label}: ${row.value}`);
   }
+  for (const row of factoryAudioDetailRows(payload)) {
+    lines.push(`${row.label}: ${row.value}`);
+  }
   for (const row of serviceDetailRows(payload)) {
     lines.push(`${row.label}: ${row.value}`);
   }
@@ -389,6 +421,9 @@ function formatHtmlEmail(payload: QuotePayload, rows: DetailRow[]): string {
     htmlSection("Vehicle Details", vehicleRows(payload)),
     ...(payload.services.includes("Remote Start")
       ? [htmlSection("Remote start details", remoteStartDetailRows(payload))]
+      : []),
+    ...(factoryAudioDetailRows(payload).length
+      ? [htmlSection("Factory audio", factoryAudioDetailRows(payload))]
       : []),
     ...serviceDetailRows(payload).map((row) => htmlSection(row.label, [row])),
     htmlSection("Notes", [{ label: "Notes", value: payload.notes || "None" }]),

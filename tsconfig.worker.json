@@ -18,5 +18,5 @@
     "noUncheckedSideEffectImports": true,
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["worker"]
+  "include": ["worker", "src/data/factoryAudio.ts"]
 }

@@ -126,6 +126,7 @@ export const quoteServiceOptions = [
 export type QuoteServiceOption = (typeof quoteServiceOptions)[number];
 
 export const pushToStartOptions = ["Yes", "No"] as const;
+export const hybridOptions = ["Yes", "No", "Not sure"] as const;
 
 const serviceToCategory: Record<string, QuoteCategoryId> = {
   "remote-starts": "remote-start",
